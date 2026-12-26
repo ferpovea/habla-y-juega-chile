@@ -202,7 +202,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
 
 ### Fase 2. Que escuche con honestidad
 
-- [ ] **T20. Nueva evaluación** · Depende de: T02 · Corrige D10, D11, D13, D18
+- [x] **T20. Nueva evaluación** · Depende de: T02 · Corrige D10, D11, D13, D18
   - **Archivos:** `src/utils/evaluarPalabra.ts`, su prueba y `src/utils/audio.ts`.
   - **Hacer:**
     1. Normaliza mayúsculas, signos y tildes, y **conserva la Ñ**.
@@ -486,6 +486,7 @@ npm run android:sync
 | 2026-12-26 | T10 | No se pudo probar: por `adb` solo hay dos televisores (TCL y SEI, WebView 159). No se instaló nada en ellos. | Falta un teléfono. D1 sigue en P0. |
 | 2026-12-26 | T11 | Sesiones cancelables en `src/utils/voz/`, `speakSequence`, `onEnd`/`onSettled`, temporizadores ligados a la sección y silencio que apaga la voz. Verificado con motor y `speechSynthesis` simulados. | Falta comprobarlo de oído en un equipo real. |
 | 2026-12-26 | T12 | `es-CL`, luego Latinoamérica, España y resto; naturales primero dentro del grupo. Con pruebas. | Falta comparar de oído la voz chilena con las otras. |
+| 2026-12-26 | T20 | `src/utils/evaluarPalabra.ts` con los 10 casos de la tabla. | Resolución: si la alternativa más probable es `casi`, una menos probable no la convierte en `correcta`. |
 
 ## 10. Fuentes para confirmar
 

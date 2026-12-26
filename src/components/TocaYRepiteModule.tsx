@@ -7,9 +7,9 @@ import {
   soundEffects,
   speakText,
   speakSyllable,
-  isSpeechRecognitionSupported,
-  evaluateSpokenWord
+  isSpeechRecognitionSupported
 } from '../utils/audio';
+import { evaluarPalabra } from '../utils/evaluarPalabra';
 
 interface TocaYRepiteProps {
   onAddStar: () => void;
@@ -127,12 +127,13 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
       recognition.onresult = (event) => {
         const text = event.results[0][0].transcript;
-        setTranscript(text);
 
-        const evaluation = evaluateSpokenWord(text, palabraActual.palabra);
-        setIsCorrect(evaluation.isMatch);
+        const { resultado } = evaluarPalabra(text, palabraActual.palabra);
+        setIsCorrect(resultado === 'correcta');
+        // Lo reconocido nunca se lee en voz alta y solo se muestra si es correcto
+        setTranscript(resultado === 'correcta' ? text : '');
 
-        if (evaluation.isMatch) {
+        if (resultado === 'correcta') {
           soundEffects.playSuccess();
           onAddStar();
           confetti({
@@ -145,8 +146,11 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
           speakText(motivacion);
         } else {
           soundEffects.playGentleEncouragement();
-          setFeedback(evaluation.feedback);
-          speakText(evaluation.feedback);
+          const mensaje = resultado === 'no_escuchada'
+            ? 'No te escuché. Acércate un poquito y probemos otra vez.'
+            : '¡Casi, casi! Escucha de nuevo y probemos juntos.';
+          setFeedback(mensaje);
+          speakText(`${mensaje} ${palabraActual.textoPronunciacion}`);
         }
       };
 
