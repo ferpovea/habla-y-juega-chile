@@ -57,17 +57,35 @@ describe('fonetizarSilabaParaVoz', () => {
 
   it('no envía textos que el motor deletrea (loj → "ele, o con acento, jota")', () => {
     const casos = {
-      loj: 'loj', tro: 'tro', fru: 'fru', char: 'char', ár: 'ar', or: 'or', em: 'hem', fle: 'flé', ul: 'hul', gle: 'glé', dra: 'drá',
-      rro: 'ro', rra: 'rá', rrón: 'ron', rril: 'ril', lla: 'yá', lle: 'yé', llu: 'yú', ñón: 'ñon'
+      loj: 'loj', tro: 'tro', fru: 'fru', char: 'char', ár: 'har', or: 'hor', em: 'hem', om: 'hom', ul: 'hul', u: 'hu', i: 'hí',
+      rro: 'ró', rra: 'rá', rrón: 'rón', rril: 'ríl', lla: 'yá', lle: 'yé', llu: 'yú', gle: 'glé', dra: 'drá'
     };
     for (const [silaba, voz] of Object.entries(casos)) expect(fonetizarSilabaParaVoz(silaba), silaba).toBe(voz);
   });
 
-  it('en todas las palabras, solo pone tilde a sílabas ya comprobadas', () => {
-    const malas = DICCIONARIO_CHILE.flatMap(p => p.silabas)
+  it('no envía sílabas que se leen como palabras en inglés (to → "tu")', () => {
+    for (const [silaba, voz] of Object.entries({ to: 'tó', jo: 'jó', ran: 'rán', gun: 'gún', con: 'cón', us: 'ús' })) {
+      expect(fonetizarSilabaParaVoz(silaba), silaba).toBe(voz);
+    }
+  });
+
+  it('en todas las palabras, solo quedan sin tilde las sílabas comprobadas', () => {
+    const sinTilde = DICCIONARIO_CHILE.flatMap(p => p.silabas)
       .map(fonetizarSilabaParaVoz)
-      .filter(voz => /^(rr|ll)/.test(voz) || (/[áéíóú]/.test(voz) && !/^([^aeiou]?[áéíóú]|[áíó][lnst]|glé|drá|flé)$/.test(voz)));
-    expect(malas).toEqual([]);
+      .filter(voz => !/[áéíóú]/.test(voz));
+    const comprobadas = ['au', 're', 'loj', 'tro', 'fru', 'char', 'rey', 'im', 'hem', 'har', 'hor', 'hom', 'hul', 'hu'];
+    expect(sinTilde.filter(voz => !comprobadas.includes(voz))).toEqual([]);
+  });
+});
+
+describe('sílabas con R suave', () => {
+  it('dice la sílaba que se ve, sin una "a" delante', () => {
+    speakSequence(['ra', 're', 'ri', 'ro', 'ru'].map(texto => ({ texto, esSilaba: true, rSuave: true })));
+    for (let i = 0; i < 5; i++) {
+      motor.terminar();
+      vi.advanceTimersByTime(1000);
+    }
+    expect(motor.dichas).toEqual(['rá', 're', 'rí', 'ró', 'rú']);
   });
 });
 

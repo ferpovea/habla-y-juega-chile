@@ -4,7 +4,6 @@ import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
 import { fonetizarSilabaParaVoz, soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
-import { rSuaveApoyada } from '../utils/voz/claves';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -53,12 +52,11 @@ export const SilabarioModule: React.FC = () => {
 
   const handleTocarSilabaConEjemplo = (item: SilabaItem) => {
     soundEffects.playPop();
-    // La R suave no se puede decir sola: ver rSuaveApoyada
     const rSuave = letraActual.id === 'r_suave';
     speakSequence(
       [
         { texto: item.silaba, esSilaba: true, rSuave, pausaDespues: 150 },
-        { texto: `${rSuave ? rSuaveApoyada(item.silaba) : fonetizarSilabaParaVoz(item.silaba)} de ${item.ejemploPalabra}`, rate: 0.88 }
+        { texto: `${fonetizarSilabaParaVoz(item.silaba)} de ${item.ejemploPalabra}`, rate: 0.88 }
       ],
       { onSettled: () => setSilabaActiva(prev => (prev === item.silaba ? null : prev)) }
     );

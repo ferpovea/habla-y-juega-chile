@@ -1,7 +1,7 @@
 import { Palabra } from '../types';
 import { AUDIOS } from '../data/audios';
 import { DICCIONARIO_CHILE } from '../data/diccionario';
-import { clavePalabra, claveFrase, claveSilaba, esRSuave, rSuaveApoyada } from './voz/claves';
+import { clavePalabra, claveFrase, claveSilaba, esRSuave } from './voz/claves';
 import { detener, reproducir, silenciar, type Motivo, type OpcionesSecuencia, type Parte } from './voz/secuencia';
 
 export { alTerminarVoz, comprobarVoz, instalarVoz, type Motivo } from './voz/secuencia';
@@ -261,7 +261,7 @@ const parteTexto = (texto: string, rate = 0.9, pitch = 1.04): Parte => ({
 
 // Fonetización segura que impide la lectura de elementos químicos como Sodio, Calcio, etc.
 const parteSilaba = (silaba: string, rate = 0.84, rSuave = false): Parte => ({
-  texto: rSuave ? rSuaveApoyada(silaba) : silaba.includes(' ') ? silaba : fonetizarSilabaParaVoz(silaba),
+  texto: silaba.includes(' ') ? silaba : fonetizarSilabaParaVoz(silaba),
   rate,
   pitch: 1.04,
   audio: AUDIOS[claveSilaba(silaba, rSuave)]
@@ -301,7 +301,8 @@ export function speakText(text: string, options?: OpcionesVoz) {
 export function fonetizarSilabaParaVoz(s: string): string {
   if (!s) return '';
   // "rr" y "ll" al empezar también se deletrean: "ro" ya suena fuerte y "ya" suena igual que "lla".
-  const sil = s.trim().toLowerCase().replace(/^rr/, 'r').replace(/^ll/, 'y');
+  const sil = s.trim().toLowerCase().normalize('NFD').replace(/\u0301/g, '').normalize('NFC')
+    .replace(/^rr/, 'r').replace(/^ll/, 'y');
 
   // Diccionario prioritario de excepciones químicas y abreviaturas que TTS normaliza
   const MAPA_EXCEPCIONES: Record<string, string> = {
@@ -333,11 +334,11 @@ export function fonetizarSilabaParaVoz(s: string): string {
     ti: 'tí', // Titanium -> Evita "titanio"
     as: 'ás', // Arsenic -> Evita "arsénico"
     at: 'át', // Astatine -> Evita "astato"
-    he: 'e', // La H inicial es muda en español
-    ha: 'a',
-    hi: 'i',
-    ho: 'o',
-    hu: 'u',
+    he: 'é', // La H inicial es muda en español
+    ha: 'á',
+    hi: 'hí',
+    ho: 'ó',
+    hu: 'hu',
     da: 'dá',
     de: 'dé',
     di: 'dí',
@@ -373,12 +374,20 @@ export function fonetizarSilabaParaVoz(s: string): string {
     za: 'zá',
     zo: 'zó',
     zu: 'zú',
-    // Medidas con el motor de Google: escritas tal cual, las deletrea
-    gle: 'glé',
-    dra: 'drá',
+    // Con tilde, el motor de Google las deletrea ("lój": "ele, o con acento, jota")
+    loj: 'loj',
+    tro: 'tro',
+    fru: 'fru',
+    char: 'char',
+    rey: 'rey',
+    im: 'im',
+    em: 'hem',
+    ar: 'har',
+    or: 'hor',
+    om: 'hom',
     ul: 'hul',
-    fle: 'flé',
-    em: 'hem'
+    u: 'hu',
+    i: 'hí'
   };
 
   if (MAPA_EXCEPCIONES[sil]) {
@@ -390,8 +399,39 @@ export function fonetizarSilabaParaVoz(s: string): string {
     return sil;
   }
 
-  // El resto va sin tilde: el motor deletrea lo que no reconoce ("lój" lo lee "ele, o con acento, jota").
-  return sil.normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
+  // Regla general: la tilde obliga a leerla en español. Sin ella, "to" suena "tu", como en inglés.
+  // Diptongos: Vocal abierta (a, e, o) + vocal cerrada (i, u)
+  if (/([aeo])([iu])/.test(sil)) {
+    return sil.replace(/([aeo])([iu])/, (_, v1, v2) => {
+      const acc: Record<string, string> = { a: 'á', e: 'é', o: 'ó' };
+      return (acc[v1] || v1) + v2;
+    });
+  }
+  // Vocal cerrada (i, u) + vocal abierta (a, e, o)
+  if (/([iu])([aeo])/.test(sil)) {
+    return sil.replace(/([iu])([aeo])/, (_, v1, v2) => {
+      const acc: Record<string, string> = { a: 'á', e: 'é', o: 'ó' };
+      return v1 + (acc[v2] || v2);
+    });
+  }
+  // Dos vocales cerradas (ui, iu)
+  if (/([iu])([iu])/.test(sil)) {
+    return sil.replace(/([iu])([iu])/, (_, v1, v2) => {
+      const acc: Record<string, string> = { i: 'í', u: 'ú' };
+      return v1 + (acc[v2] || v2);
+    });
+  }
+
+  // Vocal única en la sílaba
+  const mapVocal: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
+  for (let i = sil.length - 1; i >= 0; i--) {
+    const char = sil[i];
+    if (mapVocal[char]) {
+      return sil.substring(0, i) + mapVocal[char] + sil.substring(i + 1);
+    }
+  }
+
+  return sil;
 }
 
 // Reproduce una sílaba individual

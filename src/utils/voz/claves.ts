@@ -19,5 +19,5 @@ export function esRSuave(silabas: string[], indice: number): boolean {
   return indice > 0 && /^r(?!r)/i.test(silabas[indice]) && /[aeiouáéíóúü]$/i.test(silabas[indice - 1]);
 }
 
-// Sin grabación, la R suave aislada se apoya en una vocal: "ra" se dice "ara".
+// Ejemplo para quien graba: el golpe suave de "ra" es el de "ara". La voz nunca lo dice así.
 export const rSuaveApoyada = (silaba: string) => `a${silaba.toLowerCase()}`;
