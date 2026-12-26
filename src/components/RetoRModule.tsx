@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useProgresoContext } from '../hooks/useProgreso';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, Star, CheckCircle, ArrowRight, Play, Sparkles, BookOpen, Dices } from 'lucide-react';
@@ -9,14 +10,11 @@ import { Praxia, EtapaRetoR, Palabra } from '../types';
 import { soundEffects, speakText, speakWordSlow, speakSyllable, silabaDe } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
-interface RetoRModuleProps {
-  onAddStar: () => void;
-}
-
-export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
+export const RetoRModule: React.FC = () => {
+  const { registrar, logrados } = useProgresoContext();
   const [etapaActual, setEtapaActual] = useState<EtapaRetoR>('praxias');
   const [praxiaIndex, setPraxiaIndex] = useState(0);
-  const [praxiasCompletadas, setPraxiasCompletadas] = useState<Set<string>>(new Set());
+  const praxiasCompletadas = logrados('praxias');
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
   const [oracionActiva, setOracionActiva] = useState(false);
   const despues = useTemporizadores();
@@ -78,10 +76,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
 
   const handleCompletarPraxia = (praxia: Praxia) => {
     soundEffects.playSuccess();
-    const updated = new Set(praxiasCompletadas);
-    updated.add(praxia.id);
-    setPraxiasCompletadas(updated);
-    onAddStar();
+    registrar('praxias', praxia.id);
     confetti({
       particleCount: 50,
       spread: 70,
@@ -98,9 +93,9 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
 
   const handleCompletarRSuave = (palabra: Palabra) => {
     soundEffects.playSuccess();
-    onAddStar();
+    const hayEstrella = registrar('r', palabra.id);
     confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
-    celebrarYSeguir(frase('practicar'), () => {
+    celebrarYSeguir(frase(hayEstrella ? 'practicar' : 'repasar'), () => {
       const siguiente = (indiceRSuave + 1) % palabrasRSuave.length;
       setIndiceRSuave(siguiente);
       speakText(palabrasRSuave[siguiente].textoPronunciacion);
@@ -109,9 +104,9 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
 
   const handleCompletarRFuerte = (palabra: Palabra) => {
     soundEffects.playSuccess();
-    onAddStar();
+    const hayEstrella = registrar('r', palabra.id);
     confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
-    celebrarYSeguir(frase('practicar'), () => {
+    celebrarYSeguir(frase(hayEstrella ? 'practicar' : 'repasar'), () => {
       const siguiente = (indiceRFuerte + 1) % palabrasRFuerte.length;
       setIndiceRFuerte(siguiente);
       speakText(palabrasRFuerte[siguiente].textoPronunciacion);
@@ -286,10 +281,14 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                     soundEffects.playPop();
                     setPraxiaIndex(idx);
                   }}
-                  className={`w-3.5 h-3.5 rounded-full transition-all ${
-                    idx === praxiaIndex ? 'bg-[#1A535C] scale-125' : 'bg-white/60'
-                  }`}
-                />
+                  aria-label={`Ejercicio ${idx + 1}`}
+                  aria-current={idx === praxiaIndex ? 'step' : undefined}
+                  className="flex items-center justify-center rounded-full"
+                >
+                  <span
+                    className={`w-3.5 h-3.5 rounded-full ${idx === praxiaIndex ? 'bg-[#1A535C] scale-125' : 'bg-white/60'}`}
+                  />
+                </button>
               ))}
             </div>
             <button
@@ -337,7 +336,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
               </h3>
 
               <div className="flex flex-col items-center my-3">
-                <span className="text-[11px] font-black uppercase text-[#1A535C]/70 tracking-wider mb-1.5 flex items-center gap-1.5">
+                <span className="text-[11px] font-black uppercase text-[#1A535C] tracking-wider mb-1.5 flex items-center gap-1.5">
                   <span>🔊 Toca cada sílaba:</span>
                 </span>
                 <div className="flex items-center justify-center gap-2.5">
@@ -452,7 +451,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                     <Dices className="w-4 h-4 text-white" />
                     <span>Al azar</span>
                   </button>
-                  <span className="text-xs font-black uppercase text-[#967B00]">
+                  <span className="text-xs font-black uppercase text-[#6B5700]">
                     {indiceRSuave + 1} / {palabrasRSuave.length}
                   </span>
                 </div>
@@ -478,7 +477,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
       {etapaActual === 'r_fuerte' && (
         <div className="bg-[#FF6B6B] rounded-[40px] p-6 sm:p-10 shadow-[0_12px_0_0_#E65B5B] border-4 border-[#E65B5B] flex flex-col items-center text-center relative overflow-hidden text-white">
           <div className="flex items-center gap-2 mb-3">
-            <span className="bg-white/90 text-[#FF6B6B] px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wider shadow-sm">
+            <span className="bg-white/90 text-[#C92A2A] px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wider shadow-sm">
               R Fuerte • Vibración continua: ¡RRRRRR!
             </span>
           </div>
@@ -538,7 +537,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                         className={`px-5 py-2 rounded-2xl font-black text-2xl sm:text-3xl border-3 transition-all cursor-pointer select-none active:scale-95 ${
                           isActive
                             ? 'bg-[#1A535C] text-white border-white shadow-none translate-y-1 scale-110 ring-4 ring-[#FFE66D]'
-                            : 'bg-white text-[#FF6B6B] border-white shadow-[0_4px_0_0_#c0392b] hover:scale-105 active:translate-y-1 active:shadow-none'
+                            : 'bg-white text-[#C92A2A] border-white shadow-[0_4px_0_0_#c0392b] hover:scale-105 active:translate-y-1 active:shadow-none'
                         }`}
                         title={`Toca para escuchar "${s}"`}
                         aria-label={`Escuchar sílaba ${s}`}
@@ -615,7 +614,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                     soundEffects.playPop();
                     setIndiceRFuerte((indiceRFuerte - 1 + palabrasRFuerte.length) % palabrasRFuerte.length);
                   }}
-                  className="px-4 py-2 rounded-2xl bg-white text-[#FF6B6B] font-black text-xs uppercase shadow-sm active:scale-95 cursor-pointer"
+                  className="px-4 py-2 rounded-2xl bg-white text-[#C92A2A] font-black text-xs uppercase shadow-sm active:scale-95 cursor-pointer"
                 >
                   Anterior
                 </button>

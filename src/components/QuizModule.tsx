@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useProgresoContext } from '../hooks/useProgreso';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, Star, Sparkles, RefreshCw, Trophy } from 'lucide-react';
@@ -9,11 +10,8 @@ import { Palabra } from '../types';
 import { soundEffects, speakText, alTerminarVoz } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
-interface QuizModuleProps {
-  onAddStar: () => void;
-}
-
-export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
+export const QuizModule: React.FC = () => {
+  const { registrar } = useProgresoContext();
   const [pregunta, setPregunta] = useState<Pregunta | null>(null);
   const [opcionSeleccionada, setOpcionSeleccionada] = useState<string | null>(null);
   const [acierto, setAcierto] = useState<boolean | null>(null);
@@ -54,7 +52,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
 
     if (esCorrecto) {
       soundEffects.playSuccess();
-      onAddStar();
+      registrar('quiz', opcion.id);
       setRacha(prev => prev + 1);
 
       // Mega fiesta de confeti
@@ -132,7 +130,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
                   isWinner
                     ? 'bg-[#FFE66D] border-[#F1C40F] text-[#1A535C] shadow-[0_8px_0_0_#F1C40F] ring-8 ring-white/50 scale-105 animate-bounce'
                     : isWrong
-                    ? 'bg-white text-[#FF6B6B] border-[#FF6B6B] shadow-md animate-pulse'
+                    ? 'bg-white text-[#C92A2A] border-[#FF6B6B] shadow-md animate-pulse'
                     : 'bg-white text-[#1A535C] border-white shadow-[0_8px_0_0_#3aa59e] hover:scale-105 active:translate-y-1 active:shadow-none'
                 }`}
               >
@@ -160,7 +158,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
             className={`px-6 py-3 rounded-2xl font-black text-lg my-2 flex items-center gap-2 ${
               acierto
                 ? 'bg-[#FFE66D] text-[#1A535C] border-2 border-[#F1C40F] shadow-md animate-bounce'
-                : 'bg-white/90 text-[#FF6B6B] border-2 border-white shadow-sm'
+                : 'bg-white/90 text-[#C92A2A] border-2 border-white shadow-sm'
             }`}
           >
             <Sparkles className="w-6 h-6 text-[#1A535C]" />

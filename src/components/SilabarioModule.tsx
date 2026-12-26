@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useProgresoContext } from '../hooks/useProgreso';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
@@ -8,20 +9,17 @@ import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-interface SilabarioModuleProps {
-  onAddStar: () => void;
-}
-
 // Las vocales, Q, X, W y K no forman la serie completa con las cinco vocales
 const tituloSilabas = (letra: LetraSilabario) =>
   letra.silabas.length === 5 && !'aeiou'.includes(letra.id)
     ? `Sílabas de la ${letra.letra} con las 5 vocales`
     : `Sílabas con la ${letra.letra}`;
 
-export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) => {
+export const SilabarioModule: React.FC = () => {
+  const { registrar, logrados } = useProgresoContext();
   const [indiceLetra, setIndiceLetra] = useState<number>(0);
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
-  const [letrasCompletadas, setLetrasCompletadas] = useState<Set<string>>(new Set());
+  const letrasCompletadas = logrados('letras');
 
   const letraActual: LetraSilabario = SILABARIO_DATA[indiceLetra];
   const despues = useTemporizadores();
@@ -104,9 +102,8 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
       spread: 70,
       origin: { y: 0.6 }
     });
-    onAddStar();
+    registrar('letras', letraActual.id);
 
-    setLetrasCompletadas((prev) => new Set([...prev, letraActual.id]));
     speakText(`${frase('celebracion')} ¡Completaste la ${letraActual.nombre}!`, {
       rate: 0.9,
       onSettled: (motivo) => {
@@ -148,7 +145,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
             <h2 className="text-2xl sm:text-3xl font-black text-amber-950 mt-1">
               📖 El Silabario
             </h2>
-            <p className="text-xs sm:text-sm text-amber-800/80 font-medium">
+            <p className="text-xs sm:text-sm text-amber-800 font-medium">
               Elige una letra para escuchar sus sílabas con las vocales y una palabra de ejemplo.
             </p>
           </div>
@@ -198,7 +195,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
                 <span className="text-xl sm:text-2xl font-black text-amber-950">
                   {item.letra}
                 </span>
-                <span className="text-[10px] font-bold text-amber-800/70">
+                <span className="text-[10px] font-bold text-amber-800">
                   {item.minuscula}
                 </span>
               </button>
@@ -274,7 +271,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
                     {item.silaba}
                   </span>
                   <ApoyoVisual apoyo={item.emoji} className="text-2xl filter drop-shadow-sm" />
-                  <span className="text-xs font-bold text-amber-800/80">
+                  <span className="text-xs font-bold text-amber-800">
                     {item.ejemploPalabra}
                   </span>
                 </button>
@@ -301,7 +298,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
             <h4 className="text-3xl sm:text-5xl font-black text-amber-950 tracking-tight">
               {letraActual.palabraEjemplo.palabra}
             </h4>
-            <p className="text-xs sm:text-sm text-amber-800/80 font-medium max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-amber-800 font-medium max-w-md mx-auto">
               {letraActual.palabraEjemplo.descripcion}
             </p>
           </div>

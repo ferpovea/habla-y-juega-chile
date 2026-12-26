@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  /* Botones cómodos para dedos pequeños */
+  button {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+
+  :focus-visible {
+    outline: 4px solid #1a535c;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Contraste: sobre los colores claros de la paleta el texto blanco no se lee (menos de 3:1),
+   así que ahí se usa una tinta oscura. Los fondos no cambian. */
+:is([class~='bg-[#4ECDC4]'], [class~='bg-[#FF6B6B]'], [class~='bg-[#A29BFE]'], [class~='bg-[#FF8B94]'], [class~='bg-teal-500'], [class~='bg-emerald-500']):is(.text-white),
+:is([class~='bg-[#4ECDC4]'], [class~='bg-[#FF6B6B]'], [class~='bg-[#A29BFE]'], [class~='bg-[#FF8B94]'], [class~='bg-teal-500'], [class~='bg-emerald-500'])
+  :is([class~='text-white'], [class*='text-white/'], [class*='bg-white/']):not([class*='bg-[#1A535C]']) {
+  color: #0b2e33;
+}
+
+:is([class~='bg-[#4ECDC4]'], [class~='bg-[#FF6B6B]'], [class~='bg-[#A29BFE]'], [class~='bg-[#FF8B94]'], [class~='bg-teal-500'], [class~='bg-emerald-500']) [class*='opacity-'] {
+  opacity: 1;
+}

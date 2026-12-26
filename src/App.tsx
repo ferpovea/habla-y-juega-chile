@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { SeccionApp } from './types';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
@@ -8,28 +8,16 @@ import { SilabarioModule } from './components/SilabarioModule';
 import { RetoRModule } from './components/RetoRModule';
 import { TocaYRepiteModule } from './components/TocaYRepiteModule';
 import { QuizModule } from './components/QuizModule';
+import { ZonaAdultos } from './components/ZonaAdultos';
+import { ProgresoContext, useProgreso } from './hooks/useProgreso';
 import { AvisoVoz } from './components/AvisoVoz';
 import { soundEffects, speakText } from './utils/audio';
 import { Heart, HelpCircle } from 'lucide-react';
 
 export default function App() {
   const [seccionActual, setSeccionActual] = useState<SeccionApp>('aprende');
-  const [estrellas, setEstrellas] = useState<number>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('habla_chile_estrellas');
-      return saved ? parseInt(saved, 10) : 0;
-    }
-    return 0;
-  });
+  const progreso = useProgreso();
   const [hasStartedAudio, setHasStartedAudio] = useState(false);
-
-  useEffect(() => {
-    localStorage.setItem('habla_chile_estrellas', estrellas.toString());
-  }, [estrellas]);
-
-  const handleAddStar = () => {
-    setEstrellas((prev) => prev + 1);
-  };
 
   const handleFirstInteraction = () => {
     if (!hasStartedAudio) {
@@ -39,19 +27,20 @@ export default function App() {
   };
 
   return (
+    <ProgresoContext.Provider value={progreso}>
     <div
       onClick={handleFirstInteraction}
       className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50/40 to-yellow-50/50 flex flex-col font-['Fredoka',sans-serif] text-amber-950 select-none pb-12"
     >
       {/* Header with mascot, stars & audio controls */}
       <Header
-        stars={estrellas}
+        stars={progreso.estrellas}
       />
 
       <AvisoVoz />
 
       {/* Main 4-Section Giant Navigation Bar */}
-      <div className="py-2">
+      <div className="py-1 sm:py-2">
         <Navigation
           seccionActual={seccionActual}
           onCambiarSeccion={(nuevaSeccion) => setSeccionActual(nuevaSeccion)}
@@ -61,27 +50,27 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-2 flex flex-col items-center">
         {seccionActual === 'aprende' && (
-          <FlashcardsModule onAddStar={handleAddStar} />
+          <FlashcardsModule />
         )}
 
         {seccionActual === 'vocales' && (
-          <VocalesModule onAddStar={handleAddStar} />
+          <VocalesModule />
         )}
 
         {seccionActual === 'silabario' && (
-          <SilabarioModule onAddStar={handleAddStar} />
+          <SilabarioModule />
         )}
 
         {seccionActual === 'reto_r' && (
-          <RetoRModule onAddStar={handleAddStar} />
+          <RetoRModule />
         )}
 
         {seccionActual === 'repite' && (
-          <TocaYRepiteModule onAddStar={handleAddStar} />
+          <TocaYRepiteModule />
         )}
 
         {seccionActual === 'recompensas' && (
-          <QuizModule onAddStar={handleAddStar} />
+          <QuizModule />
         )}
       </main>
 
@@ -96,7 +85,7 @@ export default function App() {
               Fonoaudiología Infantil
             </span>
           </div>
-          <p className="text-xs text-amber-800/80 font-medium">
+          <p className="text-xs text-amber-800 font-medium">
             Vocabulario 100% chileno: choclo, palta, frutilla, chomba, quiltro, añañuca, copihue. Enfoque preventivo y terapéutico para el rotacismo y la conciencia fonológica.
           </p>
           <div className="pt-2 flex items-center justify-center gap-3">
@@ -110,9 +99,11 @@ export default function App() {
               <HelpCircle className="w-3.5 h-3.5" />
               <span>¿Cómo jugar?</span>
             </button>
+            <ZonaAdultos />
           </div>
         </div>
       </footer>
     </div>
+    </ProgresoContext.Provider>
   );
 }

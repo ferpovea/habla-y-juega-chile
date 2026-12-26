@@ -308,7 +308,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
 
 ### Fase 4. Que un niño pueda usarla
 
-- [ ] **T41. Guardar el progreso** · Depende de: T31 · Corrige D31, D32
+- [x] **T41. Guardar el progreso** · Depende de: T31 · Corrige D31, D32
   - **Archivos:** `src/hooks/useProgreso.ts`, `src/App.tsx` y los módulos.
   - **Hacer:** guarda por `id` palabras, vocales, letras y praxias. Conserva las estrellas actuales. Tolera datos dañados. Entrega una estrella por logro nuevo y una por práctica al día en cada ejercicio. Agrega "Borrar progreso" en la zona de adultos.
   - **Aceptación:** al recargar se mantiene todo. Tocar diez veces el mismo botón no da diez estrellas. Quien tenía estrellas las conserva.
@@ -497,6 +497,8 @@ npm run android:sync
 | 2026-12-26 | T35 | Las 12 palabras agregadas; total 229. Los totales en pantalla salen del diccionario. Cuentas de T31: 50 suaves, 53 fuertes, 16 con traba, 10 finales y 100 sin R. | - |
 | 2026-12-26 | T33 | `ApoyoVisual` común, 10 SVG propios más la carreta existente, minijuego con dibujos distintos (1000 preguntas simuladas). | Machi usa 🌿 de forma provisoria: el dibujo y `machi-mapuche.svg` requieren revisión cultural. Confirmar la licencia de `carreta-madera.svg` (`docs/imagenes.md`). |
 | 2026-12-26 | T15 | Registro en `src/data/audios.ts`, respaldo a la voz del dispositivo, guion en `docs/guion-grabacion.md` (`npm run generate:guion`) y R suave aislada apoyada («ara»), nunca «ra» sintetizado. Con pruebas. | Faltan las grabaciones (dependen del dueño) y la escucha por una persona chilena. |
+| 2026-12-26 | T41 | `useProgreso` guarda palabras, vocales, letras y praxias por id, conserva las estrellas, tolera datos dañados, una estrella por logro y por práctica al día, y «Borrar progreso» en «Zona de adultos». Comprobado en Edge (recarga y diez toques). | - |
+| 2026-12-26 | T42 | Tarjetas con dibujo, palabra, sílabas y tres acciones; el resto en «Más opciones»; menú compacto; `xs`, zoom, `es-CL`, botones de 48 px y movimiento reducido. En Edge a 360×740 todo visible y `axe-core` sin fallos de contraste ni de nombres. | Falta probar con un lector de pantalla y teclado en un equipo real. |
 
 ## 10. Fuentes para confirmar
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useProgresoContext } from '../hooks/useProgreso';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Mic, MicOff, Volume2, Sparkles, Star, RefreshCw, Check, AlertCircle, BookOpen, Dices } from 'lucide-react';
@@ -16,11 +17,8 @@ import { PermisoAdulto } from './PermisoAdulto';
 import { guardarDecision, leerDecision, type DecisionMicrofono } from '../utils/permisoMicrofono';
 import { evaluarPalabra } from '../utils/evaluarPalabra';
 
-interface TocaYRepiteProps {
-  onAddStar: () => void;
-}
-
-export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => {
+export const TocaYRepiteModule: React.FC = () => {
+  const { registrar } = useProgresoContext();
   const [palabraIndex, setPalabraIndex] = useState(0);
   const [transcript, setTranscript] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -103,12 +101,13 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
   };
 
   const celebrar = () => {
-    onAddStar();
+    const hayEstrella = registrar('repite', palabraActual.id);
     confetti({
       particleCount: 50,
       spread: 70,
       origin: { y: 0.6 }
     });
+    return hayEstrella;
   };
 
   const responder = (alternativas: string[]) => {
@@ -132,8 +131,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
     // Al segundo intento hay una estrella por practicar, distinta a la de acierto
     if (intentos.current === 2) {
-      celebrar();
-      const mensaje = frase('practicar');
+      const mensaje = frase(celebrar() ? 'practicar' : 'repasar');
       setFeedback(mensaje);
       speakText(mensaje);
       return;
@@ -169,13 +167,13 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
     soundEffects.playSuccess();
     setIsCorrect(true);
     setTranscript(palabraActual.palabra);
-    onAddStar();
+    const hayEstrella = registrar('repite', palabraActual.id);
     confetti({
       particleCount: 45,
       spread: 60,
       origin: { y: 0.6 }
     });
-    const mensaje = frase('practicar');
+    const mensaje = frase(hayEstrella ? 'practicar' : 'repasar');
     setFeedback(mensaje);
     speakText(mensaje);
   };
@@ -185,8 +183,8 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
       <div className="bg-[#FF6B6B] rounded-[40px] border-4 border-[#E65B5B] shadow-[0_12px_0_0_#E65B5B] p-6 sm:p-10 flex flex-col items-center text-center text-white relative overflow-hidden">
         {/* Top Bento Header */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="bg-white/90 text-[#FF6B6B] px-4 py-1.5 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm">
-            <Mic className="w-4 h-4 text-[#FF6B6B]" />
+          <span className="bg-white/90 text-[#C92A2A] px-4 py-1.5 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm">
+            <Mic className="w-4 h-4 text-[#C92A2A]" />
             <span>Toca el micrófono y repite la palabra</span>
           </span>
         </div>
@@ -206,7 +204,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
           </h3>
 
           <div className="flex flex-col items-center my-2">
-            <span className="text-[11px] font-black uppercase text-[#1A535C]/70 tracking-wider mb-1 flex items-center gap-1">
+            <span className="text-[11px] font-black uppercase text-[#1A535C] tracking-wider mb-1 flex items-center gap-1">
               <span>🔊 Toca cada sílaba:</span>
             </span>
             <div className="flex items-center justify-center gap-2">
@@ -254,7 +252,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
             </button>
           </div>
 
-          <p className="text-xs sm:text-sm font-bold text-[#1A535C]/80 mt-1 italic max-w-xs text-center">
+          <p className="text-xs sm:text-sm font-bold text-[#1A535C] mt-1 italic max-w-xs text-center">
             "{palabraActual.oracion || obtenerOracionPalabra(palabraActual)}"
           </p>
         </div>
@@ -278,7 +276,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
             className={`w-36 h-36 sm:w-44 sm:h-44 rounded-[40px] flex flex-col items-center justify-center transition-all border-4 select-none cursor-pointer ${
               isListening
                 ? 'bg-[#FFE66D] text-[#1A535C] border-white shadow-[0_10px_0_0_#F1C40F] ring-8 ring-white/50 animate-pulse'
-                : 'bg-white text-[#FF6B6B] border-white shadow-[0_12px_0_0_#d63031] hover:scale-105 active:translate-y-2 active:shadow-none'
+                : 'bg-white text-[#C92A2A] border-white shadow-[0_12px_0_0_#d63031] hover:scale-105 active:translate-y-2 active:shadow-none'
             }`}
           >
             {isListening ? (
@@ -288,8 +286,8 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
               </>
             ) : (
               <>
-                <Mic className="w-16 h-16 sm:w-20 sm:h-20 text-[#FF6B6B]" />
-                <span className="text-xs sm:text-sm font-black uppercase mt-1 tracking-wider text-[#FF6B6B]">Toca y Habla</span>
+                <Mic className="w-16 h-16 sm:w-20 sm:h-20 text-[#C92A2A]" />
+                <span className="text-xs sm:text-sm font-black uppercase mt-1 tracking-wider text-[#C92A2A]">Toca y Habla</span>
               </>
             )}
           </button>
@@ -338,14 +336,14 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
                 : 'bg-white/90 border-white text-[#1A535C] text-base shadow-sm'
             }`}
           >
-            {isCorrect ? <Check className="w-6 h-6 text-[#1A535C]" /> : <Sparkles className="w-5 h-5 text-[#FF6B6B]" />}
+            {isCorrect ? <Check className="w-6 h-6 text-[#1A535C]" /> : <Sparkles className="w-5 h-5 text-[#C92A2A]" />}
             <span>{feedback}</span>
           </div>
         )}
 
         {micErrorMessage && (
-          <div className="bg-white/90 text-[#FF6B6B] p-3.5 rounded-2xl text-xs sm:text-sm font-black max-w-md my-2 flex items-center gap-2 border border-white">
-            <AlertCircle className="w-5 h-5 text-[#FF6B6B] shrink-0" />
+          <div className="bg-white/90 text-[#C92A2A] p-3.5 rounded-2xl text-xs sm:text-sm font-black max-w-md my-2 flex items-center gap-2 border border-white">
+            <AlertCircle className="w-5 h-5 text-[#C92A2A] shrink-0" />
             <span>{micErrorMessage}</span>
           </div>
         )}

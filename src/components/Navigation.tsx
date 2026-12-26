@@ -96,8 +96,8 @@ export const Navigation: React.FC<NavigationProps> = ({ seccionActual, onCambiar
   };
 
   return (
-    <nav className="w-full max-w-6xl mx-auto px-4 py-2">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
+    <nav className="w-full max-w-6xl mx-auto px-2 sm:px-4 sm:py-2">
+      <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6">
         {ITEMS_MENU.map((item) => {
           const isSelected = seccionActual === item.id;
           return (
@@ -105,7 +105,8 @@ export const Navigation: React.FC<NavigationProps> = ({ seccionActual, onCambiar
               key={item.id}
               onClick={() => handleClick(item)}
               aria-label={`${item.titulo}: ${item.subtitulo}`}
-              className={`min-h-[100px] sm:min-h-[110px] p-3 sm:p-3.5 rounded-[26px] flex flex-col items-center justify-center text-center transition-all duration-200 relative overflow-hidden select-none border-4 ${
+              aria-current={isSelected ? 'page' : undefined}
+              className={`min-h-14 sm:min-h-[110px] p-1 sm:p-3.5 rounded-2xl sm:rounded-[26px] flex flex-col items-center justify-center text-center transition-all duration-200 relative overflow-hidden select-none border-4 ${
                 isSelected
                   ? `${item.bentoBg} ${item.bentoBorder} ${item.bentoShadow} scale-[1.02] z-10 translate-y-[-2px]`
                   : 'bg-white hover:bg-[#FFF9E6] border-[#F0F0F0] shadow-[0_5px_0_0_#E0E0E0] opacity-90 hover:opacity-100'
@@ -114,13 +115,13 @@ export const Navigation: React.FC<NavigationProps> = ({ seccionActual, onCambiar
               {isSelected && (
                 <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-white animate-ping" />
               )}
-              <span className="text-2xl sm:text-3xl filter drop-shadow-sm mb-1">
+              <span aria-hidden="true" className="text-2xl sm:text-3xl filter drop-shadow-sm sm:mb-1">
                 {item.icono}
               </span>
-              <span className={`text-xs sm:text-sm font-black uppercase tracking-tight leading-tight ${isSelected ? item.bentoText : 'text-[#1A535C]'}`}>
+              <span className={`hidden sm:block text-xs sm:text-sm font-black uppercase tracking-tight leading-tight ${isSelected ? item.bentoText : 'text-[#1A535C]'}`}>
                 {item.titulo}
               </span>
-              <span className={`text-[10px] sm:text-[11px] font-bold mt-0.5 leading-snug line-clamp-1 ${isSelected ? (item.id === 'aprende' || item.id === 'silabario' ? 'text-[#1A535C]/80' : 'text-white/90') : 'text-gray-500'}`}>
+              <span className={`hidden sm:block text-[10px] sm:text-[11px] font-bold mt-0.5 leading-snug line-clamp-1 ${isSelected ? (item.id === 'aprende' || item.id === 'silabario' ? 'text-[#1A535C]/80' : 'text-white/90') : 'text-gray-500'}`}>
                 {item.subtitulo}
               </span>
             </button>

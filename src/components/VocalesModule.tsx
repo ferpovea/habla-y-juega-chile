@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useProgresoContext } from '../hooks/useProgreso';
 import { frase } from '../data/frases';
 import { VOCALES_DATA, VocalInfo } from '../data/vocalesData';
 import { soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
@@ -6,14 +7,11 @@ import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-interface VocalesModuleProps {
-  onAddStar: () => void;
-}
-
-export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
+export const VocalesModule: React.FC = () => {
+  const { registrar, logrados } = useProgresoContext();
   const [indiceVocal, setIndiceVocal] = useState<number>(0);
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
-  const [aprendidas, setAprendidas] = useState<Set<string>>(new Set());
+  const aprendidas = logrados('vocales');
 
   const vocalActual: VocalInfo = VOCALES_DATA[indiceVocal];
   const despues = useTemporizadores();
@@ -74,9 +72,8 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
       spread: 70,
       origin: { y: 0.6 }
     });
-    onAddStar();
+    registrar('vocales', vocalActual.vocal);
 
-    setAprendidas((prev) => new Set([...prev, vocalActual.vocal]));
     speakText(`${frase('celebracion')} ¡Te aprendiste la vocal ${vocalActual.vocal}!`, {
       rate: 0.9,
       onSettled: (motivo) => {
@@ -116,7 +113,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
             <h2 className="text-2xl sm:text-3xl font-black text-amber-950 mt-1">
               🅰️ Las 5 Vocales Mágicas
             </h2>
-            <p className="text-xs sm:text-sm text-amber-800/80 font-medium">
+            <p className="text-xs sm:text-sm text-amber-800 font-medium">
               Toca cada vocal para escuchar cómo poner tu boquita y una palabra de ejemplo.
             </p>
           </div>
@@ -216,7 +213,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
             <h4 className="text-3xl sm:text-5xl font-black text-amber-950 tracking-tight">
               {vocalActual.palabraPrincipal.palabra}
             </h4>
-            <p className="text-xs sm:text-sm text-amber-800/80 font-medium max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-amber-800 font-medium max-w-md mx-auto">
               {vocalActual.palabraPrincipal.descripcion}
             </p>
           </div>
@@ -291,7 +288,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
               >
                 <div className="text-3xl filter drop-shadow-sm">{item.emoji}</div>
                 <div className="font-black text-sm text-amber-950">{item.palabra}</div>
-                <div className="text-[10px] font-bold text-amber-700/80">
+                <div className="text-[10px] font-bold text-amber-800">
                   {item.silabas.join('-')}
                 </div>
               </button>

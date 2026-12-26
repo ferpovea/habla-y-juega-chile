@@ -8,6 +8,7 @@ export const FRASES = {
   casi: ['¡Casi, casi! Escucha de nuevo y probemos juntos.'],
   noEscucho: ['No te escuché. Acércate un poquito y probemos otra vez.'],
   practicar: ['¡Qué bueno que practicaste! Ganaste una estrella.'],
+  repasar: ['¡Qué bueno que practicaste!'],
   cambio: ['¡Vamos con otra!']
 } as const;
 
