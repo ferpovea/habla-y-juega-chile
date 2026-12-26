@@ -232,7 +232,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Respuesta:** `correcta` da estrella. `casi` y `distinta` repiten el modelo con calma, sin decir "mal". Al segundo intento, da una estrella "por practicar", con un mensaje distinto al de acierto.
   - **Aceptación:** al cambiar de palabra mientras escucha, no se asigna estrella a la nueva. Cada error muestra su mensaje.
 
-- [ ] **T22. Autorización de un adulto** · Depende de: T21 · Corrige D36
+- [x] **T22. Autorización de un adulto** · Depende de: T21 · Corrige D36
   - **Archivos:** `src/components/PermisoAdulto.tsx`, `TocaYRepiteModule.tsx`, `docs/privacidad.md`.
   - **Hacer:** antes del primer uso, muestra a un adulto qué se escucha, para qué y que el servicio de voz del dispositivo puede procesarlo fuera del teléfono. Incluye una barrera simple para adultos, y las opciones "Permitir" y "Jugar sin micrófono". Permite cambiar la decisión después. Sin micrófono, todo debe seguir siendo jugable.
   - **Aceptación:** el sistema no pide el permiso antes de la autorización. La app no guarda audio ni transcripciones.
@@ -492,6 +492,7 @@ npm run android:sync
 | 2026-12-26 | T13 | Capacitor 9.2.1 y valores de su plantilla oficial (minSdk 26, SDK 37, AGP 9.4.1, Gradle 9.8.2, R8 en release). `cap doctor` sin errores, `android:sync` bien y `assembleDebug`/`assembleRelease` compilan con JDK 21. | Falta abrir la app en un teléfono. Aviso: `minSdk 26` deja fuera Android 7.1 y anteriores. La release minificada debe probarse. |
 | 2026-12-26 | T14 | Plugins 9.x de voz y reconocimiento, versiones web y nativa en `src/utils/voz/`, `queries` en el manifiesto y aviso para el adulto si no hay voz. Compila en debug y release. | Falta probar en un teléfono: con y sin internet, permiso negado y motor de voz desactivado. |
 | 2026-12-26 | T21 | `useReconocimiento`: detiene la voz, `es-CL` con respaldo `es-419`, varias alternativas, cancela al cambiar, salir u ocultar, mensajes por tipo de error y estrella por practicar al segundo intento. Cancelación y errores con pruebas. | Falta comprobarlo con un micrófono real. |
+| 2026-12-26 | T22 | `PermisoAdulto` con barrera de multiplicación, opciones «Permitir» y «Jugar sin micrófono», cambio posterior y `docs/privacidad.md`. No se guarda audio ni transcripciones. | Ley 21.719: fuentes no oficiales indican vigencia el 15-10-2027 (Ley 21.855). Falta confirmarlo en la BCN. |
 
 ## 10. Fuentes para confirmar
 

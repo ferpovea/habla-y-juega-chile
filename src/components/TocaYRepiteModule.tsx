@@ -10,6 +10,8 @@ import {
 } from '../utils/audio';
 import { useReconocimiento, MENSAJES_ERROR } from '../hooks/useReconocimiento';
 import { reconocedor } from '../utils/voz/plataforma';
+import { PermisoAdulto } from './PermisoAdulto';
+import { guardarDecision, leerDecision, type DecisionMicrofono } from '../utils/permisoMicrofono';
 import { evaluarPalabra } from '../utils/evaluarPalabra';
 
 interface TocaYRepiteProps {
@@ -37,6 +39,15 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
   };
 
   const intentos = useRef(0);
+  const [decision, setDecision] = useState<DecisionMicrofono>(leerDecision);
+  const [pidiendoPermiso, setPidiendoPermiso] = useState(false);
+
+  const decidir = (valor: 'permitido' | 'sin_microfono') => {
+    cancelar();
+    guardarDecision(valor);
+    setDecision(valor);
+    setPidiendoPermiso(false);
+  };
 
   // Palabras seleccionadas para practicar pronunciación
   const palabraActual: Palabra = DICCIONARIO_CHILE[palabraIndex];
@@ -133,6 +144,11 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
   const startListening = async () => {
     soundEffects.playPop();
+    // Antes de la autorización de un adulto no se pide el permiso al sistema
+    if (decision !== 'permitido') {
+      setPidiendoPermiso(true);
+      return;
+    }
     setTranscript('');
     setFeedback(null);
     setIsCorrect(null);
@@ -287,6 +303,27 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
               : 'Presiona el micrófono gigante y di la palabra'}
           </span>
         </div>
+
+        {(!hasMicSupport || decision === 'sin_microfono') && (
+          <p className="text-sm font-black text-white mb-2">
+            {hasMicSupport ? 'Jugando sin micrófono: di la palabra y toca el botón amarillo.' : MENSAJES_ERROR.no_disponible}
+          </p>
+        )}
+        {decision !== null && (
+          <button
+            type="button"
+            onClick={() => {
+              cancelar();
+              setPidiendoPermiso(true);
+            }}
+            className="min-h-12 px-4 text-xs font-black underline text-white"
+          >
+            Adultos: cambiar el permiso del micrófono
+          </button>
+        )}
+        {pidiendoPermiso && (
+          <PermisoAdulto onPermitir={() => decidir('permitido')} onSinMicrofono={() => decidir('sin_microfono')} />
+        )}
 
         {/* Results & Speech Feedback */}
         {transcript && (
