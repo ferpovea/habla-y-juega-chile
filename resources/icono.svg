@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Fondo y figura van separados para el icono adaptable de Android -->
+  <g id="fondo">
+    <rect width="1024" height="1024" fill="#4ECDC4"/>
+    <g fill="#fff" opacity=".13">
+      <path d="M512 512 L400 0 H624 Z"/><path d="M512 512 L1024 160 V384 Z"/>
+      <path d="M512 512 L1024 800 L880 1024 Z"/><path d="M512 512 L144 1024 L0 864 Z"/>
+      <path d="M512 512 L0 384 V160 Z"/>
+    </g>
+    <circle cx="512" cy="525" r="300" fill="#FFE66D"/>
+  </g>
+  <g id="figura" stroke="#1A535C" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cabeza y ojos de una sola silueta -->
+    <g fill="#6FD35B">
+      <circle cx="390" cy="392" r="116"/><circle cx="634" cy="392" r="116"/>
+      <ellipse cx="512" cy="566" rx="266" ry="206"/>
+    </g>
+    <g fill="#6FD35B" stroke="none">
+      <circle cx="390" cy="392" r="106"/><circle cx="634" cy="392" r="106"/>
+      <ellipse cx="512" cy="566" rx="256" ry="196"/>
+    </g>
+    <g fill="#fff" stroke-width="14">
+      <circle cx="390" cy="388" r="78"/><circle cx="634" cy="388" r="78"/>
+    </g>
+    <g stroke="none" fill="#1A535C">
+      <circle cx="402" cy="398" r="47"/><circle cx="622" cy="398" r="47"/>
+    </g>
+    <g stroke="none" fill="#fff">
+      <circle cx="420" cy="378" r="17"/><circle cx="640" cy="378" r="17"/>
+      <circle cx="388" cy="418" r="8"/><circle cx="608" cy="418" r="8"/>
+    </g>
+    <g stroke="none" fill="#FF6B6B" opacity=".75">
+      <ellipse cx="318" cy="568" rx="42" ry="27"/><ellipse cx="706" cy="568" rx="42" ry="27"/>
+    </g>
+    <!-- boca hablando -->
+    <path d="M384 556 Q512 590 640 556 Q622 710 512 712 Q402 710 384 556 Z" fill="#7A2233"/>
+    <path d="M440 674 Q512 616 584 674 Q556 702 512 702 Q468 702 440 674 Z" fill="#FF8A8A" stroke="none"/>
+  </g>
+</svg>

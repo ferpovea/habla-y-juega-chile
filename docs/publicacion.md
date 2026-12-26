@@ -11,7 +11,7 @@ Preparado el 26-12-2026. Las reglas de Play cambian: revisa cada enlace antes de
 | Nombre y correo de la persona responsable, en la política y en la app | Dueño |
 | Publicar [privacidad.md](privacidad.md) como página web con HTTPS, sin inicio de sesión (no sirve un PDF) | Dueño |
 | Confirmar las licencias de las imágenes ([imagenes.md](imagenes.md)) | Dueño |
-| Icono 512×512, gráfico de 1024×500, capturas y textos de la ficha | Dueño |
+| Gráfico de 1024×500, capturas y textos de la ficha (el icono de 512×512 está en `resources/icono-play-512.png`) | Dueño |
 
 ## Versión
 
