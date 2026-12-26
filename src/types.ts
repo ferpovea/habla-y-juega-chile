@@ -1,6 +1,7 @@
-export type CategoriaId = 'vocales_consonantes' | 'r_suave' | 'r_fuerte' | 'chile';
+export type CategoriaId = 'vocales_consonantes' | 'r_suave' | 'r_fuerte' | 'r_traba' | 'chile';
 
-export type TipoR = 'suave' | 'fuerte' | 'no';
+// suave: un golpe entre vocales; traba: tr, br, fr...; final: al final de sílaba (bar-co)
+export type TipoR = 'suave' | 'fuerte' | 'traba' | 'final' | 'no';
 
 export interface Palabra {
   id: string;

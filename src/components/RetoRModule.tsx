@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Volume2, Star, CheckCircle, ArrowRight, Play, Sparkles, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PRAXIAS_FONOAUDIOLOGICAS, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
+import { ordenarRSuave } from '../data/ordenR';
 import { Praxia, EtapaRetoR, Palabra } from '../types';
 import { soundEffects, speakText, speakWordSlow, speakSyllable } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
@@ -38,13 +39,13 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
 
   // R Suave words
   const palabrasRSuave = React.useMemo(() => {
-    return DICCIONARIO_CHILE.filter(p => p.tipoR === 'suave' || p.categoria === 'r_suave');
+    return ordenarRSuave(DICCIONARIO_CHILE.filter(p => p.tipoR === 'suave'));
   }, []);
   const [indiceRSuave, setIndiceRSuave] = useState(0);
 
   // R Fuerte words
   const palabrasRFuerte = React.useMemo(() => {
-    return DICCIONARIO_CHILE.filter(p => p.tipoR === 'fuerte' || p.categoria === 'r_fuerte');
+    return DICCIONARIO_CHILE.filter(p => p.tipoR === 'fuerte');
   }, []);
   const [indiceRFuerte, setIndiceRFuerte] = useState(0);
 

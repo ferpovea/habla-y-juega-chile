@@ -240,7 +240,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
 
 ### Fase 3. Contenido correcto y chileno
 
-- [ ] **T31. Clasificar bien la R** · Depende de: T02 · Corrige D19 a D22
+- [x] **T31. Clasificar bien la R** · Depende de: T02 · Corrige D19 a D22
   - **Archivos:** `src/types.ts`, `src/data/palabras*.ts`, `FlashcardsModule.tsx`, `RetoRModule.tsx`.
   - **Hacer:** amplía `TipoR` a `'suave' | 'fuerte' | 'traba' | 'final' | 'no'`.
     - **traba (14):** Estrella, Bruja, Brazo, Princesa, Dragón, Frambuesa, Grillo, Tren, Ostras, Trompeta, Cruz, Frutilla, Quiltro, Trompo.
@@ -487,6 +487,7 @@ npm run android:sync
 | 2026-12-26 | T11 | Sesiones cancelables en `src/utils/voz/`, `speakSequence`, `onEnd`/`onSettled`, temporizadores ligados a la sección y silencio que apaga la voz. Verificado con motor y `speechSynthesis` simulados. | Falta comprobarlo de oído en un equipo real. |
 | 2026-12-26 | T12 | `es-CL`, luego Latinoamérica, España y resto; naturales primero dentro del grupo. Con pruebas. | Falta comparar de oído la voz chilena con las otras. |
 | 2026-12-26 | T20 | `src/utils/evaluarPalabra.ts` con los 10 casos de la tabla. | Resolución: si la alternativa más probable es `casi`, una menos probable no la convierte en `correcta`. |
+| 2026-12-26 | T31 | `TipoR` ampliado, categoría `r_traba`, reto filtrado por `tipoR` y ordenado desde Pera. Cuentas 48/53/14/10/93 verificadas. | - |
 
 ## 10. Fuentes para confirmar
 

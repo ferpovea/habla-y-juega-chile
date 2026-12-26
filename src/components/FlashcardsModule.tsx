@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Volume2, ChevronLeft, ChevronRight, Sparkles, Star, FastForward, BookOpen, Dices, Shuffle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
-import { Palabra, CategoriaId } from '../types';
+import { Palabra, CategoriaId, TipoR } from '../types';
 import { soundEffects, speakText, speakWordSlow, speakSyllable, stopSpeaking, type Motivo } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
@@ -18,6 +18,13 @@ const renderApoyoVisual = (apoyoVisual: string, className: string) => {
   }
 
   return <span className={className}>{apoyoVisual}</span>;
+};
+
+const ETIQUETAS_R: Record<Exclude<TipoR, 'no'>, { texto: string; color: string }> = {
+  suave: { texto: 'R Suave (1 golpe)', color: 'bg-[#4ECDC4] text-white border-[#45B7AF]' },
+  fuerte: { texto: 'R Fuerte (RR)', color: 'bg-[#FF6B6B] text-white border-[#E65B5B]' },
+  traba: { texto: 'R con amigas', color: 'bg-[#A29BFE] text-white border-[#6C5CE7]' },
+  final: { texto: 'R al final de la sílaba', color: 'bg-[#FFE66D] text-[#1A535C] border-[#F1C40F]' }
 };
 
 export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar }) => {
@@ -158,6 +165,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
     { id: 'vocales_consonantes', nombre: 'Vocales y Consonantes', emoji: '🔤', color: 'bg-[#FF6B6B] text-white border-[#E65B5B]' },
     { id: 'r_suave', nombre: 'R Suave', emoji: '🍐', color: 'bg-[#4ECDC4] text-white border-[#45B7AF]' },
     { id: 'r_fuerte', nombre: 'R Fuerte y RR', emoji: '🦁', color: 'bg-[#FF6B6B] text-white border-[#E65B5B]' },
+    { id: 'r_traba', nombre: 'R con amigas (tr, br, fr)', emoji: '🚂', color: 'bg-[#A29BFE] text-white border-[#6C5CE7]' },
     { id: 'chile', nombre: 'Chile Lindo', emoji: '🇨🇱', color: 'bg-[#A29BFE] text-white border-[#6C5CE7]' },
   ];
 
@@ -206,12 +214,8 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
               </span>
 
               {palabraActual.tipoR !== 'no' && (
-                <span className={`px-4 py-1.5 rounded-full font-black text-xs uppercase border ${
-                  palabraActual.tipoR === 'suave'
-                    ? 'bg-[#4ECDC4] text-white border-[#45B7AF]'
-                    : 'bg-[#FF6B6B] text-white border-[#E65B5B]'
-                }`}>
-                  {palabraActual.tipoR === 'suave' ? 'R Suave (1 vibración)' : 'R Fuerte (RR)'}
+                <span className={`px-4 py-1.5 rounded-full font-black text-xs uppercase border ${ETIQUETAS_R[palabraActual.tipoR].color}`}>
+                  {ETIQUETAS_R[palabraActual.tipoR].texto}
                 </span>
               )}
 

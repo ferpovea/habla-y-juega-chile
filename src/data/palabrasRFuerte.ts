@@ -637,7 +637,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     tipoR: 'fuerte',
     apoyoVisual: '🐦',
     textoPronunciacion: 'Gorrión',
-    silabas: ['Go', 'rri', 'ón'],
+    silabas: ['Go', 'rrión'],
     descripcionChilena: 'RR Fuerte: pajarito chileno regalón que come miguitas.',
     oracion: 'El gorrión picotea miguitas de pan en el suelo.'
   },
@@ -670,10 +670,10 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
   {
     id: 'zorrillo',
     palabra: 'Chingue',
-    categoria: 'r_fuerte',
-    categoriaNombre: 'Reto R Fuerte (RR)',
+    categoria: 'chile',
+    categoriaNombre: 'Cosas y Animalitos de Chile',
     fonemaDestacado: 'CH',
-    tipoR: 'fuerte',
+    tipoR: 'no',
     apoyoVisual: '🦨',
     textoPronunciacion: 'Chingue',
     silabas: ['Chin', 'gue'],
