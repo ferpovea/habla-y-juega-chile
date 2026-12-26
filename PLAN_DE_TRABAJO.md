@@ -289,7 +289,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Minijuego:** exige que las tres opciones tengan dibujos distintos.
   - **Aceptación:** en 1000 preguntas simuladas nunca se repite un dibujo. Ninguna pantalla muestra una ruta como texto.
 
-- [ ] **T34. Frases naturales** · Depende de: T11 · Corrige D30
+- [x] **T34. Frases naturales** · Depende de: T11 · Corrige D30
   - **Archivos:** `src/data/frases.ts` y todos los usos de `¡Seco!`.
   - **Hacer:** reúne las frases por situación y evita repetir la anterior. Propuesta:
     - **Saludo:** "¡Hola! Soy Rocío, la ranita. ¿Juguemos a hablar?"
@@ -493,6 +493,7 @@ npm run android:sync
 | 2026-12-26 | T14 | Plugins 9.x de voz y reconocimiento, versiones web y nativa en `src/utils/voz/`, `queries` en el manifiesto y aviso para el adulto si no hay voz. Compila en debug y release. | Falta probar en un teléfono: con y sin internet, permiso negado y motor de voz desactivado. |
 | 2026-12-26 | T21 | `useReconocimiento`: detiene la voz, `es-CL` con respaldo `es-419`, varias alternativas, cancela al cambiar, salir u ocultar, mensajes por tipo de error y estrella por practicar al segundo intento. Cancelación y errores con pruebas. | Falta comprobarlo con un micrófono real. |
 | 2026-12-26 | T22 | `PermisoAdulto` con barrera de multiplicación, opciones «Permitir» y «Jugar sin micrófono», cambio posterior y `docs/privacidad.md`. No se guarda audio ni transcripciones. | Ley 21.719: fuentes no oficiales indican vigencia el 15-10-2027 (Ley 21.855). Falta confirmarlo en la BCN. |
+| 2026-12-26 | T34 | `src/data/frases.ts` por situación, sin repetir la anterior; una prueba revisa género, términos a evitar y un modismo por frase. Los botones manuales ya no dicen que la app escuchó. | - |
 
 ## 10. Fuentes para confirmar
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { frase } from '../data/frases';
 import { VOCALES_DATA, VocalInfo } from '../data/vocalesData';
 import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
@@ -75,7 +76,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
     onAddStar();
 
     setAprendidas((prev) => new Set([...prev, vocalActual.vocal]));
-    speakText(`¡Seco! ¡Te aprendiste la vocal ${vocalActual.vocal}!`, {
+    speakText(`${frase('celebracion')} ¡Te aprendiste la vocal ${vocalActual.vocal}!`, {
       rate: 0.9,
       onSettled: (motivo) => {
         // Avanzar automáticamente a la siguiente vocal con la pausa pedagógica

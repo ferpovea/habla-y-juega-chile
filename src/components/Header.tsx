@@ -1,4 +1,5 @@
 import React from 'react';
+import { frase } from '../data/frases';
 import { Volume2, VolumeX } from 'lucide-react';
 import { soundEffects, speakText } from '../utils/audio';
 
@@ -17,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({ stars }) => {
 
   const handleMascotClick = () => {
     soundEffects.playPop();
-    speakText('¡Hola amiguito! Soy Rocío la ranita. ¡Vamos a jugar y hablar bacán!');
+    speakText(frase('saludo'));
   };
 
   return (

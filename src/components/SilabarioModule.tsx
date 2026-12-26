@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
 import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
@@ -92,7 +93,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
     onAddStar();
 
     setLetrasCompletadas((prev) => new Set([...prev, letraActual.id]));
-    speakText(`¡Seco! ¡Completaste la ${letraActual.nombre}!`, {
+    speakText(`${frase('celebracion')} ¡Completaste la ${letraActual.nombre}!`, {
       rate: 0.9,
       onSettled: (motivo) => {
         // Avanzar automáticamente a la siguiente letra

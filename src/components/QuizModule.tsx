@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { frase } from '../data/frases';
 import { Volume2, Star, Sparkles, RefreshCw, Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { DICCIONARIO_CHILE, FRASES_CHILENAS_MOTIVACION } from '../data/diccionario';
+import { DICCIONARIO_CHILE } from '../data/diccionario';
 import { Palabra } from '../types';
 import { soundEffects, speakText, alTerminarVoz } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
@@ -81,9 +82,9 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
         origin: { y: 0.6 }
       });
 
-      const frase = FRASES_CHILENAS_MOTIVACION[Math.floor(Math.random() * FRASES_CHILENAS_MOTIVACION.length)];
+      const celebracion = frase('celebracion');
       // Pasar a la siguiente automáticamente al terminar de festejar
-      speakText(`${frase} ¡Es ${opcion.palabra}!`, {
+      speakText(`${celebracion} ¡Es ${opcion.palabra}!`, {
         onSettled: () => despues(generarNuevaPregunta, 600)
       });
     } else {
@@ -190,7 +191,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
             <Sparkles className="w-6 h-6 text-[#1A535C]" />
             <span>
               {acierto
-                ? '¡Súper bacán! ¡Acertaste! ⭐⭐⭐'
+                ? '¡Qué bacán! ¡Acertaste! ⭐⭐⭐'
                 : '¡Casi casi! Intenta con otra tarjeta.'}
             </span>
           </div>

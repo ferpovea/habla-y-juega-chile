@@ -172,11 +172,3 @@ export const PRAXIAS_FONOAUDIOLOGICAS: Praxia[] = [
     colorFondo: 'from-purple-100 to-indigo-200'
   }
 ];
-
-export const FRASES_CHILENAS_MOTIVACION = [
-  '¡Seco! ¡Lo hiciste bacán!',
-  '¡Súper bien! ¡Qué linda pronunciación!',
-  '¡Excelente! ¡Estás hablando clarito!',
-  '¡Guau, eres una estrella chilena!',
-  '¡Bien jugado! ¡Sigue así de genial!'
-];

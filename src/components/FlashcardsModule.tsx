@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { frase } from '../data/frases';
 import { Volume2, ChevronLeft, ChevronRight, Sparkles, Star, FastForward, BookOpen, Dices, Shuffle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
@@ -153,7 +154,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
         spread: 60,
         origin: { y: 0.6 }
       });
-      speakText(`¡Seco! ¡Aprendiste ${palabra.palabra}!`, { onSettled: pasarALaSiguiente });
+      speakText(`${frase('celebracion')} ¡Aprendiste ${palabra.palabra}!`, { onSettled: pasarALaSiguiente });
     } else {
       soundEffects.playPop();
       speakText(`¡Ya te sabes ${palabra.palabra}! ¡Vamos por la siguiente!`, { onSettled: pasarALaSiguiente });

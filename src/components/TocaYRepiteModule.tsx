@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { frase } from '../data/frases';
 import { Mic, MicOff, Volume2, Sparkles, Star, RefreshCw, Check, AlertCircle, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { DICCIONARIO_CHILE, FRASES_CHILENAS_MOTIVACION, obtenerOracionPalabra } from '../data/diccionario';
+import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { Palabra } from '../types';
 import {
   soundEffects,
@@ -95,7 +96,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
       }
     }
     setPalabraIndex(siguiente);
-    speakText(`Ahora digamos: ${DICCIONARIO_CHILE[siguiente].textoPronunciacion}`);
+    speakText(`${frase('cambio')} Ahora digamos: ${DICCIONARIO_CHILE[siguiente].textoPronunciacion}`);
   };
 
   const celebrar = () => {
@@ -117,7 +118,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
       intentos.current = 0;
       soundEffects.playSuccess();
       celebrar();
-      const motivacion = FRASES_CHILENAS_MOTIVACION[Math.floor(Math.random() * FRASES_CHILENAS_MOTIVACION.length)];
+      const motivacion = frase('acierto');
       setFeedback(motivacion);
       speakText(motivacion);
       return;
@@ -129,7 +130,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
     // Al segundo intento hay una estrella por practicar, distinta a la de acierto
     if (intentos.current === 2) {
       celebrar();
-      const mensaje = '¡Qué bueno que practicaste! Ganaste una estrella.';
+      const mensaje = frase('practicar');
       setFeedback(mensaje);
       speakText(mensaje);
       return;
@@ -137,7 +138,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
     const mensaje = resultado === 'no_escuchada'
       ? MENSAJES_ERROR.silencio
-      : '¡Casi, casi! Escucha de nuevo y probemos juntos.';
+      : frase('casi');
     setFeedback(mensaje);
     speakText(`${mensaje} ${palabraActual.textoPronunciacion}`);
   };
@@ -171,9 +172,9 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
       spread: 60,
       origin: { y: 0.6 }
     });
-    const frase = '¡Seco! ¡Te escuché súper clarito!';
-    setFeedback(frase);
-    speakText(frase);
+    const mensaje = frase('practicar');
+    setFeedback(mensaje);
+    speakText(mensaje);
   };
 
   return (

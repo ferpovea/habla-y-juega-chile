@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { frase } from '../data/frases';
 import { Volume2, Star, CheckCircle, ArrowRight, Play, Sparkles, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PRAXIAS_FONOAUDIOLOGICAS, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
@@ -95,7 +96,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
     soundEffects.playSuccess();
     onAddStar();
     confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
-    celebrarYSeguir(`¡Seco! ¡Muy bien dicho: ${palabra.palabra}!`, () => {
+    celebrarYSeguir(frase('practicar'), () => {
       const siguiente = (indiceRSuave + 1) % palabrasRSuave.length;
       setIndiceRSuave(siguiente);
       speakText(palabrasRSuave[siguiente].textoPronunciacion);
@@ -106,7 +107,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
     soundEffects.playSuccess();
     onAddStar();
     confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
-    celebrarYSeguir(`¡Bacán! ¡Qué bien te salió ${palabra.palabra}!`, () => {
+    celebrarYSeguir(frase('practicar'), () => {
       const siguiente = (indiceRFuerte + 1) % palabrasRFuerte.length;
       setIndiceRFuerte(siguiente);
       speakText(palabrasRFuerte[siguiente].textoPronunciacion);

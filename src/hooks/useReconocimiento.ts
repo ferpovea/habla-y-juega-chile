@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { FRASES } from '../data/frases';
 import { stopSpeaking } from '../utils/audio';
 import { reconocedor } from '../utils/voz/plataforma';
 import { FalloEscucha, type ErrorEscucha } from '../utils/voz/reconocedor';
@@ -11,7 +12,7 @@ export interface Escucha {
 export const MENSAJES_ERROR: Record<Exclude<ErrorEscucha, 'cancelado'>, string> = {
   permiso: 'Para la persona adulta: falta permitir el micrófono en los ajustes.',
   red: 'Sin conexión, el micrófono no puede escuchar. Sigamos jugando sin él.',
-  silencio: 'No te escuché. Acércate un poquito y probemos otra vez.',
+  silencio: FRASES.noEscucho[0],
   idioma: 'Para la persona adulta: este equipo no tiene reconocimiento de voz en español.',
   no_disponible: 'El micrófono no está disponible en este equipo. Usa el botón amarillo.',
   otro: 'No pudimos usar el micrófono. Probemos otra vez.'
