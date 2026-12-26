@@ -301,7 +301,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Regla:** máximo un modismo por frase. En instrucciones y consejos de articulación, usa español claro sin modismos.
   - **Aceptación:** ninguna frase supone el género del niño ni usa términos de la lista "Evitar" del glosario.
 
-- [ ] **T35. Vocabulario que falta** · Depende de: T31 · Corrige D29
+- [x] **T35. Vocabulario que falta** · Depende de: T31 · Corrige D29
   - **Archivos:** `palabrasChile.ts`, `diccionario.ts`.
   - **Hacer:** agrega, con oración, dibujo y campos completos: Guagua (Gua-gua), Añañuca (A-ña-ñu-ca), Mamadera (Ma-ma-de-ra), Cabritas (Ca-bri-tas), Chinita (Chi-ni-ta), Chancho (Chan-cho), Micro (Mi-cro), Completo (Com-ple-to), Polerón (Po-le-rón), Humita (Hu-mi-ta), Queque (Que-que) y Enfermera (En-fer-me-ra).
   - **Aceptación:** pasan las pruebas de datos y los totales visibles se calculan desde el diccionario, no con "+200" escrito a mano. El total queda en 229 palabras. Actualiza las cuentas de T31.
@@ -494,6 +494,7 @@ npm run android:sync
 | 2026-12-26 | T21 | `useReconocimiento`: detiene la voz, `es-CL` con respaldo `es-419`, varias alternativas, cancela al cambiar, salir u ocultar, mensajes por tipo de error y estrella por practicar al segundo intento. Cancelación y errores con pruebas. | Falta comprobarlo con un micrófono real. |
 | 2026-12-26 | T22 | `PermisoAdulto` con barrera de multiplicación, opciones «Permitir» y «Jugar sin micrófono», cambio posterior y `docs/privacidad.md`. No se guarda audio ni transcripciones. | Ley 21.719: fuentes no oficiales indican vigencia el 15-10-2027 (Ley 21.855). Falta confirmarlo en la BCN. |
 | 2026-12-26 | T34 | `src/data/frases.ts` por situación, sin repetir la anterior; una prueba revisa género, términos a evitar y un modismo por frase. Los botones manuales ya no dicen que la app escuchó. | - |
+| 2026-12-26 | T35 | Las 12 palabras agregadas; total 229. Los totales en pantalla salen del diccionario. Cuentas de T31: 50 suaves, 53 fuertes, 16 con traba, 10 finales y 100 sin R. | - |
 
 ## 10. Fuentes para confirmar
 

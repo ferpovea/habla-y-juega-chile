@@ -65,11 +65,11 @@ describe('datos del diccionario', () => {
     expect(silabas('Chucao')).toEqual(['Chu', 'ca', 'o']);
   });
 
-  it('reparte las 217 palabras por tipo de R', () => {
+  it('reparte las 229 palabras por tipo de R', () => {
     const cuenta = (tipo: string) => DICCIONARIO_CHILE.filter(p => p.tipoR === tipo).length;
-    expect(DICCIONARIO_CHILE).toHaveLength(217);
+    expect(DICCIONARIO_CHILE).toHaveLength(229);
     expect([cuenta('suave'), cuenta('fuerte'), cuenta('traba'), cuenta('final'), cuenta('no')])
-      .toEqual([47, 53, 14, 10, 93]);
+      .toEqual([50, 53, 16, 10, 100]);
   });
 
   it('empieza la R suave por Pera', () => {

@@ -356,7 +356,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
               <button
                 onClick={handlePalabraAlAzar}
                 className="bg-[#A29BFE] hover:bg-[#8e85fd] text-white px-5 py-4 rounded-[26px] font-black text-base sm:text-lg flex items-center gap-2.5 shadow-[0_8px_0_0_#6C5CE7] active:translate-y-1 active:shadow-none transition-all cursor-pointer"
-                title="Elegir y escuchar una palabra al azar de las 200+"
+                title={`Elegir y escuchar una palabra al azar de las ${DICCIONARIO_CHILE.length}`}
                 aria-label="Palabra al azar"
               >
                 <Dices className="w-6 h-6 text-white" />
@@ -424,7 +424,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
       <div className="bg-white rounded-[36px] p-6 sm:p-8 shadow-[0_12px_0_0_#E0E0E0] border-4 border-[#F0F0F0]">
         <h3 className="text-base font-black text-[#1A535C] uppercase tracking-wide mb-4 flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-[#F1C40F]" />
-          <span>Gran Diccionario Chileno (+200 palabras • {palabrasFiltradas.length} disponibles):</span>
+          <span>Gran Diccionario Chileno ({DICCIONARIO_CHILE.length} palabras • {palabrasFiltradas.length} disponibles):</span>
         </h3>
         <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3">
           {palabrasFiltradas.map((palabra, idx) => {

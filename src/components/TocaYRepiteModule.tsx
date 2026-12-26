@@ -368,7 +368,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
           <button
             onClick={handleSiguientePalabra}
             className="px-6 py-3.5 rounded-2xl bg-[#1A535C] hover:bg-[#154249] text-white font-black text-sm uppercase shadow-[0_4px_0_0_#0e383e] active:translate-y-1 active:shadow-none flex items-center gap-2 transition-all cursor-pointer"
-            title="Elegir otra palabra al azar de las 200+"
+            title={`Elegir otra palabra al azar de las ${DICCIONARIO_CHILE.length}`}
           >
             <Dices className="w-5 h-5 text-[#FFE66D]" />
             <span>Otra palabra al azar 🎲</span>

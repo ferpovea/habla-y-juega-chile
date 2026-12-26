@@ -4,7 +4,7 @@ import { PALABRAS_R_SUAVE } from './palabrasRSuave';
 import { PALABRAS_R_FUERTE } from './palabrasRFuerte';
 import { PALABRAS_CHILE } from './palabrasChile';
 
-// DICCIONARIO MAESTRO CHILENO (+200 PALABRAS FONOLÓGICAS)
+// DICCIONARIO MAESTRO CHILENO (PALABRAS FONOLÓGICAS)
 export const DICCIONARIO_CHILE: Palabra[] = [
   ...PALABRAS_VOCALES_CONSONANTES,
   ...PALABRAS_R_SUAVE,

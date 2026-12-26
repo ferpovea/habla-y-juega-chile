@@ -1,4 +1,5 @@
 import React from 'react';
+import { DICCIONARIO_CHILE } from '../data/diccionario';
 import { frase } from '../data/frases';
 import { Volume2, VolumeX } from 'lucide-react';
 import { soundEffects, speakText } from '../utils/audio';
@@ -44,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ stars }) => {
               </span>
             </div>
             <p className="text-xs sm:text-sm font-bold text-[#4ECDC4] hidden xs:block">
-              +200 Palabras al Azar • Fonemas, R y Vocabulario
+              {DICCIONARIO_CHILE.length} Palabras al Azar • Fonemas, R y Vocabulario
             </p>
           </div>
         </div>
