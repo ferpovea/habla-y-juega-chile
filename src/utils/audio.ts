@@ -300,7 +300,8 @@ export function speakText(text: string, options?: OpcionesVoz) {
  */
 export function fonetizarSilabaParaVoz(s: string): string {
   if (!s) return '';
-  const sil = s.trim().toLowerCase();
+  // "rr" y "ll" al empezar también se deletrean: "ro" ya suena fuerte y "ya" suena igual que "lla".
+  const sil = s.trim().toLowerCase().replace(/^rr/, 'r').replace(/^ll/, 'y');
 
   // Diccionario prioritario de excepciones químicas y abreviaturas que TTS normaliza
   const MAPA_EXCEPCIONES: Record<string, string> = {
@@ -371,7 +372,13 @@ export function fonetizarSilabaParaVoz(s: string): string {
     yu: 'yú',
     za: 'zá',
     zo: 'zó',
-    zu: 'zú'
+    zu: 'zú',
+    // Medidas con el motor de Google: escritas tal cual, las deletrea
+    gle: 'glé',
+    dra: 'drá',
+    ul: 'hul',
+    fle: 'flé',
+    em: 'hem'
   };
 
   if (MAPA_EXCEPCIONES[sil]) {
@@ -383,44 +390,8 @@ export function fonetizarSilabaParaVoz(s: string): string {
     return sil;
   }
 
-  // Si ya tiene tilde ortográfica, está 100% libre de colisión con símbolos químicos
-  if (/[áéíóú]/.test(sil)) {
-    return sil;
-  }
-
-  // Regla fonética general: acentuar la vocal principal del núcleo silábico
-  // Diptongos: Vocal abierta (a, e, o) + vocal cerrada (i, u)
-  if (/([aeo])([iu])/.test(sil)) {
-    return sil.replace(/([aeo])([iu])/, (_, v1, v2) => {
-      const acc: Record<string, string> = { a: 'á', e: 'é', o: 'ó' };
-      return (acc[v1] || v1) + v2;
-    });
-  }
-  // Vocal cerrada (i, u) + vocal abierta (a, e, o)
-  if (/([iu])([aeo])/.test(sil)) {
-    return sil.replace(/([iu])([aeo])/, (_, v1, v2) => {
-      const acc: Record<string, string> = { a: 'á', e: 'é', o: 'ó' };
-      return v1 + (acc[v2] || v2);
-    });
-  }
-  // Dos vocales cerradas (ui, iu)
-  if (/([iu])([iu])/.test(sil)) {
-    return sil.replace(/([iu])([iu])/, (_, v1, v2) => {
-      const acc: Record<string, string> = { i: 'í', u: 'ú' };
-      return v1 + (acc[v2] || v2);
-    });
-  }
-
-  // Vocal única en la sílaba
-  const mapVocal: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
-  for (let i = sil.length - 1; i >= 0; i--) {
-    const char = sil[i];
-    if (mapVocal[char]) {
-      return sil.substring(0, i) + mapVocal[char] + sil.substring(i + 1);
-    }
-  }
-
-  return sil;
+  // El resto va sin tilde: el motor deletrea lo que no reconoce ("lój" lo lee "ele, o con acento, jota").
+  return sil.normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
 }
 
 // Reproduce una sílaba individual

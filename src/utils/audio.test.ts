@@ -7,6 +7,7 @@ import {
   speakText,
   stopSpeaking
 } from './audio';
+import { DICCIONARIO_CHILE } from '../data/diccionario';
 import { codigoIdioma, elegirVoz } from './voz/elegirVoz';
 import type { MotorVoz } from './voz/motor';
 import { usarMotor } from './voz/secuencia';
@@ -52,6 +53,21 @@ describe('fonetizarSilabaParaVoz', () => {
   it('evita que el motor lea símbolos químicos', () => {
     expect(fonetizarSilabaParaVoz('na')).toBe('ná');
     expect(fonetizarSilabaParaVoz('ca')).toBe('cá');
+  });
+
+  it('no envía textos que el motor deletrea (loj → "ele, o con acento, jota")', () => {
+    const casos = {
+      loj: 'loj', tro: 'tro', fru: 'fru', char: 'char', ár: 'ar', or: 'or', em: 'hem', fle: 'flé', ul: 'hul', gle: 'glé', dra: 'drá',
+      rro: 'ro', rra: 'rá', rrón: 'ron', rril: 'ril', lla: 'yá', lle: 'yé', llu: 'yú', ñón: 'ñon'
+    };
+    for (const [silaba, voz] of Object.entries(casos)) expect(fonetizarSilabaParaVoz(silaba), silaba).toBe(voz);
+  });
+
+  it('en todas las palabras, solo pone tilde a sílabas ya comprobadas', () => {
+    const malas = DICCIONARIO_CHILE.flatMap(p => p.silabas)
+      .map(fonetizarSilabaParaVoz)
+      .filter(voz => /^(rr|ll)/.test(voz) || (/[áéíóú]/.test(voz) && !/^([^aeiou]?[áéíóú]|[áíó][lnst]|glé|drá|flé)$/.test(voz)));
+    expect(malas).toEqual([]);
   });
 });
 

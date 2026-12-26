@@ -3,7 +3,7 @@ import { useProgresoContext } from '../hooks/useProgreso';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
-import { soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
+import { fonetizarSilabaParaVoz, soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
 import { rSuaveApoyada } from '../utils/voz/claves';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
@@ -58,7 +58,7 @@ export const SilabarioModule: React.FC = () => {
     speakSequence(
       [
         { texto: item.silaba, esSilaba: true, rSuave, pausaDespues: 150 },
-        { texto: `${rSuave ? rSuaveApoyada(item.silaba) : item.silaba} de ${item.ejemploPalabra}`, rate: 0.88 }
+        { texto: `${rSuave ? rSuaveApoyada(item.silaba) : fonetizarSilabaParaVoz(item.silaba)} de ${item.ejemploPalabra}`, rate: 0.88 }
       ],
       { onSettled: () => setSilabaActiva(prev => (prev === item.silaba ? null : prev)) }
     );
