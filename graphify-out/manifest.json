@@ -1,91 +1,91 @@
 {
   "src/App.tsx": {
-    "mtime": 1798306722.0489838,
-    "seen": 1798307114.7375221,
+    "mtime": 1798307225.5410507,
+    "seen": 1798309052.3696768,
     "ast_hash": "838ccd22b50601f38acb0e79e9100810",
     "semantic_hash": ""
   },
   "src/components/FlashcardsModule.tsx": {
-    "mtime": 1798306469.1511245,
-    "seen": 1798307114.7375429,
+    "mtime": 1798307225.6148436,
+    "seen": 1798309052.3697112,
     "ast_hash": "8e0faeba0b569f90dc16189e5cd44acd",
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1798306469.163943,
-    "seen": 1798307114.7375455,
+    "mtime": 1798307225.6414323,
+    "seen": 1798309052.3697152,
     "ast_hash": "e7e9f7d757a0b746caaf8706e6a117ee",
     "semantic_hash": ""
   },
   "src/components/Navigation.tsx": {
-    "mtime": 1798306469.171069,
-    "seen": 1798307114.7375472,
+    "mtime": 1798307225.661701,
+    "seen": 1798309052.369719,
     "ast_hash": "68354d515a590e4842f7cbab71c04e90",
     "semantic_hash": ""
   },
   "src/components/QuizModule.tsx": {
-    "mtime": 1798306469.2027047,
-    "seen": 1798307114.7375512,
+    "mtime": 1798307225.6957083,
+    "seen": 1798309052.3697267,
     "ast_hash": "d341815fae6b544649d9c424341527f9",
     "semantic_hash": ""
   },
   "src/components/RetoRModule.tsx": {
-    "mtime": 1798306619.4094107,
-    "seen": 1798307114.737553,
+    "mtime": 1798307225.7228353,
+    "seen": 1798309052.3697302,
     "ast_hash": "2f3ba9a1920d4f6ca999914785d70867",
     "semantic_hash": ""
   },
   "src/components/SilabarioModule.tsx": {
-    "mtime": 1798306469.2620037,
-    "seen": 1798307114.7375548,
-    "ast_hash": "5c17dc72055c341c5bb047d982df241d",
+    "mtime": 1798308771.447477,
+    "seen": 1798309052.369734,
+    "ast_hash": "8a29d05a41f10bb849afd6af3883d51e",
     "semantic_hash": ""
   },
   "src/components/TocaYRepiteModule.tsx": {
-    "mtime": 1798306469.2700016,
-    "seen": 1798307114.7375567,
+    "mtime": 1798307225.7699635,
+    "seen": 1798309052.3697383,
     "ast_hash": "cc9435f1d9a45b98ae80216c7a654619",
     "semantic_hash": ""
   },
   "src/components/VocalesModule.tsx": {
-    "mtime": 1798306469.2857778,
-    "seen": 1798307114.7375586,
+    "mtime": 1798307225.7951186,
+    "seen": 1798309052.369742,
     "ast_hash": "05f3b9ba65be721ddc1b003d88dbbc71",
     "semantic_hash": ""
   },
   "src/data/diccionario.ts": {
-    "mtime": 1798306554.8998287,
-    "seen": 1798307114.7375677,
+    "mtime": 1798307225.885634,
+    "seen": 1798309052.3697617,
     "ast_hash": "f5968519b3ad901b14f3b3e857b172d8",
     "semantic_hash": ""
   },
   "src/data/palabrasChile.ts": {
-    "mtime": 1798306085.3873863,
-    "seen": 1798307114.7375746,
+    "mtime": 1798307225.9576447,
+    "seen": 1798309052.369776,
     "ast_hash": "fd457cdce414dd88f51e698356f61204",
     "semantic_hash": ""
   },
   "src/data/palabrasRFuerte.ts": {
-    "mtime": 1798306085.402925,
-    "seen": 1798307114.7375767,
+    "mtime": 1798307226.1219237,
+    "seen": 1798309052.3697798,
     "ast_hash": "7c36c58ba5f7bd96dde822c7a6469f13",
     "semantic_hash": ""
   },
   "src/data/palabrasRSuave.ts": {
-    "mtime": 1798306085.402925,
-    "seen": 1798307114.7375784,
+    "mtime": 1798307226.2900815,
+    "seen": 1798309052.3697834,
     "ast_hash": "91ff5fbb15e871cc2047dd81224559c4",
     "semantic_hash": ""
   },
   "src/data/palabrasVocalesConsonantes.ts": {
-    "mtime": 1798306085.4220383,
-    "seen": 1798307114.7375803,
+    "mtime": 1798307226.316386,
+    "seen": 1798309052.3697872,
     "ast_hash": "c4ce48c8c8dec44a105d6fcf266357bc",
     "semantic_hash": ""
   },
   "src/data/silabarioData.ts": {
-    "mtime": 1798306085.4290385,
-    "seen": 1798307114.7375858,
+    "mtime": 1798307226.3951612,
+    "seen": 1798309052.3697982,
     "ast_hash": "9bf008556bad0fc99e1bd2bfa29b912b",
     "semantic_hash": ""
   },
@@ -96,242 +96,242 @@
     "semantic_hash": "075d0babe7f386e5996222f09bd316be"
   },
   "src/index.css": {
-    "mtime": 1798306469.3357782,
-    "seen": 1798307114.7375956,
+    "mtime": 1798307226.9206724,
+    "seen": 1798309052.36982,
     "ast_hash": "6df80bf2591f53b16002d634a8d4890f",
     "semantic_hash": ""
   },
   "src/main.tsx": {
-    "mtime": 1798306722.033312,
-    "seen": 1798307114.7375975,
+    "mtime": 1798307226.9378686,
+    "seen": 1798309052.3698237,
     "ast_hash": "cc6cf307534e770d480839c8f1696fc5",
     "semantic_hash": ""
   },
   "src/types.ts": {
-    "mtime": 1798304317.9371395,
-    "seen": 1798307114.7375994,
+    "mtime": 1798307226.9546876,
+    "seen": 1798309052.3698273,
     "ast_hash": "96de4277cbe9f9a5ac84452a9242896e",
     "semantic_hash": ""
   },
   "src/utils/audio.ts": {
-    "mtime": 1798306158.8547816,
-    "seen": 1798307114.7376032,
-    "ast_hash": "d8d103d32d10d1c0c805cd5c932335e6",
+    "mtime": 1798308861.33016,
+    "seen": 1798309052.3698344,
+    "ast_hash": "5518da9a21bdce14f7ccf0e92a6e9ee2",
     "semantic_hash": ""
   },
   "src/components/ApoyoVisual.tsx": {
-    "mtime": 1798306469.0516088,
-    "seen": 1798307114.7375317,
+    "mtime": 1798307225.5626671,
+    "seen": 1798309052.3696923,
     "ast_hash": "e76d3294757ddea029000114cf3492f3",
     "semantic_hash": ""
   },
   "src/components/AvisoVoz.tsx": {
-    "mtime": 1798306469.0674558,
-    "seen": 1798307114.7375357,
+    "mtime": 1798307225.578432,
+    "seen": 1798309052.3697004,
     "ast_hash": "7ad7641d0791798fe87294d869307db9",
     "semantic_hash": ""
   },
   "src/components/BarreraAdulto.tsx": {
-    "mtime": 1798306526.638758,
-    "seen": 1798307114.7375395,
+    "mtime": 1798307225.5940833,
+    "seen": 1798309052.3697054,
     "ast_hash": "369f70f7516dcadd9df0d172e8a60862",
     "semantic_hash": ""
   },
   "src/components/PermisoAdulto.tsx": {
-    "mtime": 1798306469.1867664,
-    "seen": 1798307114.7375493,
+    "mtime": 1798307225.664224,
+    "seen": 1798309052.3697228,
     "ast_hash": "c70e54cfbd59e4293b3ba210664ecd9a",
     "semantic_hash": ""
   },
   "src/components/ZonaAdultos.tsx": {
-    "mtime": 1798306949.338102,
-    "seen": 1798307114.73756,
+    "mtime": 1798307225.8076472,
+    "seen": 1798309052.3697464,
     "ast_hash": "ca7968aaaff94994a602580651928551",
     "semantic_hash": ""
   },
   "src/data/audios.test.ts": {
-    "mtime": 1798306184.820821,
-    "seen": 1798307114.7375622,
+    "mtime": 1798307225.8294835,
+    "seen": 1798309052.3697503,
     "ast_hash": "7d1c6b98570f551c49f8a636f3767056",
     "semantic_hash": ""
   },
   "src/data/audios.ts": {
-    "mtime": 1798306158.7852843,
-    "seen": 1798307114.737564,
+    "mtime": 1798307225.8453367,
+    "seen": 1798309052.369754,
     "ast_hash": "2c4608ee447db8708b9bcb8f1b0795a4",
     "semantic_hash": ""
   },
   "src/data/contenido.test.ts": {
-    "mtime": 1798305987.33046,
-    "seen": 1798307114.737566,
+    "mtime": 1798307225.8610587,
+    "seen": 1798309052.369758,
     "ast_hash": "207c52d440eda78a59aa0ed50471bf11",
     "semantic_hash": ""
   },
   "src/data/frases.test.ts": {
-    "mtime": 1798305953.8734388,
-    "seen": 1798307114.7375696,
+    "mtime": 1798307225.8965075,
+    "seen": 1798309052.3697653,
     "ast_hash": "f0eb9cd827f2f2f9423bf1b576ce2b2d",
     "semantic_hash": ""
   },
   "src/data/frases.ts": {
-    "mtime": 1798306274.5029294,
-    "seen": 1798307114.7375712,
+    "mtime": 1798307225.908493,
+    "seen": 1798309052.3697689,
     "ast_hash": "0ef041110a6e5277ed5f00fe8e851873",
     "semantic_hash": ""
   },
   "src/data/ordenR.ts": {
-    "mtime": 1798304404.6703482,
-    "seen": 1798307114.737573,
+    "mtime": 1798307225.9355915,
+    "seen": 1798309052.3697724,
     "ast_hash": "8daa0233be7c535153d5a358ed3aa94e",
     "semantic_hash": ""
   },
   "src/data/pregunta.test.ts": {
-    "mtime": 1798306085.3406808,
-    "seen": 1798307114.737582,
+    "mtime": 1798307226.3367288,
+    "seen": 1798309052.3697906,
     "ast_hash": "d18f86f6049d731d7b046f785d1d800b",
     "semantic_hash": ""
   },
   "src/data/pregunta.ts": {
-    "mtime": 1798306085.3289454,
-    "seen": 1798307114.7375839,
+    "mtime": 1798307226.3577378,
+    "seen": 1798309052.3697944,
     "ast_hash": "e2aeb1b0cd4bca6b35981688360eaf33",
     "semantic_hash": ""
   },
   "src/hooks/useProgreso.ts": {
-    "mtime": 1798306247.814042,
-    "seen": 1798307114.73759,
+    "mtime": 1798307226.4147477,
+    "seen": 1798309052.369809,
     "ast_hash": "6002bbc822301b792937d6554bc3d380",
     "semantic_hash": ""
   },
   "src/hooks/useReconocimiento.ts": {
-    "mtime": 1798305953.9456298,
-    "seen": 1798307114.7375917,
+    "mtime": 1798307226.4304771,
+    "seen": 1798309052.3698123,
     "ast_hash": "7d7699bcdeb7aa8d343ca5c77d389c45",
     "semantic_hash": ""
   },
   "src/hooks/useTemporizadores.ts": {
-    "mtime": 1798304181.554069,
-    "seen": 1798307114.7375937,
+    "mtime": 1798307226.9000099,
+    "seen": 1798309052.3698158,
     "ast_hash": "b3019102c01bfdcf689b2cd068f4516c",
     "semantic_hash": ""
   },
   "src/utils/audio.test.ts": {
-    "mtime": 1798304213.8848715,
-    "seen": 1798307114.7376013,
-    "ast_hash": "f2d64caa93f2dffa3c0b4727e0026168",
+    "mtime": 1798308861.349103,
+    "seen": 1798309052.3698308,
+    "ast_hash": "ba6bd96a05573d4f28e47996dba3759b",
     "semantic_hash": ""
   },
   "src/utils/evaluarPalabra.test.ts": {
-    "mtime": 1798304276.4701068,
-    "seen": 1798307114.7376049,
+    "mtime": 1798307227.012256,
+    "seen": 1798309052.3698382,
     "ast_hash": "d23f82c898d094a18003d7e1b4908d29",
     "semantic_hash": ""
   },
   "src/utils/evaluarPalabra.ts": {
-    "mtime": 1798304276.4622507,
-    "seen": 1798307114.737607,
+    "mtime": 1798307227.0292664,
+    "seen": 1798309052.3698423,
     "ast_hash": "5efdffde1b45d8c1c9d9d89a8b18d953",
     "semantic_hash": ""
   },
   "src/utils/permisoMicrofono.ts": {
-    "mtime": 1798305892.632317,
-    "seen": 1798307114.7376087,
+    "mtime": 1798307227.0466459,
+    "seen": 1798309052.3698459,
     "ast_hash": "7b84b336a1b01bbd66bfc4a553d4c25a",
     "semantic_hash": ""
   },
   "src/utils/progreso.test.ts": {
-    "mtime": 1798306247.8028798,
-    "seen": 1798307114.7376103,
+    "mtime": 1798307227.0635445,
+    "seen": 1798309052.3698494,
     "ast_hash": "96df19a53a5e5c632c520268435f3a84",
     "semantic_hash": ""
   },
   "src/utils/progreso.ts": {
-    "mtime": 1798306247.7905319,
-    "seen": 1798307114.7376122,
+    "mtime": 1798307227.1321023,
+    "seen": 1798309052.369853,
     "ast_hash": "9a66249697d581d09bf2865d30fe42ef",
     "semantic_hash": ""
   },
   "src/utils/voz/claves.ts": {
-    "mtime": 1798306158.7933006,
-    "seen": 1798307114.7376142,
+    "mtime": 1798307227.1477075,
+    "seen": 1798309052.3698566,
     "ast_hash": "15cf395dc0e4c21e2ec5307c949cfc41",
     "semantic_hash": ""
   },
   "src/utils/voz/conGrabaciones.test.ts": {
-    "mtime": 1798306158.8076234,
-    "seen": 1798307114.7376168,
+    "mtime": 1798307227.1766627,
+    "seen": 1798309052.3698602,
     "ast_hash": "22c92df43f829ddbde8f032027ae1b73",
     "semantic_hash": ""
   },
   "src/utils/voz/conGrabaciones.ts": {
-    "mtime": 1798306158.8006227,
-    "seen": 1798307114.7376187,
+    "mtime": 1798307227.1927667,
+    "seen": 1798309052.3698637,
     "ast_hash": "7ff9f61a5987b2616431fa178a051874",
     "semantic_hash": ""
   },
   "src/utils/voz/elegirVoz.ts": {
-    "mtime": 1798304181.4875312,
-    "seen": 1798307114.73762,
+    "mtime": 1798307227.2165627,
+    "seen": 1798309052.369867,
     "ast_hash": "31dab852717c1e8400d032ad7b82e6cf",
     "semantic_hash": ""
   },
   "src/utils/voz/motor.ts": {
-    "mtime": 1798306158.828738,
-    "seen": 1798307114.737622,
+    "mtime": 1798307227.2330751,
+    "seen": 1798309052.3698707,
     "ast_hash": "aa9ed7010b4ec7996ccb53bf4cea2825",
     "semantic_hash": ""
   },
   "src/utils/voz/motorNativo.ts": {
-    "mtime": 1798305770.130278,
-    "seen": 1798307114.7376235,
+    "mtime": 1798307227.2460747,
+    "seen": 1798309052.3698745,
     "ast_hash": "51f2140e0de42b9f36eac4c3833f975c",
     "semantic_hash": ""
   },
   "src/utils/voz/motorWeb.test.ts": {
-    "mtime": 1798304237.674733,
-    "seen": 1798307114.7376254,
+    "mtime": 1798307227.2620277,
+    "seen": 1798309052.369878,
     "ast_hash": "035987fc17eeb15d97125ffdc615dd44",
     "semantic_hash": ""
   },
   "src/utils/voz/motorWeb.ts": {
-    "mtime": 1798304181.5046477,
-    "seen": 1798307114.737627,
+    "mtime": 1798307227.2777965,
+    "seen": 1798309052.369882,
     "ast_hash": "d76468f5565379ef0d2f325366505e4f",
     "semantic_hash": ""
   },
   "src/utils/voz/plataforma.ts": {
-    "mtime": 1798306158.8391478,
-    "seen": 1798307114.737629,
+    "mtime": 1798307227.2937376,
+    "seen": 1798309052.3698857,
     "ast_hash": "1528c840e07d7a6d81265e727b69ac17",
     "semantic_hash": ""
   },
   "src/utils/voz/reconocedor.ts": {
-    "mtime": 1798305233.9485552,
-    "seen": 1798307114.7376304,
+    "mtime": 1798307227.309394,
+    "seen": 1798309052.3698893,
     "ast_hash": "0545dea91aeb86d2aa73370e9f97a06f",
     "semantic_hash": ""
   },
   "src/utils/voz/reconocedorNativo.ts": {
-    "mtime": 1798305770.1407528,
-    "seen": 1798307114.7376323,
+    "mtime": 1798307227.3251646,
+    "seen": 1798309052.369893,
     "ast_hash": "d1b2806754e974b6ae1fa1d249e45503",
     "semantic_hash": ""
   },
   "src/utils/voz/reconocedorWeb.test.ts": {
-    "mtime": 1798305849.4247446,
-    "seen": 1798307114.7376344,
+    "mtime": 1798307227.3513339,
+    "seen": 1798309052.369897,
     "ast_hash": "4e8c7804e49fbf03ec724e2107f7c25e",
     "semantic_hash": ""
   },
   "src/utils/voz/reconocedorWeb.ts": {
-    "mtime": 1798305233.9643705,
-    "seen": 1798307114.737636,
+    "mtime": 1798307227.3731153,
+    "seen": 1798309052.3699005,
     "ast_hash": "2c553c5f08d77e4d3ee476dd235a4f04",
     "semantic_hash": ""
   },
   "src/utils/voz/secuencia.ts": {
-    "mtime": 1798306158.8391478,
-    "seen": 1798307114.737638,
+    "mtime": 1798307227.3906817,
+    "seen": 1798309052.369904,
     "ast_hash": "00c26e16154d208fd9036d76384a358c",
     "semantic_hash": ""
   }
