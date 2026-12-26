@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { VOCALES_DATA, VocalInfo } from '../data/vocalesData';
-import { soundEffects, speakText, speakSyllable } from '../utils/audio';
+import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
+import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -14,18 +15,15 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
   const [aprendidas, setAprendidas] = useState<Set<string>>(new Set());
 
   const vocalActual: VocalInfo = VOCALES_DATA[indiceVocal];
+  const despues = useTemporizadores();
 
   const reproducirVocalConPausa = (vocal: VocalInfo) => {
     soundEffects.playPop();
     // Pronuncia la vocal primero, espera una breve pausa y luego lee la indicación bucal
-    speakText(`Vocal ${vocal.vocal}`, {
-      rate: 0.85,
-      onEnd: () => {
-        setTimeout(() => {
-          speakText(vocal.sonidoDesc, { rate: 0.88 });
-        }, 375);
-      }
-    });
+    speakSequence([
+      { texto: `Vocal ${vocal.vocal}`, rate: 0.85, pausaDespues: 375 },
+      { texto: vocal.sonidoDesc, rate: 0.88 }
+    ]);
   };
 
   const handleSeleccionarVocal = (index: number) => {
@@ -44,13 +42,10 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
 
   const handleTocarSilaba = (silaba: string) => {
     soundEffects.playPop();
-    setSilabaActiva(silaba);
     speakSyllable(silaba, {
-      onEnd: () => setSilabaActiva(null)
+      onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
-    setTimeout(() => {
-      setSilabaActiva((prev) => (prev === silaba ? null : prev));
-    }, 900);
+    setSilabaActiva(silaba);
   };
 
   const handleEscucharOracion = () => {
@@ -82,9 +77,10 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
     setAprendidas((prev) => new Set([...prev, vocalActual.vocal]));
     speakText(`¡Seco! ¡Te aprendiste la vocal ${vocalActual.vocal}!`, {
       rate: 0.9,
-      onEnd: () => {
+      onSettled: (motivo) => {
         // Avanzar automáticamente a la siguiente vocal con la pausa pedagógica
-        setTimeout(() => {
+        if (motivo === 'cancelado') return;
+        despues(() => {
           const sig = (indiceVocal + 1) % VOCALES_DATA.length;
           setIndiceVocal(sig);
           reproducirVocalConPausa(VOCALES_DATA[sig]);

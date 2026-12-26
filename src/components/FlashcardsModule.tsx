@@ -3,7 +3,8 @@ import { Volume2, ChevronLeft, ChevronRight, Sparkles, Star, FastForward, BookOp
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { Palabra, CategoriaId } from '../types';
-import { soundEffects, speakText, speakWordSlow, speakSyllable } from '../utils/audio';
+import { soundEffects, speakText, speakWordSlow, speakSyllable, stopSpeaking, type Motivo } from '../utils/audio';
+import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface FlashcardsModuleProps {
   onAddStar: () => void;
@@ -27,6 +28,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
   const [estaHablando, setEstaHablando] = useState(false);
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
   const [oracionActiva, setOracionActiva] = useState(false);
+  const despues = useTemporizadores();
 
   // Filtrado de palabras
   const palabrasFiltradas = React.useMemo(() => {
@@ -48,42 +50,42 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
 
   const handleTocarSilaba = (silaba: string) => {
     soundEffects.playPop();
-    setSilabaActiva(silaba);
     speakSyllable(silaba, {
-      onEnd: () => setSilabaActiva(null)
+      onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
-    setTimeout(() => {
-      setSilabaActiva(prev => (prev === silaba ? null : prev));
-    }, 900);
+    setSilabaActiva(silaba);
   };
 
   const handleReproducir = (palabra: Palabra) => {
     soundEffects.playPop();
-    setEstaHablando(true);
     speakText(palabra.textoPronunciacion, {
       rate: 0.88,
-      onEnd: () => setEstaHablando(false)
+      onSettled: () => setEstaHablando(false)
     });
+    setEstaHablando(true);
   };
 
   const handlePronunciarDespacio = (palabra: Palabra) => {
     soundEffects.playPop();
+    speakWordSlow(palabra, undefined, {
+      includeFullWordAfter: false,
+      onSettled: () => setEstaHablando(false)
+    });
     setEstaHablando(true);
-    speakWordSlow(palabra, () => setEstaHablando(false), { includeFullWordAfter: false });
   };
 
   const handleEscucharOracion = (palabra: Palabra) => {
     soundEffects.playPop();
-    setOracionActiva(true);
-    setEstaHablando(true);
     const oracion = palabra.oracion || obtenerOracionPalabra(palabra);
     speakText(oracion, {
       rate: 0.86,
-      onEnd: () => {
+      onSettled: () => {
         setOracionActiva(false);
         setEstaHablando(false);
       }
     });
+    setOracionActiva(true);
+    setEstaHablando(true);
   };
 
   // Reproducir palabra al azar
@@ -125,6 +127,12 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
     handleReproducir(palabrasFiltradas[anterior]);
   };
 
+  // Cambiar de palabra al terminar la celebración, salvo que se haya interrumpido
+  const pasarALaSiguiente = (motivo: Motivo) => {
+    if (motivo === 'cancelado') return;
+    despues(handleSiguiente, 400);
+  };
+
   const handleMarcarAprendida = (palabra: Palabra) => {
     const yaAprendida = palabrasAprendidas.has(palabra.id);
     if (!yaAprendida) {
@@ -138,16 +146,11 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
         spread: 60,
         origin: { y: 0.6 }
       });
-      speakText(`¡Seco! ¡Aprendiste ${palabra.palabra}!`);
+      speakText(`¡Seco! ¡Aprendiste ${palabra.palabra}!`, { onSettled: pasarALaSiguiente });
     } else {
       soundEffects.playPop();
-      speakText(`¡Ya te sabes ${palabra.palabra}! ¡Vamos por la siguiente!`);
+      speakText(`¡Ya te sabes ${palabra.palabra}! ¡Vamos por la siguiente!`, { onSettled: pasarALaSiguiente });
     }
-
-    // Cambiar automáticamente de palabra tras un breve instante para disfrutar la celebración
-    setTimeout(() => {
-      handleSiguiente();
-    }, 1100);
   };
 
   const categorias = [
@@ -169,6 +172,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
               key={cat.id}
               onClick={() => {
                 soundEffects.playPop();
+                stopSpeaking();
                 setCategoriaSeleccionada(cat.id as CategoriaId | 'todas');
                 setIndiceActual(0);
               }}

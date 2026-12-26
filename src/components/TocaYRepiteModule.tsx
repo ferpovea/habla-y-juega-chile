@@ -28,13 +28,10 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
   const handleTocarSilaba = (silaba: string) => {
     soundEffects.playPop();
-    setSilabaActiva(silaba);
     speakSyllable(silaba, {
-      onEnd: () => setSilabaActiva(null)
+      onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
-    setTimeout(() => {
-      setSilabaActiva(prev => (prev === silaba ? null : prev));
-    }, 900);
+    setSilabaActiva(silaba);
   };
 
   const recognitionRef = useRef<unknown>(null);
@@ -53,12 +50,12 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
   const handleEscucharOracion = () => {
     soundEffects.playPop();
-    setOracionActiva(true);
     const oracion = palabraActual.oracion || obtenerOracionPalabra(palabraActual);
     speakText(oracion, {
       rate: 0.86,
-      onEnd: () => setOracionActiva(false)
+      onSettled: () => setOracionActiva(false)
     });
+    setOracionActiva(true);
   };
 
   const handleSiguientePalabra = () => {
@@ -75,9 +72,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
       }
     }
     setPalabraIndex(siguiente);
-    setTimeout(() => {
-      speakText(`Ahora digamos: ${DICCIONARIO_CHILE[siguiente].textoPronunciacion}`);
-    }, 200);
+    speakText(`Ahora digamos: ${DICCIONARIO_CHILE[siguiente].textoPronunciacion}`);
   };
 
   const startListening = () => {

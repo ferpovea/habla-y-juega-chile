@@ -157,7 +157,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Hacer:** en un teléfono real, inspecciona la app desde `chrome://inspect` y evalúa `'speechSynthesis' in window`, `speechSynthesis?.getVoices().map(v => v.lang)` y `'webkitSpeechRecognition' in window`. Prueba también si se oye.
   - **Aceptación:** resultados, modelo y versión de WebView anotados en la sección 9. Si funciona, D1 baja a P1, pero T14 se mantiene para tener un comportamiento predecible.
 
-- [ ] **T11. Voz cancelable** · Depende de: T02 · Corrige D5, D6, D7, D8
+- [x] **T11. Voz cancelable** · Depende de: T02 · Corrige D5, D6, D7, D8
   - **Archivos:** `src/utils/audio.ts` y los seis módulos de `src/components/`.
   - **Hacer:**
     1. Mantén las firmas de `speakText`, `speakSyllable` y `speakWordSlow` para limitar los cambios.
@@ -170,7 +170,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Aceptación:** al tocar Despacito y enseguida otra palabra, solo se oye la nueva. Al salir del minijuego tras acertar no se oye nada de esa sección. Las felicitaciones no se cortan.
   - **Prueba:** simula `speechSynthesis` y verifica cancelación, error, silencio y doble toque.
 
-- [ ] **T12. Prioridad chilena** · Depende de: T11 · Corrige D2, D3
+- [x] **T12. Prioridad chilena** · Depende de: T11 · Corrige D2, D3
   - **Archivo:** `src/utils/audio.ts`.
   - **Hacer:** ordena las voces así: `es-CL`; otras latinoamericanas (`es-419`, `es-US`, `es-MX`, `es-CO`, `es-AR`, `es-PE`); `es-ES`; cualquier otra en español. Dentro de cada grupo, prefiere las naturales. Compara el código completo, normalizando `_` y `-`, en vez de buscar "CO" o "US" dentro del texto. Usa `utterance.lang = voice.lang`; sin voz, usa `es-CL`.
   - **Aceptación:** con voces `es-MX` natural y `es-CL` estándar elige `es-CL`; sin chilena elige una latinoamericana; nunca elige una en inglés.
@@ -484,6 +484,8 @@ npm run android:sync
 | 2026-12-26 | T01 | Rama `plan-de-trabajo` desde `bcae049`. `npm run lint` y `npm run build` pasan. | Sin `push` ni mezcla a `main`. |
 | 2026-12-26 | T02 | `vitest` instalado. 5 pruebas pasan y 4 (D19-D22) quedan como `it.fails`. | - |
 | 2026-12-26 | T10 | No se pudo probar: por `adb` solo hay dos televisores (TCL y SEI, WebView 159). No se instaló nada en ellos. | Falta un teléfono. D1 sigue en P0. |
+| 2026-12-26 | T11 | Sesiones cancelables en `src/utils/voz/`, `speakSequence`, `onEnd`/`onSettled`, temporizadores ligados a la sección y silencio que apaga la voz. Verificado con motor y `speechSynthesis` simulados. | Falta comprobarlo de oído en un equipo real. |
+| 2026-12-26 | T12 | `es-CL`, luego Latinoamérica, España y resto; naturales primero dentro del grupo. Con pruebas. | Falta comparar de oído la voz chilena con las otras. |
 
 ## 10. Fuentes para confirmar
 

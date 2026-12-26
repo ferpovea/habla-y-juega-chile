@@ -3,7 +3,8 @@ import { Volume2, Star, Sparkles, RefreshCw, Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE, FRASES_CHILENAS_MOTIVACION } from '../data/diccionario';
 import { Palabra } from '../types';
-import { soundEffects, speakText } from '../utils/audio';
+import { soundEffects, speakText, alTerminarVoz } from '../utils/audio';
+import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface QuizModuleProps {
   onAddStar: () => void;
@@ -19,6 +20,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
   const [opcionSeleccionada, setOpcionSeleccionada] = useState<string | null>(null);
   const [acierto, setAcierto] = useState<boolean | null>(null);
   const [racha, setRacha] = useState(0);
+  const despues = useTemporizadores();
 
   const generarNuevaPregunta = useCallback(() => {
     setOpcionSeleccionada(null);
@@ -43,18 +45,19 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
     const nuevaPregunta = { correcta, opciones };
     setPregunta(nuevaPregunta);
 
-    // Reproducir la instrucción con voz pausada
-    setTimeout(() => {
-      speakText(`¿Dónde está: ${correcta.textoPronunciacion}?`);
+    // Esperar a que termine la guía de la sección antes de preguntar
+    despues(() => {
+      alTerminarVoz(() => speakText(`¿Dónde está: ${correcta.textoPronunciacion}?`));
     }, 250);
-  }, []);
+  }, [despues]);
 
   useEffect(() => {
     generarNuevaPregunta();
   }, [generarNuevaPregunta]);
 
   const handleReproducirInstruccion = () => {
-    if (!pregunta) return;
+    // Mientras se celebra un acierto no se repite la pregunta anterior
+    if (!pregunta || acierto) return;
     soundEffects.playPop();
     speakText(`¿Dónde está: ${pregunta.correcta.textoPronunciacion}?`);
   };
@@ -79,20 +82,19 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
       });
 
       const frase = FRASES_CHILENAS_MOTIVACION[Math.floor(Math.random() * FRASES_CHILENAS_MOTIVACION.length)];
-      speakText(`${frase} ¡Es ${opcion.palabra}!`);
-
-      // Pasar a la siguiente automáticamente después de festejar
-      setTimeout(() => {
-        generarNuevaPregunta();
-      }, 2500);
+      // Pasar a la siguiente automáticamente al terminar de festejar
+      speakText(`${frase} ¡Es ${opcion.palabra}!`, {
+        onSettled: () => despues(generarNuevaPregunta, 600)
+      });
     } else {
       soundEffects.playGentleEncouragement();
-      speakText(`Ese es ${opcion.palabra}. ¿Dónde está ${pregunta.correcta.textoPronunciacion}? ¡Inténtalo de nuevo!`);
-      // Permitir intentar de nuevo
-      setTimeout(() => {
-        setOpcionSeleccionada(null);
-        setAcierto(null);
-      }, 1800);
+      // Permitir intentar de nuevo cuando termine la explicación
+      speakText(`Ese es ${opcion.palabra}. ¿Dónde está ${pregunta.correcta.textoPronunciacion}? ¡Inténtalo de nuevo!`, {
+        onSettled: () => {
+          setOpcionSeleccionada(null);
+          setAcierto(null);
+        }
+      });
     }
   };
 

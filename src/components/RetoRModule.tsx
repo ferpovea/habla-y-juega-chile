@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { PRAXIAS_FONOAUDIOLOGICAS, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { Praxia, EtapaRetoR, Palabra } from '../types';
 import { soundEffects, speakText, speakWordSlow, speakSyllable } from '../utils/audio';
+import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface RetoRModuleProps {
   onAddStar: () => void;
@@ -15,26 +16,24 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
   const [praxiasCompletadas, setPraxiasCompletadas] = useState<Set<string>>(new Set());
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
   const [oracionActiva, setOracionActiva] = useState(false);
+  const despues = useTemporizadores();
 
   const handleTocarSilaba = (silaba: string, silabaVoz = silaba) => {
     soundEffects.playPop();
-    setSilabaActiva(silaba);
     speakSyllable(silabaVoz, {
-      onEnd: () => setSilabaActiva(null)
+      onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
-    setTimeout(() => {
-      setSilabaActiva(prev => (prev === silaba ? null : prev));
-    }, 900);
+    setSilabaActiva(silaba);
   };
 
   const handleEscucharOracion = (palabra: Palabra) => {
     soundEffects.playPop();
-    setOracionActiva(true);
     const oracion = palabra.oracion || obtenerOracionPalabra(palabra);
     speakText(oracion, {
       rate: 0.86,
-      onEnd: () => setOracionActiva(false)
+      onSettled: () => setOracionActiva(false)
     });
+    setOracionActiva(true);
   };
 
   // R Suave words
@@ -54,12 +53,21 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
 
   const handleReproducirPraxia = (praxia: Praxia) => {
     soundEffects.playPop();
-    speakText(`${praxia.titulo}. ${praxia.instruccionVoz}`);
-    if (praxia.tipoAnimacion === 'caballito') {
-      setTimeout(() => soundEffects.playHorseCloc(), 2500);
-    } else if (praxia.tipoAnimacion === 'motor') {
-      setTimeout(() => soundEffects.playMotorRumble(), 2500);
-    }
+    // El efecto suena cuando termina la instrucción
+    speakText(`${praxia.titulo}. ${praxia.instruccionVoz}`, {
+      onEnd: () => {
+        if (praxia.tipoAnimacion === 'caballito') soundEffects.playHorseCloc();
+        else if (praxia.tipoAnimacion === 'motor') soundEffects.playMotorRumble();
+      }
+    });
+  };
+
+  const celebrarYSeguir = (frase: string, seguir: () => void) => {
+    speakText(frase, {
+      onSettled: (motivo) => {
+        if (motivo !== 'cancelado') despues(seguir, 500);
+      }
+    });
   };
 
   const handleCompletarPraxia = (praxia: Praxia) => {
@@ -73,41 +81,35 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
       spread: 70,
       origin: { y: 0.6 }
     });
-    speakText('¡Súper bien! ¡Qué lengüita más ágil y fuerte!');
-
-    // Cambiar automáticamente al siguiente ejercicio tras celebrar
-    setTimeout(() => {
+    // Cambiar automáticamente al siguiente ejercicio al terminar de celebrar
+    celebrarYSeguir('¡Súper bien! ¡Qué lengüita más ágil y fuerte!', () => {
       const siguiente = (praxiaIndex + 1) % PRAXIAS_FONOAUDIOLOGICAS.length;
       setPraxiaIndex(siguiente);
       const siguientePraxia = PRAXIAS_FONOAUDIOLOGICAS[siguiente];
       speakText(`Siguiente ejercicio: ${siguientePraxia.titulo}`);
-    }, 1200);
+    });
   };
 
   const handleCompletarRSuave = (palabra: Palabra) => {
     soundEffects.playSuccess();
     onAddStar();
     confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
-    speakText(`¡Seco! ¡Muy bien dicho: ${palabra.palabra}!`);
-
-    setTimeout(() => {
+    celebrarYSeguir(`¡Seco! ¡Muy bien dicho: ${palabra.palabra}!`, () => {
       const siguiente = (indiceRSuave + 1) % palabrasRSuave.length;
       setIndiceRSuave(siguiente);
       speakText(palabrasRSuave[siguiente].textoPronunciacion);
-    }, 1200);
+    });
   };
 
   const handleCompletarRFuerte = (palabra: Palabra) => {
     soundEffects.playSuccess();
     onAddStar();
     confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
-    speakText(`¡Bacán! ¡Qué bien te salió ${palabra.palabra}!`);
-
-    setTimeout(() => {
+    celebrarYSeguir(`¡Bacán! ¡Qué bien te salió ${palabra.palabra}!`, () => {
       const siguiente = (indiceRFuerte + 1) % palabrasRFuerte.length;
       setIndiceRFuerte(siguiente);
       speakText(palabrasRFuerte[siguiente].textoPronunciacion);
-    }, 1200);
+    });
   };
 
   const palabraSuaveActual = palabrasRSuave[indiceRSuave];

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
-import { soundEffects, speakText, speakSyllable } from '../utils/audio';
+import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
+import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -14,6 +15,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
   const [letrasCompletadas, setLetrasCompletadas] = useState<Set<string>>(new Set());
 
   const letraActual: LetraSilabario = SILABARIO_DATA[indiceLetra];
+  const despues = useTemporizadores();
 
   const textoVozLetra = (letra: LetraSilabario) => {
     const explicacion = letra.sonidoOnomatopeya.replace(/^¡[^!]+!\s*/, '');
@@ -34,26 +36,22 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
 
   const handleTocarSilaba = (silaba: string) => {
     soundEffects.playPop();
-    setSilabaActiva(silaba);
     speakSyllable(silaba, {
-      onEnd: () => setSilabaActiva(null)
+      onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
-    setTimeout(() => {
-      setSilabaActiva((prev) => (prev === silaba ? null : prev));
-    }, 900);
+    setSilabaActiva(silaba);
   };
 
   const handleTocarSilabaConEjemplo = (item: SilabaItem) => {
     soundEffects.playPop();
+    speakSequence(
+      [
+        { texto: item.silaba, esSilaba: true, pausaDespues: 150 },
+        { texto: `${item.silaba} de ${item.ejemploPalabra}`, rate: 0.88 }
+      ],
+      { onSettled: () => setSilabaActiva(prev => (prev === item.silaba ? null : prev)) }
+    );
     setSilabaActiva(item.silaba);
-    speakSyllable(item.silaba, {
-      onEnd: () => {
-        setSilabaActiva(null);
-        setTimeout(() => {
-          speakText(`${item.silaba} de ${item.ejemploPalabra}`, { rate: 0.88 });
-        }, 150);
-      }
-    });
   };
 
   const handleLeerTodasSilabas = () => {
@@ -75,17 +73,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
   const handlePalabraDespacio = () => {
     soundEffects.playPop();
     const p = letraActual.palabraEjemplo;
-    const reproducirSilaba = (indice: number) => {
-      if (indice >= p.silabas.length) return;
-
-      speakSyllable(p.silabas[indice], {
-        onEnd: () => {
-          setTimeout(() => reproducirSilaba(indice + 1), 180);
-        }
-      });
-    };
-
-    reproducirSilaba(0);
+    speakSequence(p.silabas.map((silaba) => ({ texto: silaba, esSilaba: true, pausaDespues: 180 })));
   };
 
   const handleCompletarLetra = () => {
@@ -100,9 +88,10 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
     setLetrasCompletadas((prev) => new Set([...prev, letraActual.id]));
     speakText(`¡Seco! ¡Completaste la ${letraActual.nombre}!`, {
       rate: 0.9,
-      onEnd: () => {
+      onSettled: (motivo) => {
         // Avanzar automáticamente a la siguiente letra
-        setTimeout(() => {
+        if (motivo === 'cancelado') return;
+        despues(() => {
           const sig = (indiceLetra + 1) % SILABARIO_DATA.length;
           setIndiceLetra(sig);
           speakText(`¡Ahora vamos con la ${SILABARIO_DATA[sig].nombre}!`, { rate: 0.88 });

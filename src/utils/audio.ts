@@ -1,4 +1,7 @@
 import { Palabra } from '../types';
+import { detener, reproducir, silenciar, type Motivo, type OpcionesSecuencia, type Parte } from './voz/secuencia';
+
+export { alTerminarVoz, hayVoz, type Motivo } from './voz/secuencia';
 
 class SoundSynthesizer {
   private ctx: AudioContext | null = null;
@@ -24,6 +27,8 @@ class SoundSynthesizer {
     } else {
       this.soundEnabled = !this.soundEnabled;
     }
+    // El silencio también apaga la voz
+    silenciar(!this.soundEnabled);
     return this.soundEnabled;
   }
 
@@ -212,149 +217,8 @@ class SoundSynthesizer {
 export const soundEffects = new SoundSynthesizer();
 
 // ==========================================
+// SÍNTESIS DE VOZ (TEXT-TO-SPEECH)
 // ==========================================
-// SÍNTESIS DE VOZ (TEXT-TO-SPEECH) - ESPAÑOL NEUTRO LATINOAMERICANO
-// ==========================================
-let cachedVoices: SpeechSynthesisVoice[] = [];
-
-function loadVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
-  try {
-    const voices = window.speechSynthesis.getVoices();
-    if (voices && voices.length > 0) {
-      cachedVoices = voices;
-    }
-  } catch {
-    // Ignore speech synthesis access errors
-  }
-  return cachedVoices;
-}
-
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = () => {
-    loadVoices();
-  };
-}
-
-// Verifica de manera estricta que una voz sea en español
-function isStrictlySpanish(v: SpeechSynthesisVoice): boolean {
-  if (!v) return false;
-  const lang = (v.lang || '').toLowerCase();
-  const name = (v.name || '').toLowerCase();
-  
-  // Descartar si el idioma es explícitamente inglés o no español
-  if (lang.startsWith('en') || lang.startsWith('pt') || lang.startsWith('fr') || lang.startsWith('de') || lang.startsWith('it')) {
-    return false;
-  }
-  
-  return (
-    lang.startsWith('es') ||
-    lang.startsWith('spa') ||
-    name.includes('spanish') ||
-    name.includes('español') ||
-    name.includes('espanol')
-  );
-}
-
-export function getBestSpanishVoice(): SpeechSynthesisVoice | null {
-  const currentVoices = (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.getVoices().length > 0)
-    ? window.speechSynthesis.getVoices()
-    : (cachedVoices.length > 0 ? cachedVoices : loadVoices());
-
-  if (!currentVoices || currentVoices.length === 0) return null;
-
-  // Filtrar ÚNICAMENTE voces en español (NUNCA usar voces en inglés)
-  const spanishVoices = currentVoices.filter(isStrictlySpanish);
-  if (spanishVoices.length === 0) {
-    return null; // Devolver null para que el navegador use su motor en español por utterance.lang
-  }
-
-  const clean = (s: string) => (s || '').toLowerCase();
-  const isFemaleSpanishVoice = (v: SpeechSynthesisVoice) => {
-    const name = clean(v.name);
-    return name.includes('female') || name.includes('mujer') ||
-      ['ana', 'carmen', 'dalia', 'elena', 'francisca', 'helena', 'isabel', 'laura', 'luciana', 'maria', 'monica', 'paloma', 'paulina', 'rocio', 'salma', 'salome', 'sabina', 'sofia', 'ximena'].some(namePart => name.includes(namePart));
-  };
-  const preferredSpanishVoices = [
-    ...spanishVoices.filter(isFemaleSpanishVoice),
-    ...spanishVoices.filter(v => !isFemaleSpanishVoice(v))
-  ];
-
-  // Voces de alta calidad / neuronales / naturales
-  const isHighQuality = (v: SpeechSynthesisVoice) => {
-    const name = clean(v.name);
-    return (
-      name.includes('natural') ||
-      name.includes('neural') ||
-      name.includes('online') ||
-      name.includes('premium') ||
-      name.includes('google') ||
-      name.includes('enhanced') ||
-      name.includes('dalia') ||
-      name.includes('jorge') ||
-      name.includes('salome') ||
-      name.includes('salma') ||
-      name.includes('sabina') ||
-      name.includes('paulina') ||
-      name.includes('paloma') ||
-      name.includes('monica') ||
-      name.includes('francisca')
-    );
-  };
-
-  const isRobotic = (v: SpeechSynthesisVoice) => {
-    const name = clean(v.name);
-    return name.includes('espeak') || name.includes('whisper');
-  };
-
-  // 1. MÁXIMA PRIORIDAD: Español Neutro Latinoamericano de Alta Calidad (es-419, es-MX, es-US, es-CO)
-  const latamNeutralHQ = preferredSpanishVoices.find(v => {
-    const l = (v.lang || '').toUpperCase();
-    const n = clean(v.name);
-    const isLatamNeutralLang = l.includes('419') || l.includes('MX') || l.includes('US') || l.includes('CO') ||
-      n.includes('mexico') || n.includes('méxico') || n.includes('estados unidos') || n.includes('colombia') || n.includes('latina') || n.includes('latin');
-    return isLatamNeutralLang && isHighQuality(v) && !isRobotic(v);
-  });
-  if (latamNeutralHQ) return latamNeutralHQ;
-
-  // 2. Español Neutro Latinoamericano estándar (es-419, es-MX, es-US, es-CO)
-  const latamNeutral = preferredSpanishVoices.find(v => {
-    const l = (v.lang || '').toUpperCase();
-    const n = clean(v.name);
-    return (l.includes('419') || l.includes('MX') || l.includes('US') || l.includes('CO') ||
-      n.includes('mexico') || n.includes('méxico') || n.includes('latina') || n.includes('latin')) && !isRobotic(v);
-  });
-  if (latamNeutral) return latamNeutral;
-
-  // 3. Voz Chilena o de otros países de Latinoamérica de alta calidad
-  const otherLatamHQ = preferredSpanishVoices.find(v => {
-    const l = (v.lang || '').toUpperCase();
-    const n = clean(v.name);
-    return (l.includes('CL') || l.includes('AR') || l.includes('PE') || n.includes('chile') || n.includes('argentina')) && isHighQuality(v) && !isRobotic(v);
-  });
-  if (otherLatamHQ) return otherLatamHQ;
-
-  // 4. Voz Chilena o de otros países de Latinoamérica estándar
-  const otherLatam = preferredSpanishVoices.find(v => {
-    const l = (v.lang || '').toUpperCase();
-    const n = clean(v.name);
-    return (l.includes('CL') || l.includes('AR') || l.includes('PE') || n.includes('chile') || n.includes('argentina')) && !isRobotic(v);
-  });
-  if (otherLatam) return otherLatam;
-
-  // 5. Cualquier voz en español de alta calidad no robótica
-  const anySpanishHQ = preferredSpanishVoices.find(v => isHighQuality(v) && !isRobotic(v));
-  if (anySpanishHQ) return anySpanishHQ;
-
-  // 6. Cualquier voz en español no robótica
-  const anySpanish = preferredSpanishVoices.find(v => !isRobotic(v));
-  if (anySpanish) return anySpanish;
-
-  // 7. Primera voz garantizada en español (NUNCA una voz en inglés)
-  return spanishVoices[0] || null;
-}
-
 function normalizeSpeechTextForTTS(text: string): string {
   const replacements: Record<string, string> = {
     machi: 'ma chi',
@@ -370,53 +234,45 @@ function normalizeSpeechTextForTTS(text: string): string {
   return normalized;
 }
 
-export function speakText(
-  text: string,
-  options?: {
-    rate?: number;
-    pitch?: number;
-    onEnd?: () => void;
-    onStart?: () => void;
-  }
-) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    options?.onEnd?.();
-    return;
-  }
+export interface OpcionesVoz extends OpcionesSecuencia {
+  rate?: number;
+  pitch?: number;
+}
 
-  const safeText = normalizeSpeechTextForTTS(text);
+const parteTexto = (texto: string, rate = 0.9, pitch = 1.04): Parte => ({
+  texto: normalizeSpeechTextForTTS(texto),
+  rate,
+  pitch
+});
 
-  // Cancel prior speech to avoid queue pileup
-  window.speechSynthesis.cancel();
+// Fonetización segura que impide la lectura de elementos químicos como Sodio, Calcio, etc.
+const parteSilaba = (silaba: string, rate = 0.84): Parte => ({
+  texto: silaba.includes(' ') ? silaba : fonetizarSilabaParaVoz(silaba),
+  rate,
+  pitch: 1.04
+});
 
-  const utterance = new SpeechSynthesisUtterance(safeText);
-  const voice = getBestSpanishVoice();
-  if (voice) {
-    utterance.voice = voice;
-    utterance.lang = 'es-419';
-  } else {
-    // Si no hay voz mapeada explícitamente, forzar español neutro latinoamericano
-    utterance.lang = 'es-419';
-  }
+export interface FraseSecuencia {
+  texto: string;
+  esSilaba?: boolean;
+  rate?: number;
+  pitch?: number;
+  pausaDespues?: number;
+}
 
-  // Ritmo ligeramente más natural para evitar una cadencia robótica.
-  utterance.rate = options?.rate ?? 0.90;
-  // Tono cálido y suave.
-  utterance.pitch = options?.pitch ?? 1.04;
+// Varias frases seguidas: cualquier otra reproducción cancela las que faltan.
+export function speakSequence(partes: FraseSecuencia[], opciones?: OpcionesSecuencia) {
+  reproducir(
+    partes.map(p => ({
+      ...(p.esSilaba ? parteSilaba(p.texto, p.rate) : parteTexto(p.texto, p.rate, p.pitch)),
+      pausaDespues: p.pausaDespues
+    })),
+    opciones
+  );
+}
 
-  if (options?.onStart) {
-    utterance.onstart = options.onStart;
-  }
-
-  utterance.onend = () => {
-    if (options?.onEnd) options.onEnd();
-  };
-
-  utterance.onerror = () => {
-    if (options?.onEnd) options.onEnd();
-  };
-
-  window.speechSynthesis.speak(utterance);
+export function speakText(text: string, options?: OpcionesVoz) {
+  reproducir([parteTexto(text, options?.rate, options?.pitch)], options);
 }
 
 /**
@@ -550,91 +406,33 @@ export function fonetizarSilabaParaVoz(s: string): string {
   return sil;
 }
 
-// Reproduce una sílaba individual en riguroso ESPAÑOL NEUTRO LATINOAMERICANO
-export function speakSyllable(
-  syllable: string,
-  options?: {
-    rate?: number;
-    onEnd?: () => void;
-    onStart?: () => void;
-  }
-) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    options?.onEnd?.();
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  // Fonetización segura que impide la lectura de elementos químicos como Sodio, Calcio, etc.
-  const cleanSyllable = syllable.includes(' ')
-    ? syllable
-    : fonetizarSilabaParaVoz(syllable === 'chi' ? 'chi' : syllable);
-  const utterance = new SpeechSynthesisUtterance(cleanSyllable);
-  const voice = getBestSpanishVoice();
-  if (voice) {
-    utterance.voice = voice;
-    utterance.lang = 'es-419';
-  } else {
-    // Forzar español neutro latinoamericano para evitar pronunciación anglosajona
-    utterance.lang = 'es-419';
-  }
-
-  // Ritmo pausado y claro para acentuar el golpe de la sílaba en español
-  utterance.rate = options?.rate ?? 0.84;
-  utterance.pitch = 1.04;
-
-  if (options?.onStart) {
-    utterance.onstart = options.onStart;
-  }
-
-  utterance.onend = () => {
-    if (options?.onEnd) options.onEnd();
-  };
-
-  utterance.onerror = () => {
-    if (options?.onEnd) options.onEnd();
-  };
-
-  window.speechSynthesis.speak(utterance);
+// Reproduce una sílaba individual
+export function speakSyllable(syllable: string, options?: OpcionesVoz) {
+  reproducir([parteSilaba(syllable, options?.rate)], options);
 }
 
 export function stopSpeaking() {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  detener();
 }
 
 export function speakWordSlow(
   palabra: Palabra,
   onEnd?: () => void,
-  options?: { includeFullWordAfter?: boolean }
+  options?: { includeFullWordAfter?: boolean; onSettled?: (motivo: Motivo) => void }
 ) {
-  const rate = palabra.id === 'copihue' ? 0.7 : 0.88;
-  const includeFullWordAfter = options?.includeFullWordAfter ?? true;
-
-  // Pronunciar cada sílaba por separado para mantener el idioma español.
-  const reproducirSilaba = (indice: number) => {
-    if (indice >= palabra.silabas.length) {
-      setTimeout(() => {
-        if (includeFullWordAfter) {
-          speakText(palabra.textoPronunciacion, { rate, pitch: 1.02, onEnd });
-        } else {
-          onEnd?.();
-        }
-      }, 350);
-      return;
-    }
-
-    speakSyllable(palabra.silabasVoz?.[indice] || palabra.silabas[indice], {
-      rate: palabra.id === 'copihue' ? 0.7 : 0.84,
-      onEnd: () => {
-        setTimeout(() => reproducirSilaba(indice + 1), 180);
-      }
-    });
-  };
-
-  reproducirSilaba(0);
+  const lenta = palabra.id === 'copihue';
+  // Cada sílaba por separado para mantener el idioma español.
+  const partes: FraseSecuencia[] = palabra.silabas.map((silaba, i) => ({
+    texto: palabra.silabasVoz?.[i] || silaba,
+    esSilaba: true,
+    rate: lenta ? 0.7 : 0.84,
+    pausaDespues: 180
+  }));
+  if (options?.includeFullWordAfter ?? true) {
+    partes[partes.length - 1].pausaDespues = 350;
+    partes.push({ texto: palabra.textoPronunciacion, rate: lenta ? 0.7 : 0.88, pitch: 1.02 });
+  }
+  speakSequence(partes, { onEnd, onSettled: options?.onSettled });
 }
 
 // ==========================================
