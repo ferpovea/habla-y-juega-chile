@@ -1,0 +1,128 @@
+{
+  "src/App.tsx": {
+    "mtime": 1788723029.0104997,
+    "seen": 1798303084.4682226,
+    "ast_hash": "f00bc68475a543b766e0e5778429880d",
+    "semantic_hash": "f00bc68475a543b766e0e5778429880d"
+  },
+  "src/components/ExportSingleHtmlModal.tsx": {
+    "mtime": 1788731705.8370245,
+    "seen": 1798303084.4682353,
+    "ast_hash": "c6cbd00fd66238d847ad34ba93679609",
+    "semantic_hash": "c6cbd00fd66238d847ad34ba93679609"
+  },
+  "src/components/FlashcardsModule.tsx": {
+    "mtime": 1788827358.671667,
+    "seen": 1798303084.4682405,
+    "ast_hash": "ed9ec2b44ad61d9408e90821f6f634d7",
+    "semantic_hash": "ed9ec2b44ad61d9408e90821f6f634d7"
+  },
+  "src/components/Header.tsx": {
+    "mtime": 1788722973.0702424,
+    "seen": 1798303084.4682431,
+    "ast_hash": "c4472f529958322ded15caf40218a2c1",
+    "semantic_hash": "c4472f529958322ded15caf40218a2c1"
+  },
+  "src/components/Navigation.tsx": {
+    "mtime": 1788720756.006773,
+    "seen": 1798303084.4682457,
+    "ast_hash": "b8b097f27f8d888a26f91d53cb6d68ab",
+    "semantic_hash": "b8b097f27f8d888a26f91d53cb6d68ab"
+  },
+  "src/components/QuizModule.tsx": {
+    "mtime": 1788827210.595288,
+    "seen": 1798303084.468248,
+    "ast_hash": "ec600ce688c2e83b805883c17a46b777",
+    "semantic_hash": "ec600ce688c2e83b805883c17a46b777"
+  },
+  "src/components/RetoRModule.tsx": {
+    "mtime": 1788827210.5942886,
+    "seen": 1798303084.46825,
+    "ast_hash": "914289244299e9a6fb2bce9fe2559a44",
+    "semantic_hash": "914289244299e9a6fb2bce9fe2559a44"
+  },
+  "src/components/SilabarioModule.tsx": {
+    "mtime": 1788722748.37717,
+    "seen": 1798303084.4682517,
+    "ast_hash": "da78aae9549c9965253847fa976d91d8",
+    "semantic_hash": "da78aae9549c9965253847fa976d91d8"
+  },
+  "src/components/TocaYRepiteModule.tsx": {
+    "mtime": 1788827210.595288,
+    "seen": 1798303084.4682534,
+    "ast_hash": "912e5d3133504d37f12e133b8a219835",
+    "semantic_hash": "912e5d3133504d37f12e133b8a219835"
+  },
+  "src/components/VocalesModule.tsx": {
+    "mtime": 1788722748.37717,
+    "seen": 1798303084.4682555,
+    "ast_hash": "90577c919ce1c43aa8d99bc63dc58c08",
+    "semantic_hash": "90577c919ce1c43aa8d99bc63dc58c08"
+  },
+  "src/data/diccionario.ts": {
+    "mtime": 1788720755.9316776,
+    "seen": 1798303084.468258,
+    "ast_hash": "e20b866daccb284f7a80d33b1db41e0a",
+    "semantic_hash": "e20b866daccb284f7a80d33b1db41e0a"
+  },
+  "src/data/palabrasChile.ts": {
+    "mtime": 1788827260.9978397,
+    "seen": 1798303084.4683228,
+    "ast_hash": "0bcc727cbfe5d4fce59afd316c3dff34",
+    "semantic_hash": "0bcc727cbfe5d4fce59afd316c3dff34"
+  },
+  "src/data/palabrasRFuerte.ts": {
+    "mtime": 1788827646.316223,
+    "seen": 1798303084.4683285,
+    "ast_hash": "78789800cd13d3af2456a13535a227fb",
+    "semantic_hash": "78789800cd13d3af2456a13535a227fb"
+  },
+  "src/data/palabrasRSuave.ts": {
+    "mtime": 1788827415.3090634,
+    "seen": 1798303084.4683313,
+    "ast_hash": "91c75966b487b980bc8edbe6e6a52c57",
+    "semantic_hash": "91c75966b487b980bc8edbe6e6a52c57"
+  },
+  "src/data/palabrasVocalesConsonantes.ts": {
+    "mtime": 1788720755.9407663,
+    "seen": 1798303084.4683356,
+    "ast_hash": "17389f8848519de3bc477342a5f973b3",
+    "semantic_hash": "17389f8848519de3bc477342a5f973b3"
+  },
+  "src/data/silabarioData.ts": {
+    "mtime": 1788722022.5655205,
+    "seen": 1798303084.468339,
+    "ast_hash": "639b286dcf3b77a0ee6567761efdcc8d",
+    "semantic_hash": "639b286dcf3b77a0ee6567761efdcc8d"
+  },
+  "src/data/vocalesData.ts": {
+    "mtime": 1788720755.9711149,
+    "seen": 1798303084.468342,
+    "ast_hash": "075d0babe7f386e5996222f09bd316be",
+    "semantic_hash": "075d0babe7f386e5996222f09bd316be"
+  },
+  "src/index.css": {
+    "mtime": 1788720755.918414,
+    "seen": 1798303084.4683456,
+    "ast_hash": "9d69b626ed74ba1838a80abdb40565c5",
+    "semantic_hash": "9d69b626ed74ba1838a80abdb40565c5"
+  },
+  "src/main.tsx": {
+    "mtime": 1788720755.9110558,
+    "seen": 1798303084.468349,
+    "ast_hash": "2b36426d5ad7e08ef79746aa524f4fb7",
+    "semantic_hash": "2b36426d5ad7e08ef79746aa524f4fb7"
+  },
+  "src/types.ts": {
+    "mtime": 1788722474.0991485,
+    "seen": 1798303084.4683523,
+    "ast_hash": "e076569d7dbe6f74c67b125d41e56349",
+    "semantic_hash": "e076569d7dbe6f74c67b125d41e56349"
+  },
+  "src/utils/audio.ts": {
+    "mtime": 1788826763.7139626,
+    "seen": 1798303084.4683554,
+    "ast_hash": "c843cb4201e57e4fc128961dc42b7fa9",
+    "semantic_hash": "c843cb4201e57e4fc128961dc42b7fa9"
+  }
+}

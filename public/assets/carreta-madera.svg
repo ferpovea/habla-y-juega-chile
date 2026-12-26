@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Carreta de madera">
+  <rect width="320" height="240" fill="none"/>
+  <path d="M68 105h177l24 58H84z" fill="#9b5b2b" stroke="#5b321c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M78 105h167v25H78z" fill="#c48243" stroke="#5b321c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M98 130v32M137 130v32M176 130v32M215 130v32" stroke="#6b3c20" stroke-width="6"/>
+  <path d="M84 163h178" stroke="#5b321c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M92 163 62 190" stroke="#6b3c20" stroke-width="10" stroke-linecap="round"/>
+  <path d="M258 163 280 190" stroke="#6b3c20" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="103" cy="187" r="30" fill="#7a431f" stroke="#4b2917" stroke-width="7"/>
+  <circle cx="103" cy="187" r="9" fill="#d29a57"/>
+  <path d="M103 164v46M80 187h46M87 171l32 32M119 171l-32 32" stroke="#d29a57" stroke-width="4"/>
+  <circle cx="236" cy="187" r="30" fill="#7a431f" stroke="#4b2917" stroke-width="7"/>
+  <circle cx="236" cy="187" r="9" fill="#d29a57"/>
+  <path d="M236 164v46M213 187h46M220 171l32 32M252 171l-32 32" stroke="#d29a57" stroke-width="4"/>
+</svg>
