@@ -253,7 +253,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
     - Actualiza la etiqueta de Tarjetas, que hoy trata todo lo que no es suave como fuerte.
   - **Aceptación:** con 218 palabras, la cuenta es 48 suaves, 53 fuertes, 14 con traba, 10 finales y 93 sin R. La primera palabra de la etapa 2 es Pera.
 
-- [ ] **T32. Corregir textos y silabario** · Depende de: T02 · Corrige D23 a D26
+- [x] **T32. Corregir textos y silabario** · Depende de: T02 · Corrige D23 a D26
   - **Archivos:** `silabarioData.ts`, `palabrasRSuave.ts`, `palabrasVocalesConsonantes.ts`, `SilabarioModule.tsx`.
 
 | Lugar | Actual | Cambio |
@@ -488,6 +488,7 @@ npm run android:sync
 | 2026-12-26 | T12 | `es-CL`, luego Latinoamérica, España y resto; naturales primero dentro del grupo. Con pruebas. | Falta comparar de oído la voz chilena con las otras. |
 | 2026-12-26 | T20 | `src/utils/evaluarPalabra.ts` con los 10 casos de la tabla. | Resolución: si la alternativa más probable es `casi`, una menos probable no la convierte en `correcta`. |
 | 2026-12-26 | T31 | `TipoR` ampliado, categoría `r_traba`, reto filtrado por `tipoR` y ordenado desde Pera. Cuentas 48/53/14/10/93 verificadas. | - |
+| 2026-12-26 | T32 | Textos y silabario corregidos; una prueba verifica los ejemplos. También se cambiaron `ne` (Nieve→Negro) y `ñu` (Ñandú→Ñu), que no contenían la sílaba. | Camarero retirado: quedan 217 palabras hasta T35. |
 
 ## 10. Fuentes para confirmar
 

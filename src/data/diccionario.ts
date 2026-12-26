@@ -31,7 +31,7 @@ export const ORACIONES_CHILENAS: Record<string, string> = {
   palta: 'Le pongo rica palta molida a mi pancito.',
   pato: 'El pato nada contento diciendo cuac, cuac.',
   luna: 'La luna redonda alumbra el cielo de noche.',
-  lapiz: 'Con mi lápiz de color dibujo un lindo dibujo.',
+  lapiz: 'Con mi lápiz pinto un sol amarillo.',
   sol: 'El sol brillante nos da luz y calorcito.',
   taza: 'Tomo leche tibia en mi taza de monitos.',
   pera: 'La pera verde es muy dulce y jugosa.',

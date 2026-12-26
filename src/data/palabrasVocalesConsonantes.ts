@@ -539,7 +539,7 @@ export const PALABRAS_VOCALES_CONSONANTES: Palabra[] = [
     textoPronunciacion: 'Lápiz',
     silabas: ['Lá', 'piz'],
     descripcionChilena: 'Para pintar y hacer lindos dibujos.',
-    oracion: 'Con mi lápiz de color dibujo un lindo dibujo.'
+    oracion: 'Con mi lápiz pinto un sol amarillo.'
   },
   {
     id: 'leon',
@@ -753,7 +753,7 @@ export const PALABRAS_VOCALES_CONSONANTES: Palabra[] = [
     textoPronunciacion: 'Dedo',
     silabas: ['De', 'do'],
     descripcionChilena: 'Apunto arriba al cielo con mi dedito.',
-    oracion: 'Muevo el dedo índice para decir que sí.'
+    oracion: 'Con mi dedo toco la puntita de mi nariz.'
   },
   {
     id: 'diente',

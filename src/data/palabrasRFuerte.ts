@@ -11,7 +11,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🐭',
     textoPronunciacion: 'Ratón',
     silabas: ['Ra', 'tón'],
-    descripcionChilena: 'R Fuerte: ¡Rrrratón veloz! Hace cosquillas en la punta de la lengua.',
+    descripcionChilena: '¡Rrrratón veloz! Hace cosquillas en la punta de la lengua.',
     oracion: 'El ratón come un trocito de queso sin hacer ruido.'
   },
   {
@@ -24,7 +24,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛞',
     textoPronunciacion: 'Rueda',
     silabas: ['Rue', 'da'],
-    descripcionChilena: 'R Fuerte: gira y gira en la bicicleta o en el auto.',
+    descripcionChilena: 'Gira y gira en la bicicleta o en el auto.',
     oracion: 'La rueda de mi bicicleta gira muy rápido.'
   },
   {
@@ -37,7 +37,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '👑',
     textoPronunciacion: 'Rey',
     silabas: ['Rey'],
-    descripcionChilena: 'R Fuerte: lleva una corona dorada en el castillo.',
+    descripcionChilena: 'Lleva una corona dorada en el castillo.',
     oracion: 'El rey saluda sonriente desde lo alto de su trono.'
   },
   {
@@ -50,7 +50,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🌹',
     textoPronunciacion: 'Rosa',
     silabas: ['Ro', 'sa'],
-    descripcionChilena: 'R Fuerte: flor roja con suave aroma en el jardín.',
+    descripcionChilena: 'Flor roja con suave aroma en el jardín.',
     oracion: 'La rosa roja huele muy bien en la mañana.'
   },
   {
@@ -63,7 +63,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🌊',
     textoPronunciacion: 'Río',
     silabas: ['Rí', 'o'],
-    descripcionChilena: 'R Fuerte: agüita fresca que baja de la Cordillera de los Andes.',
+    descripcionChilena: 'Agüita fresca que baja de la Cordillera de los Andes.',
     oracion: 'El río cristalino corre entre las piedras de la montaña.'
   },
   {
@@ -76,7 +76,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '⏰',
     textoPronunciacion: 'Reloj',
     silabas: ['Re', 'loj'],
-    descripcionChilena: 'R Fuerte: tic-tac, tic-tac, nos avisa la hora de jugar.',
+    descripcionChilena: 'Tic-tac, tic-tac, nos avisa la hora de jugar.',
     oracion: 'El reloj de pared hace tic tac todo el día.'
   },
   {
@@ -89,7 +89,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🎁',
     textoPronunciacion: 'Regalo',
     silabas: ['Re', 'ga', 'lo'],
-    descripcionChilena: 'R Fuerte: con cinta de colores y sorpresa adentro.',
+    descripcionChilena: 'Con cinta de colores y sorpresa adentro.',
     oracion: 'Abro mi regalo con mucha emoción y sorpresa.'
   },
   {
@@ -102,7 +102,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '👗',
     textoPronunciacion: 'Ropa',
     silabas: ['Ro', 'pa'],
-    descripcionChilena: 'R Fuerte: nos abriga calientita cada mañana.',
+    descripcionChilena: 'Nos abriga calientita cada mañana.',
     oracion: 'Guardo mi ropa limpia y doblada en el cajón.'
   },
   {
@@ -115,7 +115,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🐸',
     textoPronunciacion: 'Rana',
     silabas: ['Ra', 'na'],
-    descripcionChilena: 'R Fuerte: salta alto en la laguna y dice croac.',
+    descripcionChilena: 'Salta alto en la laguna y dice croac.',
     oracion: 'La ranita verde salta alto en la laguna.'
   },
   {
@@ -128,7 +128,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🌿',
     textoPronunciacion: 'Rama',
     silabas: ['Ra', 'ma'],
-    descripcionChilena: 'R Fuerte: parte del árbol donde se paran los pajaritos.',
+    descripcionChilena: 'Parte del árbol donde se paran los pajaritos.',
     oracion: 'El pajarito se posa en la rama del árbol.'
   },
   {
@@ -141,7 +141,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🤖',
     textoPronunciacion: 'Robot',
     silabas: ['Ro', 'bot'],
-    descripcionChilena: 'R Fuerte: de metal con luces que parpadean.',
+    descripcionChilena: 'De metal con luces que parpadean.',
     oracion: 'El robot camina derecho diciendo bip bip.'
   },
   {
@@ -154,7 +154,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🎾',
     textoPronunciacion: 'Raqueta',
     silabas: ['Ra', 'que', 'ta'],
-    descripcionChilena: 'R Fuerte: para pegarle a la pelota de tenis.',
+    descripcionChilena: 'Para pegarle a la pelota de tenis.',
     oracion: 'Le pego a la pelota verde con mi raqueta.'
   },
   {
@@ -168,7 +168,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     textoPronunciacion: 'Reja',
     silabas: ['Re', 'ja'],
     silabasVoz: ['re', 'ja'],
-    descripcionChilena: 'R Fuerte: puerta que protege la entrada de la casa.',
+    descripcionChilena: 'Puerta que protege la entrada de la casa.',
     oracion: 'Papá abre la reja para entrar al antejardín.'
   },
   {
@@ -181,7 +181,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '📻',
     textoPronunciacion: 'Radio',
     silabas: ['Ra', 'dio'],
-    descripcionChilena: 'R Fuerte: para escuchar música alegre y cantar.',
+    descripcionChilena: 'Para escuchar música alegre y cantar.',
     oracion: 'Ponemos música linda en la radio para bailar.'
   },
   {
@@ -194,7 +194,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '👸',
     textoPronunciacion: 'Reina',
     silabas: ['Rei', 'na'],
-    descripcionChilena: 'R Fuerte: lleva corona brillante y capa de terciopelo.',
+    descripcionChilena: 'Lleva corona brillante y capa de terciopelo.',
     oracion: 'La reina sonríe y saluda con amabilidad.'
   },
   {
@@ -207,7 +207,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🦏',
     textoPronunciacion: 'Rinoceronte',
     silabas: ['Ri', 'no', 'ce', 'ron', 'te'],
-    descripcionChilena: 'R Fuerte: grandote y con un cuerno en la nariz.',
+    descripcionChilena: 'Grandote y con un cuerno en la nariz.',
     oracion: 'El rinoceronte fuerte camina tranquilo por la llanura.'
   },
   {
@@ -220,7 +220,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🌱',
     textoPronunciacion: 'Rábano',
     silabas: ['Rá', 'ba', 'no'],
-    descripcionChilena: 'R Fuerte: redondito y rosado para la ensalada.',
+    descripcionChilena: 'Redondito y rosado para la ensalada.',
     oracion: 'Mamá pica el rábano fresco en rodajitas finas.'
   },
   {
@@ -233,7 +233,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🥗',
     textoPronunciacion: 'Betarraga',
     silabas: ['Be', 'ta', 'rra', 'ga'],
-    descripcionChilena: 'RR Fuerte: ¡nuestra rica betarraga morada chilena!',
+    descripcionChilena: '¡nuestra rica betarraga morada chilena!',
     oracion: 'La betarraga deja los labios moraditos y sabrosos.'
   },
   {
@@ -246,7 +246,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '💇',
     textoPronunciacion: 'Rulo',
     silabas: ['Ru', 'lo'],
-    descripcionChilena: 'R Fuerte: mechón de pelo ensortijado que rebota.',
+    descripcionChilena: 'Mechón de pelo ensortijado que rebota.',
     oracion: 'Mi hermanita tiene un lindo rulo rubio en la frente.'
   },
   {
@@ -259,7 +259,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '⚡',
     textoPronunciacion: 'Rayo',
     silabas: ['Ra', 'yo'],
-    descripcionChilena: 'R Fuerte: luz brillante que cruza las nubes en tormenta.',
+    descripcionChilena: 'Luz brillante que cruza las nubes en tormenta.',
     oracion: 'El rayo ilumina el cielo en la noche de lluvia.'
   },
   {
@@ -272,7 +272,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '😄',
     textoPronunciacion: 'Risa',
     silabas: ['Ri', 'sa'],
-    descripcionChilena: 'R Fuerte: ¡ja, ja, ja! Alegría en la boquita.',
+    descripcionChilena: '¡ja, ja, ja! Alegría en la boquita.',
     oracion: 'Me da un ataque de risa jugando a las cosquillas.'
   },
   {
@@ -285,7 +285,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🪨',
     textoPronunciacion: 'Roca',
     silabas: ['Ro', 'ca'],
-    descripcionChilena: 'R Fuerte: piedra grande y firme en la orilla del mar.',
+    descripcionChilena: 'Piedra grande y firme en la orilla del mar.',
     oracion: 'El cangrejo se esconde debajo de una gran roca.'
   },
   {
@@ -298,7 +298,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛣️',
     textoPronunciacion: 'Ruta',
     silabas: ['Ru', 'ta'],
-    descripcionChilena: 'R Fuerte: camino largo como la Ruta 5 que cruza Chile.',
+    descripcionChilena: 'Camino largo como la Ruta 5 que cruza Chile.',
     oracion: 'Viajamos en auto por la ruta mirando los cerros.'
   },
   {
@@ -311,7 +311,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛤️',
     textoPronunciacion: 'Riel',
     silabas: ['Riel'],
-    descripcionChilena: 'R Fuerte: barra de metal por donde rueda el tren.',
+    descripcionChilena: 'Barra de metal por donde rueda el tren.',
     oracion: 'Las ruedas del tren avanzan seguras sobre el riel.'
   },
 
@@ -326,7 +326,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🐶',
     textoPronunciacion: 'Perro',
     silabas: ['Pe', 'rro'],
-    descripcionChilena: 'RR Fuerte: mueve la colita y ladra guau, guau con energía.',
+    descripcionChilena: 'Mueve la colita y ladra guau, guau con energía.',
     oracion: 'El perro regalón mueve la colita feliz.'
   },
   {
@@ -339,7 +339,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🧢',
     textoPronunciacion: 'Gorra',
     silabas: ['Go', 'rra'],
-    descripcionChilena: 'RR Fuerte: nos protege la carita del sol en verano.',
+    descripcionChilena: 'Nos protege la carita del sol en verano.',
     oracion: 'Me pongo mi gorra azul con visera para ir al parque.'
   },
   {
@@ -352,7 +352,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🍬',
     textoPronunciacion: 'Turrón',
     silabas: ['Tu', 'rrón'],
-    descripcionChilena: 'RR Fuerte: dulce tradicional chileno bien crujiente.',
+    descripcionChilena: 'Dulce tradicional chileno bien crujiente.',
     oracion: 'Probamos un rico trocito de turrón en la feria.'
   },
   {
@@ -365,7 +365,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '⛰️',
     textoPronunciacion: 'Cerro',
     silabas: ['Ce', 'rro'],
-    descripcionChilena: 'RR Fuerte: ¡como el Cerro San Cristóbal o Santa Lucía!',
+    descripcionChilena: '¡como el Cerro San Cristóbal o Santa Lucía!',
     oracion: 'Subimos al cerro en el teleférico rojo.'
   },
   {
@@ -378,7 +378,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🎸',
     textoPronunciacion: 'Guitarra',
     silabas: ['Gui', 'ta', 'rra'],
-    descripcionChilena: 'RR Fuerte: hace sonar lindas notas de cueca.',
+    descripcionChilena: 'Hace sonar lindas notas de cueca.',
     oracion: 'El abuelo toca una cueca alegre en la guitarra.'
   },
   {
@@ -391,7 +391,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛒',
     textoPronunciacion: 'Carro',
     silabas: ['Ca', 'rro'],
-    descripcionChilena: 'RR Fuerte: carro del supermercado o carro de bomberos.',
+    descripcionChilena: 'Carro del supermercado o carro de bomberos.',
     oracion: 'Llevamos las frutas en el carro del supermercado.'
   },
   {
@@ -404,7 +404,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🗼',
     textoPronunciacion: 'Torre',
     silabas: ['To', 'rre'],
-    descripcionChilena: 'RR Fuerte: alta, alta que casi toca las nubes.',
+    descripcionChilena: 'Alta, alta que casi toca las nubes.',
     oracion: 'Construyo una torre alta con cubos de madera.'
   },
   {
@@ -417,7 +417,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🥫',
     textoPronunciacion: 'Tarro',
     silabas: ['Ta', 'rro'],
-    descripcionChilena: 'RR Fuerte: de lata para guardar lápices o cantar.',
+    descripcionChilena: 'De lata para guardar lápices o cantar.',
     oracion: 'Guardo mis lápices de cera en un tarro decorado.'
   },
   {
@@ -430,7 +430,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🦊',
     textoPronunciacion: 'Zorro',
     silabas: ['Zo', 'rro'],
-    descripcionChilena: 'RR Fuerte: ¡el zorro culpeo chileno con su cola esponjosa!',
+    descripcionChilena: '¡el zorro culpeo chileno con su cola esponjosa!',
     oracion: 'El zorro culpeo corre ágil por los cerros de Chile.'
   },
   {
@@ -443,7 +443,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛒',
     textoPronunciacion: 'Carreta',
     silabas: ['Ca', 'rre', 'ta'],
-    descripcionChilena: 'RR Fuerte: tirada por bueyes en los campos chilenos.',
+    descripcionChilena: 'Tirada por bueyes en los campos chilenos.',
     oracion: 'La carreta campesina lleva fardos de pasto seco.'
   },
   {
@@ -456,7 +456,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🌍',
     textoPronunciacion: 'Tierra',
     silabas: ['Tie', 'rra'],
-    descripcionChilena: 'RR Fuerte: el planeta Tierra y el suelo para plantar flores.',
+    descripcionChilena: 'El planeta Tierra y el suelo para plantar flores.',
     oracion: 'Plantamos una semilla en la tierra húmeda del jardín.'
   },
   {
@@ -469,7 +469,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🫏',
     textoPronunciacion: 'Burro',
     silabas: ['Bu', 'rro'],
-    descripcionChilena: 'RR Fuerte: orejón simpático que dice i-o, i-o.',
+    descripcionChilena: 'Orejón simpático que dice i-o, i-o.',
     oracion: 'El burrito simpático come pasto fresco al lado del camino.'
   },
   {
@@ -482,7 +482,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🔩',
     textoPronunciacion: 'Fierro',
     silabas: ['Fie', 'rro'],
-    descripcionChilena: 'RR Fuerte: metal duro y pesado para construir.',
+    descripcionChilena: 'Metal duro y pesado para construir.',
     oracion: 'Los columpios de la plaza están firmes sobre fierro.'
   },
   {
@@ -495,7 +495,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🏺',
     textoPronunciacion: 'Jarro',
     silabas: ['Ja', 'rro'],
-    descripcionChilena: 'RR Fuerte: jarro de greda de Pomaire para el agüita.',
+    descripcionChilena: 'Jarro de greda de Pomaire para el agüita.',
     oracion: 'Servimos agua fresca desde el jarro de greda.'
   },
   {
@@ -508,7 +508,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '📋',
     textoPronunciacion: 'Pizarra',
     silabas: ['Pi', 'za', 'rra'],
-    descripcionChilena: 'RR Fuerte: donde la tía del jardín escribe las letras.',
+    descripcionChilena: 'Donde la tía del jardín escribe las letras.',
     oracion: 'La tía dibuja un sol radiante en la pizarra blanca.'
   },
   {
@@ -521,7 +521,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🧶',
     textoPronunciacion: 'Gorro',
     silabas: ['Go', 'rro'],
-    descripcionChilena: 'RR Fuerte: gorro de lana chilota con pompón para el frío.',
+    descripcionChilena: 'Gorro de lana chilota con pompón para el frío.',
     oracion: 'Me pongo mi gorro de lana con pompón para no tener frío.'
   },
   {
@@ -534,7 +534,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🍫',
     textoPronunciacion: 'Barra',
     silabas: ['Ba', 'rra'],
-    descripcionChilena: 'RR Fuerte: rica barra de cereal o chocolate.',
+    descripcionChilena: 'Rica barra de cereal o chocolate.',
     oracion: 'Como una rica barra de cereal en el recreo.'
   },
   {
@@ -547,7 +547,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛞',
     textoPronunciacion: 'Carretilla',
     silabas: ['Ca', 'rre', 'ti', 'lla'],
-    descripcionChilena: 'RR Fuerte: con una rueda para llevar hojitas del jardín.',
+    descripcionChilena: 'Con una rueda para llevar hojitas del jardín.',
     oracion: 'Llevo hojitas secas en la carretilla verde.'
   },
   {
@@ -560,7 +560,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🎠',
     textoPronunciacion: 'Carrusel',
     silabas: ['Ca', 'rru', 'sel'],
-    descripcionChilena: 'RR Fuerte: caballitos que giran con música divertida.',
+    descripcionChilena: 'Caballitos que giran con música divertida.',
     oracion: 'Me subo a un caballito blanco en el carrusel de la plaza.'
   },
   {
@@ -573,7 +573,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🍚',
     textoPronunciacion: 'Arroz',
     silabas: ['A', 'rroz'],
-    descripcionChilena: 'RR Fuerte: granitos blancos y ricos con huevo frito.',
+    descripcionChilena: 'Granitos blancos y ricos con huevo frito.',
     oracion: 'Almorzamos arroz blanco calentito con ensalada.'
   },
   {
@@ -586,7 +586,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🥖',
     textoPronunciacion: 'Churro',
     silabas: ['Chu', 'rro'],
-    descripcionChilena: 'RR Fuerte: ¡churros rellenos con manjar en la playa!',
+    descripcionChilena: '¡churros rellenos con manjar en la playa!',
     oracion: 'Comemos churros tibios rellenos con dulce de manjar.'
   },
   {
@@ -599,7 +599,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛢️',
     textoPronunciacion: 'Barril',
     silabas: ['Ba', 'rril'],
-    descripcionChilena: 'RR Fuerte: redondito de madera con aros de fierro.',
+    descripcionChilena: 'Redondito de madera con aros de fierro.',
     oracion: 'El barril de madera guarda agua de lluvia en el patio.'
   },
   {
@@ -612,7 +612,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🐾',
     textoPronunciacion: 'Garra',
     silabas: ['Ga', 'rra'],
-    descripcionChilena: 'RR Fuerte: uña fuerte de los leones o gatos.',
+    descripcionChilena: 'Uña fuerte de los leones o gatos.',
     oracion: 'El gatito esconde su garrita cuando hace cariño.'
   },
   {
@@ -625,7 +625,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '💧',
     textoPronunciacion: 'Chorro',
     silabas: ['Cho', 'rro'],
-    descripcionChilena: 'RR Fuerte: chorro de agua fresquita de la manguera.',
+    descripcionChilena: 'Chorro de agua fresquita de la manguera.',
     oracion: 'Sale un chorro de agua fresca para regar las plantitas.'
   },
   {
@@ -638,7 +638,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🐦',
     textoPronunciacion: 'Gorrión',
     silabas: ['Go', 'rrión'],
-    descripcionChilena: 'RR Fuerte: pajarito chileno regalón que come miguitas.',
+    descripcionChilena: 'Pajarito chileno regalón que come miguitas.',
     oracion: 'El gorrión picotea miguitas de pan en el suelo.'
   },
   {
@@ -651,7 +651,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🍇',
     textoPronunciacion: 'Parrón',
     silabas: ['Pa', 'rrón'],
-    descripcionChilena: 'RR Fuerte: techo de ramas de uva que da rica sombrita.',
+    descripcionChilena: 'Techo de ramas de uva que da rica sombrita.',
     oracion: 'Nos sentamos a la sombra fresca del parrón de la casa.'
   },
   {
@@ -664,7 +664,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🛣️',
     textoPronunciacion: 'Carretera',
     silabas: ['Ca', 'rre', 'te', 'ra'],
-    descripcionChilena: 'RR Fuerte: pista de asfalto para viajar de vacaciones.',
+    descripcionChilena: 'Pista de asfalto para viajar de vacaciones.',
     oracion: 'El bus avanza rápido por la carretera hacia el sur.'
   },
   {
@@ -690,7 +690,7 @@ export const PALABRAS_R_FUERTE: Palabra[] = [
     apoyoVisual: '🥪',
     textoPronunciacion: 'Churrasco',
     silabas: ['Chu', 'rras', 'co'],
-    descripcionChilena: 'RR Fuerte: ¡rico sánguche chileno de carne en pan calentito!',
+    descripcionChilena: '¡rico sánguche chileno de carne en pan calentito!',
     oracion: 'El churrasco italiano con palta y tomate es delicioso.'
   }
 ];

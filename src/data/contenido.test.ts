@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DICCIONARIO_CHILE } from './diccionario';
+import { DICCIONARIO_CHILE, ORACIONES_CHILENAS } from './diccionario';
+import { SILABARIO_DATA } from './silabarioData';
+import { VOCALES_DATA } from './vocalesData';
 import { ordenarRSuave } from './ordenR';
 import type { Palabra } from '../types';
 
@@ -63,15 +65,39 @@ describe('datos del diccionario', () => {
     expect(silabas('Chucao')).toEqual(['Chu', 'ca', 'o']);
   });
 
-  it('reparte las 218 palabras por tipo de R', () => {
+  it('reparte las 217 palabras por tipo de R', () => {
     const cuenta = (tipo: string) => DICCIONARIO_CHILE.filter(p => p.tipoR === tipo).length;
-    expect(DICCIONARIO_CHILE).toHaveLength(218);
+    expect(DICCIONARIO_CHILE).toHaveLength(217);
     expect([cuenta('suave'), cuenta('fuerte'), cuenta('traba'), cuenta('final'), cuenta('no')])
-      .toEqual([48, 53, 14, 10, 93]);
+      .toEqual([47, 53, 14, 10, 93]);
   });
 
   it('empieza la R suave por Pera', () => {
     const suaves = ordenarRSuave(DICCIONARIO_CHILE.filter(p => p.tipoR === 'suave'));
     expect(suaves.slice(0, 5).map(p => p.palabra)).toEqual(['Pera', 'Loro', 'Toro', 'Aro', 'Cara']);
+  });
+});
+
+describe('silabario y textos', () => {
+  const sinTilde = (s: string) => s.toLowerCase().normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
+
+  it('cada ejemplo contiene la sílaba que enseña', () => {
+    const malas = SILABARIO_DATA.flatMap(l => l.silabas)
+      .filter(s => !sinTilde(s.ejemploPalabra).includes(sinTilde(s.silaba)))
+      .map(s => `${s.silaba}: ${s.ejemploPalabra}`);
+    expect(malas).toEqual([]);
+  });
+
+  it('no repite sílabas dentro de una letra', () => {
+    for (const letra of SILABARIO_DATA) {
+      // La A enseña "a" y "á" a propósito
+      const silabas = letra.silabas.map(s => s.silaba);
+      expect(new Set(silabas).size, letra.letra).toBe(silabas.length);
+    }
+  });
+
+  it('no usa palabras ajenas ni prefijos técnicos', () => {
+    const textos = JSON.stringify([SILABARIO_DATA, VOCALES_DATA, DICCIONARIO_CHILE, ORACIONES_CHILENAS]);
+    expect(textos).not.toMatch(/elote|zumo|\burso\b|canchita|camarero|R Suave:|RR Fuerte:|R Traba:/i);
   });
 });

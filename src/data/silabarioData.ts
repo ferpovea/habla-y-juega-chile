@@ -55,7 +55,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     letra: 'P',
     minuscula: 'p',
     nombre: 'Letra P',
-    sonidoOnomatopeya: '¡P! Como cuando explota una burbuja o canchita de maíz.',
+    sonidoOnomatopeya: '¡P! Como las cabritas cuando saltan en la olla.',
     articulacionTip: 'Junta los labios con fuerza, acumula aire y suéltalo de golpe como una explosión suave.',
     colorBg: 'bg-emerald-100',
     colorBorder: 'border-emerald-400',
@@ -106,7 +106,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 't',
     nombre: 'Letra T',
     sonidoOnomatopeya: '¡Tic-tac, tic-tac! Como el sonido del reloj.',
-    articulacionTip: 'Pon la punta de la lengua entre los dientes y sácala con un golpecito rápido.',
+    articulacionTip: 'Toca con la punta de la lengua detrás de los dientes de arriba y suelta el aire.',
     colorBg: 'bg-purple-100',
     colorBorder: 'border-purple-400',
     colorText: 'text-purple-900',
@@ -156,7 +156,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 'd',
     nombre: 'Letra D',
     sonidoOnomatopeya: '¡D! Campanita ding-dong.',
-    articulacionTip: 'Apoya suavemente la lengua entre los dientecitos superiores y hazla vibrar con voz.',
+    articulacionTip: 'Toca suavecito detrás de los dientes de arriba y usa tu voz.',
     colorBg: 'bg-orange-100',
     colorBorder: 'border-orange-400',
     colorText: 'text-orange-900',
@@ -171,7 +171,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       { silaba: 'da', ejemploPalabra: 'Dado', emoji: '🎲' },
       { silaba: 'de', ejemploPalabra: 'Dedo', emoji: '👆' },
       { silaba: 'di', ejemploPalabra: 'Dinosaurio', emoji: '🦖' },
-      { silaba: 'do', ejemploPalabra: 'Delfín', emoji: '🐬' },
+      { silaba: 'do', ejemploPalabra: 'Dominó', emoji: '🎲' },
       { silaba: 'du', ejemploPalabra: 'Dulce', emoji: '🍬' }
     ]
   },
@@ -194,7 +194,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     },
     silabas: [
       { silaba: 'na', ejemploPalabra: 'Naranja', emoji: '🍊' },
-      { silaba: 'ne', ejemploPalabra: 'Nieve', emoji: '❄️' },
+      { silaba: 'ne', ejemploPalabra: 'Negro', emoji: '⬛' },
       { silaba: 'ni', ejemploPalabra: 'Nido', emoji: '🪺' },
       { silaba: 'no', ejemploPalabra: 'Noche', emoji: '🌃' },
       { silaba: 'nu', ejemploPalabra: 'Nube', emoji: '☁️' }
@@ -206,7 +206,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 'c',
     nombre: 'Letra C',
     sonidoOnomatopeya: '¡C! Chasquido atrás en la garganta.',
-    articulacionTip: 'La parte de atrás de la lengua choca contra el paladar blando para Ca, Co, Cu.',
+    articulacionTip: 'La parte de atrás de la lengua choca contra el paladar blando en Ca, Co, Cu. Antes de E e I la C cambia y suena como S: ce, ci.',
     colorBg: 'bg-yellow-100',
     colorBorder: 'border-yellow-400',
     colorText: 'text-yellow-900',
@@ -306,7 +306,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 'g',
     nombre: 'Letra G',
     sonidoOnomatopeya: '¡G! Como gárgaras de agua tibia.',
-    articulacionTip: 'Sonido suave que sale desde el fondo de la garganta con la lengua atrás.',
+    articulacionTip: 'Sonido suave que sale desde el fondo de la garganta con la lengua atrás. Antes de E e I la G cambia y suena como J: ge, gi.',
     colorBg: 'bg-lime-100',
     colorBorder: 'border-lime-400',
     colorText: 'text-lime-900',
@@ -419,7 +419,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     },
     silabas: [
       { silaba: 'cha', ejemploPalabra: 'Chaleco', emoji: '🦺' },
-      { silaba: 'che', ejemploPalabra: 'Chupete', emoji: '🍼' },
+      { silaba: 'che', ejemploPalabra: 'Leche', emoji: '🥛' },
       { silaba: 'chi', ejemploPalabra: 'Chilote', emoji: '🛶' },
       { silaba: 'cho', ejemploPalabra: 'Chomba', emoji: '🧶' },
       { silaba: 'chu', ejemploPalabra: 'Churros', emoji: '🥖' }
@@ -431,7 +431,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 'll',
     nombre: 'Dígrafo LL',
     sonidoOnomatopeya: '¡LL! Como gotas de lluvia cayendo en el techo.',
-    articulacionTip: 'El lomo de la lengua toca el paladar duro en el centro de la boca.',
+    articulacionTip: 'El lomo de la lengua toca el paladar duro en el centro de la boca. En Chile la LL y la Y suenan igual.',
     colorBg: 'bg-cyan-100',
     colorBorder: 'border-cyan-400',
     colorText: 'text-cyan-900',
@@ -470,9 +470,9 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     silabas: [
       { silaba: 'ña', ejemploPalabra: 'Añañuca', emoji: '🌺' },
       { silaba: 'ñe', ejemploPalabra: 'Muñeca', emoji: '🪆' },
-      { silaba: 'ñi', ejemploPalabra: 'Piña', emoji: '🍍' },
+      { silaba: 'ñi', ejemploPalabra: 'Meñique', emoji: '🤙' },
       { silaba: 'ño', ejemploPalabra: 'Niño', emoji: '👦' },
-      { silaba: 'ñu', ejemploPalabra: 'Ñandú', emoji: '🦤' }
+      { silaba: 'ñu', ejemploPalabra: 'Ñu', emoji: '🐃' }
     ]
   },
   {
@@ -521,8 +521,8 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       { silaba: 'e', ejemploPalabra: 'Elefante', emoji: '🐘' },
       { silaba: 'es', ejemploPalabra: 'Estrella', emoji: '⭐' },
       { silaba: 'en', ejemploPalabra: 'Ensalada', emoji: '🥗' },
-      { silaba: 'el', ejemploPalabra: 'Elote', emoji: '🌽' },
-      { silaba: 'er', ejemploPalabra: 'Erizo', emoji: '🦔' }
+      { silaba: 'el', ejemploPalabra: 'Elfo', emoji: '🧝' },
+      { silaba: 'em', ejemploPalabra: 'Empanada', emoji: '🥟' }
     ]
   },
   {
@@ -571,8 +571,8 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       { silaba: 'i', ejemploPalabra: 'Iglú', emoji: '🏠' },
       { silaba: 'is', ejemploPalabra: 'Isla', emoji: '🏝️' },
       { silaba: 'in', ejemploPalabra: 'Insecto', emoji: '🐞' },
-      { silaba: 'im', ejemploPalabra: 'Imán', emoji: '🧲' },
-      { silaba: 'ir', ejemploPalabra: 'Iris', emoji: '🌈' }
+      { silaba: 'im', ejemploPalabra: 'Impresora', emoji: '🖨️' },
+      { silaba: 'iz', ejemploPalabra: 'Izquierda', emoji: '⬅️' }
     ]
   },
   {
@@ -594,10 +594,8 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     },
     silabas: [
       { silaba: 'ka', ejemploPalabra: 'Kárate', emoji: '🥋' },
-      { silaba: 'ke', ejemploPalabra: 'Kéfir', emoji: '🥛' },
       { silaba: 'ki', ejemploPalabra: 'Kiwi', emoji: '🥝' },
-      { silaba: 'ko', ejemploPalabra: 'Koala', emoji: '🐨' },
-      { silaba: 'ku', ejemploPalabra: 'Kung-fu', emoji: '🥋' }
+      { silaba: 'ko', ejemploPalabra: 'Koala', emoji: '🐨' }
     ]
   },
   {
@@ -619,10 +617,10 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     },
     silabas: [
       { silaba: 'o', ejemploPalabra: 'Oso', emoji: '🐻' },
-      { silaba: 'ol', ejemploPalabra: 'Ola', emoji: '🌊' },
+      { silaba: 'ol', ejemploPalabra: 'Olfato', emoji: '👃' },
       { silaba: 'om', ejemploPalabra: 'Ombú', emoji: '🌳' },
       { silaba: 'on', ejemploPalabra: 'Onda', emoji: '〰️' },
-      { silaba: 'or', ejemploPalabra: 'Oruga', emoji: '🐛' }
+      { silaba: 'or', ejemploPalabra: 'Orca', emoji: '🐋' }
     ]
   },
   {
@@ -643,11 +641,8 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       descripcion: 'Alimento suave o firme que se prepara con leche.'
     },
     silabas: [
-      { silaba: 'que', ejemploPalabra: 'Queso', emoji: '🧀' },
-      { silaba: 'qui', ejemploPalabra: 'Quince', emoji: '🔢' },
-      { silaba: 'qué', ejemploPalabra: 'Qué', emoji: '❓' },
-      { silaba: 'qui', ejemploPalabra: 'Quimera', emoji: '🐲' },
-      { silaba: 'que', ejemploPalabra: 'Querubín', emoji: '👼' }
+      { silaba: 'que', ejemploPalabra: 'Queque', emoji: '🍰' },
+      { silaba: 'qui', ejemploPalabra: 'Quiltro', emoji: '🐕' }
     ]
   },
   {
@@ -670,8 +665,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     silabas: [
       { silaba: 'u', ejemploPalabra: 'Uva', emoji: '🍇' },
       { silaba: 'ul', ejemploPalabra: 'Ulpo', emoji: '🥣' },
-      { silaba: 'un', ejemploPalabra: 'Uno', emoji: '1️⃣' },
-      { silaba: 'ur', ejemploPalabra: 'Urso', emoji: '🐻' },
+      { silaba: 'un', ejemploPalabra: 'Untar', emoji: '🧈' },
       { silaba: 'us', ejemploPalabra: 'Uslero', emoji: '🪵' }
     ]
   },
@@ -694,10 +688,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     },
     silabas: [
       { silaba: 'wa', ejemploPalabra: 'Wafle', emoji: '🧇' },
-      { silaba: 'we', ejemploPalabra: 'Web', emoji: '🌐' },
-      { silaba: 'wi', ejemploPalabra: 'Wifi', emoji: '📶' },
-      { silaba: 'wo', ejemploPalabra: 'Wok', emoji: '🍳' },
-      { silaba: 'wu', ejemploPalabra: 'Wushu', emoji: '🥋' }
+      { silaba: 'wi', ejemploPalabra: 'Wifi', emoji: '📶' }
     ]
   },
   {
@@ -718,11 +709,8 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       descripcion: 'Instrumento con láminas que suenan al golpearlas.'
     },
     silabas: [
-      { silaba: 'xa', ejemploPalabra: 'Xantina', emoji: '🧪' },
-      { silaba: 'xe', ejemploPalabra: 'Xenón', emoji: '💡' },
-      { silaba: 'xi', ejemploPalabra: 'Xilófono', emoji: '🎵' },
-      { silaba: 'xo', ejemploPalabra: 'Xoloitzcuintle', emoji: '🐕' },
-      { silaba: 'xu', ejemploPalabra: 'Xul', emoji: '📖' }
+      { silaba: 'xi', ejemploPalabra: 'Taxi', emoji: '🚕' },
+      { silaba: 'xo', ejemploPalabra: 'Saxofón', emoji: '🎷' }
     ]
   },
   {
@@ -731,7 +719,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
     minuscula: 'y',
     nombre: 'Letra Y',
     sonidoOnomatopeya: '¡Y! La Y puede sonar como I o como LL.',
-    articulacionTip: 'Como vocal suena I; al inicio de algunas palabras suena parecido a LL.',
+    articulacionTip: 'Como vocal suena I. Al inicio de las palabras suena igual que la LL, como decimos en Chile.',
     colorBg: 'bg-lime-100',
     colorBorder: 'border-lime-400',
     colorText: 'text-lime-900',
@@ -772,7 +760,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       { silaba: 'ze', ejemploPalabra: 'Zeta', emoji: '🔤' },
       { silaba: 'zi', ejemploPalabra: 'Zigzag', emoji: '〰️' },
       { silaba: 'zo', ejemploPalabra: 'Zorro', emoji: '🦊' },
-      { silaba: 'zu', ejemploPalabra: 'Zumo', emoji: '🧃' }
+      { silaba: 'zu', ejemploPalabra: 'Zurdo', emoji: '✍️' }
     ]
   }
 ].sort((a, b) => {

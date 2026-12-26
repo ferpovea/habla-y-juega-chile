@@ -9,6 +9,12 @@ interface SilabarioModuleProps {
   onAddStar: () => void;
 }
 
+// Las vocales, Q, X, W y K no forman la serie completa con las cinco vocales
+const tituloSilabas = (letra: LetraSilabario) =>
+  letra.silabas.length === 5 && !'aeiou'.includes(letra.id)
+    ? `Sílabas de la ${letra.letra} con las 5 vocales`
+    : `Sílabas con la ${letra.letra}`;
+
 export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) => {
   const [indiceLetra, setIndiceLetra] = useState<number>(0);
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
@@ -225,7 +231,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
         <div className="bg-white p-5 sm:p-6 rounded-3xl border-4 border-amber-200/80 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-black uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
-              Sílabas de la {letraActual.letra} con las 5 vocales
+              {tituloSilabas(letraActual)}
             </span>
             <button
               onClick={handleLeerTodasSilabas}

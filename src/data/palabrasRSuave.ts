@@ -11,7 +11,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🍐',
     textoPronunciacion: 'Pera',
     silabas: ['Pe', 'ra'],
-    descripcionChilena: 'R Suave: dulce, verde y bien jugosa.',
+    descripcionChilena: 'Dulce, verde y bien jugosa.',
     oracion: 'La pera verde es muy dulce y jugosa.'
   },
   {
@@ -24,7 +24,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐌',
     textoPronunciacion: 'Caracol',
     silabas: ['Ca', 'ra', 'col'],
-    descripcionChilena: 'R Suave: camina despacito y saca sus cachitos al sol.',
+    descripcionChilena: 'Camina despacito y saca sus cachitos al sol.',
     oracion: 'El caracol camina despacito y saca sus cachitos.'
   },
   {
@@ -37,7 +37,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '💍',
     textoPronunciacion: 'Aros',
     silabas: ['A', 'ros'],
-    descripcionChilena: 'R Suave: joyas para las orejitas de mamá.',
+    descripcionChilena: 'Joyas para las orejitas de mamá.',
     oracion: 'Mi mamá usa lindos aros brillantes en sus orejitas.'
   },
   {
@@ -50,7 +50,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦋',
     textoPronunciacion: 'Mariposa',
     silabas: ['Ma', 'ri', 'po', 'sa'],
-    descripcionChilena: 'R Suave: vuela suave con alas de muchos colores.',
+    descripcionChilena: 'Vuela suave con alas de muchos colores.',
     oracion: 'La mariposa de colores vuela entre las flores.'
   },
   {
@@ -63,7 +63,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐂',
     textoPronunciacion: 'Toro',
     silabas: ['To', 'ro'],
-    descripcionChilena: 'R Suave: animal fuerte y tranquilo en el campo chileno.',
+    descripcionChilena: 'Animal fuerte y tranquilo en el campo chileno.',
     oracion: 'El toro fuerte pasta en el prado verde.'
   },
   {
@@ -76,7 +76,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🫘',
     textoPronunciacion: 'Poroto',
     silabas: ['Po', 'ro', 'to'],
-    descripcionChilena: 'R Suave: ¡el poroto para comer porotos con riendas!',
+    descripcionChilena: '¡el poroto para comer porotos con riendas!',
     oracion: 'Almorzamos ricos porotos con riendas bien calentitos.'
   },
   {
@@ -89,7 +89,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🥄',
     textoPronunciacion: 'Cuchara',
     silabas: ['Cu', 'cha', 'ra'],
-    descripcionChilena: 'R Suave: para tomar la sopita o el postre.',
+    descripcionChilena: 'Para tomar la sopita o el postre.',
     oracion: 'Tomo la sopa de verduras con mi cuchara regalona.'
   },
   {
@@ -102,7 +102,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐦',
     textoPronunciacion: 'Pájaro',
     silabas: ['Pá', 'ja', 'ro'],
-    descripcionChilena: 'R Suave: canta en la ramita del árbol al amanecer.',
+    descripcionChilena: 'Canta en la ramita del árbol al amanecer.',
     oracion: 'El pájaro canta alegre arriba en el árbol.'
   },
   {
@@ -115,7 +115,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐛',
     textoPronunciacion: 'Oruga',
     silabas: ['O', 'ru', 'ga'],
-    descripcionChilena: 'R Suave: come hojitas verdes antes de ser mariposa.',
+    descripcionChilena: 'Come hojitas verdes antes de ser mariposa.',
     oracion: 'La oruga pequeñita camina sobre una hojita verde.'
   },
   {
@@ -128,7 +128,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🏖️',
     textoPronunciacion: 'Arena',
     silabas: ['A', 're', 'na'],
-    descripcionChilena: 'R Suave: suavecito para hacer castillos en la playa.',
+    descripcionChilena: 'Suavecito para hacer castillos en la playa.',
     oracion: 'Hago un gran castillo con arena en la playa.'
   },
   {
@@ -141,7 +141,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🏮',
     textoPronunciacion: 'Farol',
     silabas: ['Fa', 'rol'],
-    descripcionChilena: 'R Suave: lucecita que ilumina la calle de noche.',
+    descripcionChilena: 'Lucecita que ilumina la calle de noche.',
     oracion: 'El farol ilumina la calle cuando se hace de noche.'
   },
   {
@@ -154,7 +154,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🧜‍♀️',
     textoPronunciacion: 'Sirena',
     silabas: ['Si', 're', 'na'],
-    descripcionChilena: 'R Suave: nada contenta en el fondo del mar.',
+    descripcionChilena: 'Nada contenta en el fondo del mar.',
     oracion: 'La sirena nada feliz entre las olas del mar.'
   },
   {
@@ -167,7 +167,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '✂️',
     textoPronunciacion: 'Tijeras',
     silabas: ['Ti', 'je', 'ras'],
-    descripcionChilena: 'R Suave: para cortar papelitos con cuidado en el jardín.',
+    descripcionChilena: 'Para cortar papelitos con cuidado en el jardín.',
     oracion: 'Uso las tijeras con cuidado para cortar papelitos.'
   },
   {
@@ -180,7 +180,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🏴‍☠️',
     textoPronunciacion: 'Pirata',
     silabas: ['Pi', 'ra', 'ta'],
-    descripcionChilena: 'R Suave: busca tesoros escondidos con su catalejo.',
+    descripcionChilena: 'Busca tesoros escondidos con su catalejo.',
     oracion: 'El pirata navega en su barco buscando aventuras.'
   },
   {
@@ -206,7 +206,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '👑',
     textoPronunciacion: 'Corona',
     silabas: ['Co', 'ro', 'na'],
-    descripcionChilena: 'R Suave: dorada y con piedrecitas brillantes.',
+    descripcionChilena: 'Dorada y con piedrecitas brillantes.',
     oracion: 'El rey lleva una corona dorada en su cabeza.'
   },
   {
@@ -219,7 +219,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🪙',
     textoPronunciacion: 'Tesoro',
     silabas: ['Te', 'so', 'ro'],
-    descripcionChilena: 'R Suave: cofre con monedas de chocolate y oro.',
+    descripcionChilena: 'Cofre con monedas de chocolate y oro.',
     oracion: 'Encontramos el cofre del tesoro escondido en la arena.'
   },
   {
@@ -232,7 +232,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦜',
     textoPronunciacion: 'Loro',
     silabas: ['Lo', 'ro'],
-    descripcionChilena: 'R Suave: pajarito verde que repite palabras graciosas.',
+    descripcionChilena: 'Pajarito verde que repite palabras graciosas.',
     oracion: 'El lorito verde saluda diciendo hola a todos.'
   },
   {
@@ -245,7 +245,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦒',
     textoPronunciacion: 'Jirafa',
     silabas: ['Ji', 'ra', 'fa'],
-    descripcionChilena: 'R Suave: tiene un cuello largo para alcanzar las hojas altas.',
+    descripcionChilena: 'Tiene un cuello largo para alcanzar las hojas altas.',
     oracion: 'La jirafa alta come hojitas en la copa del árbol.'
   },
   {
@@ -258,7 +258,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🫐',
     textoPronunciacion: 'Mora',
     silabas: ['Mo', 'ra'],
-    descripcionChilena: 'R Suave: fruta silvestre del sur de Chile, muy rica.',
+    descripcionChilena: 'Fruta silvestre del sur de Chile, muy rica.',
     oracion: 'Recolectamos moras ricas para hacer mermelada casera.'
   },
   {
@@ -271,7 +271,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '😊',
     textoPronunciacion: 'Cara',
     silabas: ['Ca', 'ra'],
-    descripcionChilena: 'R Suave: carita feliz con ojos y sonrisa.',
+    descripcionChilena: 'Carita feliz con ojos y sonrisa.',
     oracion: 'Me lavo la carita con agua fresca por la mañana.'
   },
   {
@@ -284,7 +284,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🫖',
     textoPronunciacion: 'Tetera',
     silabas: ['Te', 'te', 'ra'],
-    descripcionChilena: 'R Suave: silba en la cocina cuando el agua está lista.',
+    descripcionChilena: 'Silba en la cocina cuando el agua está lista.',
     oracion: 'La tetera silba contenta a la hora de tomar once.'
   },
   {
@@ -297,7 +297,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🪵',
     textoPronunciacion: 'Madera',
     silabas: ['Ma', 'de', 'ra'],
-    descripcionChilena: 'R Suave: de árboles del sur para hacer casitas.',
+    descripcionChilena: 'De árboles del sur para hacer casitas.',
     oracion: 'El barquito de madera flota en el agua del balde.'
   },
   {
@@ -310,7 +310,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🧱',
     textoPronunciacion: 'Muro',
     silabas: ['Mu', 'ro'],
-    descripcionChilena: 'R Suave: pared firme hecha de ladrillos.',
+    descripcionChilena: 'Pared firme hecha de ladrillos.',
     oracion: 'Pintamos un lindo mural de colores en el muro.'
   },
   {
@@ -323,7 +323,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🌴',
     textoPronunciacion: 'Palmera',
     silabas: ['Pal', 'me', 'ra'],
-    descripcionChilena: 'R Suave: árbol alto con cocos, ¡como la palma chilena!',
+    descripcionChilena: 'Árbol alto con cocos, ¡como la palma chilena!',
     oracion: 'La palmera chilena se mece suave con el viento.'
   },
   {
@@ -336,7 +336,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🍒',
     textoPronunciacion: 'Cereza',
     silabas: ['Ce', 're', 'za'],
-    descripcionChilena: 'R Suave: roja, redondita y con palito.',
+    descripcionChilena: 'Roja, redondita y con palito.',
     oracion: 'Comemos ricas cerezas dulces de a pares.'
   },
   {
@@ -349,7 +349,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦈',
     textoPronunciacion: 'Tiburón',
     silabas: ['Ti', 'bu', 'rón'],
-    descripcionChilena: 'R Suave: gran pez con aleta que nada rápido.',
+    descripcionChilena: 'Gran pez con aleta que nada rápido.',
     oracion: 'El tiburón nada ágil en las aguas profundas del mar.'
   },
   {
@@ -362,7 +362,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦍',
     textoPronunciacion: 'Gorila',
     silabas: ['Go', 'ri', 'la'],
-    descripcionChilena: 'R Suave: fuerte y le gusta comer frutas.',
+    descripcionChilena: 'Fuerte y le gusta comer frutas.',
     oracion: 'El gorila come plátanos y cuida a sus crías.'
   },
   {
@@ -375,7 +375,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '📓',
     textoPronunciacion: 'Cuaderno',
     silabas: ['Cua', 'der', 'no'],
-    descripcionChilena: 'R Suave: con hojas limpias para hacer tareas.',
+    descripcionChilena: 'Con hojas limpias para hacer tareas.',
     oracion: 'Abro mi cuaderno para pegar papelitos picados.'
   },
   {
@@ -388,7 +388,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🪧',
     textoPronunciacion: 'Letrero',
     silabas: ['Le', 'tre', 'ro'],
-    descripcionChilena: 'R Suave: cartel con letras grandes en la calle.',
+    descripcionChilena: 'Cartel con letras grandes en la calle.',
     oracion: 'El letrero de la esquina dice Pare con letras rojas.'
   },
   {
@@ -401,7 +401,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🟣',
     textoPronunciacion: 'Morado',
     silabas: ['Mo', 'ra', 'do'],
-    descripcionChilena: 'R Suave: lindo color como las uvas.',
+    descripcionChilena: 'Lindo color como las uvas.',
     oracion: 'Pinto mi flor con lápiz de color morado.'
   },
   {
@@ -414,7 +414,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🍦',
     textoPronunciacion: 'Heladero',
     silabas: ['He', 'la', 'de', 'ro'],
-    descripcionChilena: 'R Suave: toca su campanita vendiendo ricos helados.',
+    descripcionChilena: 'Toca su campanita vendiendo ricos helados.',
     oracion: 'El heladero pasa tocando su campanita en la playa.'
   },
   {
@@ -427,7 +427,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🧑‍🚒',
     textoPronunciacion: 'Bombero',
     silabas: ['Bom', 'be', 'ro'],
-    descripcionChilena: 'R Suave: valiente voluntario chileno que ayuda a todos.',
+    descripcionChilena: 'Valiente voluntario chileno que ayuda a todos.',
     oracion: 'El bombero apaga el fuego con su gran manguera.'
   },
   {
@@ -440,7 +440,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '👨‍✈️',
     textoPronunciacion: 'Marinero',
     silabas: ['Ma', 'ri', 'ne', 'ro'],
-    descripcionChilena: 'R Suave: navega con su uniforme por los mares.',
+    descripcionChilena: 'Navega con su uniforme por los mares.',
     oracion: 'El marinero mira las estrellas para guiar su barco.'
   },
   {
@@ -453,7 +453,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '👞',
     textoPronunciacion: 'Zapatero',
     silabas: ['Za', 'pa', 'te', 'ro'],
-    descripcionChilena: 'R Suave: arregla zapatos dejándolos como nuevos.',
+    descripcionChilena: 'Arregla zapatos dejándolos como nuevos.',
     oracion: 'El zapatero lustra y clava los zapatitos rotos.'
   },
   {
@@ -466,7 +466,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐆',
     textoPronunciacion: 'Pantera',
     silabas: ['Pan', 'te', 'ra'],
-    descripcionChilena: 'R Suave: felino veloz y muy silencioso.',
+    descripcionChilena: 'Felino veloz y muy silencioso.',
     oracion: 'La pantera negra camina sigilosa en la noche.'
   },
   {
@@ -479,7 +479,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🍬',
     textoPronunciacion: 'Caramelo',
     silabas: ['Ca', 'ra', 'me', 'lo'],
-    descripcionChilena: 'R Suave: dulcecito para compartir con amigos.',
+    descripcionChilena: 'Dulcecito para compartir con amigos.',
     oracion: 'Desenvuelvo un caramelo de frutilla muy sabroso.'
   },
   {
@@ -492,7 +492,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦘',
     textoPronunciacion: 'Canguro',
     silabas: ['Can', 'gu', 'ro'],
-    descripcionChilena: 'R Suave: salta alto y lleva a su guagüita en la bolsa.',
+    descripcionChilena: 'Salta alto y lleva a su guagüita en la bolsa.',
     oracion: 'El canguro da saltos gigantes por el pastizal.'
   },
   {
@@ -505,7 +505,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🚦',
     textoPronunciacion: 'Semáforo',
     silabas: ['Se', 'má', 'fo', 'ro'],
-    descripcionChilena: 'R Suave: con luz roja, amarilla y verde para cruzar.',
+    descripcionChilena: 'Con luz roja, amarilla y verde para cruzar.',
     oracion: 'Esperamos la luz verde del semáforo para cruzar la calle.'
   },
   {
@@ -518,21 +518,8 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🪘',
     textoPronunciacion: 'Pandero',
     silabas: ['Pan', 'de', 'ro'],
-    descripcionChilena: 'R Suave: suena con chapitas para bailar cueca.',
+    descripcionChilena: 'Suena con chapitas para bailar cueca.',
     oracion: 'Hago sonar el pandero al ritmo de la cueca.'
-  },
-  {
-    id: 'camarero',
-    palabra: 'Camarero',
-    categoria: 'r_suave',
-    categoriaNombre: 'Palabras con R Suave',
-    fonemaDestacado: 'RO',
-    tipoR: 'suave',
-    apoyoVisual: '🤵',
-    textoPronunciacion: 'Camarero',
-    silabas: ['Ca', 'ma', 're', 'ro'],
-    descripcionChilena: 'R Suave: atiende amablemente con su bandeja.',
-    oracion: 'El camarero nos trae un rico vaso de jugo fresco.'
   },
   {
     id: 'bocina',
@@ -557,7 +544,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🥁',
     textoPronunciacion: 'Batería',
     silabas: ['Ba', 'te', 'rí', 'a'],
-    descripcionChilena: 'R Suave: tambores y platillos para hacer música.',
+    descripcionChilena: 'Tambores y platillos para hacer música.',
     oracion: 'Toco la batería con los palillos pum pum pam.'
   },
   {
@@ -570,7 +557,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🌾',
     textoPronunciacion: 'Harina',
     silabas: ['Ha', 'ri', 'na'],
-    descripcionChilena: 'R Suave: blanquita para amasar pancito y empanadas.',
+    descripcionChilena: 'Blanquita para amasar pancito y empanadas.',
     oracion: 'Amasamos la harina con agüita para hacer pan amasado.'
   },
   {
@@ -583,7 +570,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🧙‍♀️',
     textoPronunciacion: 'Bruja',
     silabas: ['Bru', 'ja'],
-    descripcionChilena: 'R Traba: con sombrero en punta y escoba mágica.',
+    descripcionChilena: 'Con sombrero en punta y escoba mágica.',
     oracion: 'La brujita buena prepara una pócima de risas.'
   },
   {
@@ -596,7 +583,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '💪',
     textoPronunciacion: 'Brazo',
     silabas: ['Bra', 'zo'],
-    descripcionChilena: 'R Traba: con músculos fuertes para levantar cosas.',
+    descripcionChilena: 'Con músculos fuertes para levantar cosas.',
     oracion: 'Muevo el brazo arriba para saludar a mis amigos.'
   },
   {
@@ -609,7 +596,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '👸',
     textoPronunciacion: 'Princesa',
     silabas: ['Prin', 'ce', 'sa'],
-    descripcionChilena: 'R Traba: con vestido brillante y corona de flores.',
+    descripcionChilena: 'Con vestido brillante y corona de flores.',
     oracion: 'La princesa baila alegre en el gran castillo.'
   },
   {
@@ -622,7 +609,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🐲',
     textoPronunciacion: 'Dragón',
     silabas: ['Dra', 'gón'],
-    descripcionChilena: 'R Traba: lanza fuego y vuela sobre las montañas.',
+    descripcionChilena: 'Lanza fuego y vuela sobre las montañas.',
     oracion: 'El dragón verde es amigo de todos los niños del cuento.'
   },
   {
@@ -635,7 +622,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🫐',
     textoPronunciacion: 'Frambuesa',
     silabas: ['Fram', 'bue', 'sa'],
-    descripcionChilena: 'R Traba: rica fruta roja del sur de Chile.',
+    descripcionChilena: 'Rica fruta roja del sur de Chile.',
     oracion: 'Comemos frambuesas dulces recogidas de la huerta.'
   },
   {
@@ -648,7 +635,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦗',
     textoPronunciacion: 'Grillo',
     silabas: ['Gri', 'llo'],
-    descripcionChilena: 'R Traba: canta cri cri en el pasto de noche.',
+    descripcionChilena: 'Canta cri cri en el pasto de noche.',
     oracion: 'El grillo canta cri cri escondido entre el pastito.'
   },
   {
@@ -661,7 +648,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🚂',
     textoPronunciacion: 'Tren',
     silabas: ['Tren'],
-    descripcionChilena: 'R Traba: avanza por las vías diciendo chu-chu.',
+    descripcionChilena: 'Avanza por las vías diciendo chu-chu.',
     oracion: 'El tren viaja hacia el sur tocando chu chu.'
   },
   {
@@ -674,7 +661,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🦪',
     textoPronunciacion: 'Ostras',
     silabas: ['Os', 'tras'],
-    descripcionChilena: 'R Traba: concha marina de nuestras costas chilenas.',
+    descripcionChilena: 'Concha marina de nuestras costas chilenas.',
     oracion: 'Buscamos conchitas de ostras a la orilla del mar.'
   },
   {
@@ -687,7 +674,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '🎺',
     textoPronunciacion: 'Trompeta',
     silabas: ['Trom', 'pe', 'ta'],
-    descripcionChilena: 'R Traba: instrumento dorado que suena tu-tu-tú.',
+    descripcionChilena: 'Instrumento dorado que suena tu-tu-tú.',
     oracion: 'Soplo la trompeta dorada en la banda musical.'
   },
   {
@@ -700,7 +687,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '✝️',
     textoPronunciacion: 'Cruz',
     silabas: ['Cruz'],
-    descripcionChilena: 'R Traba: como las dos rayitas que se cruzan.',
+    descripcionChilena: 'Como las dos rayitas que se cruzan.',
     oracion: 'Hago una cruz con dos ramitas caídas en el suelo.'
   },
   {
@@ -713,7 +700,7 @@ export const PALABRAS_R_SUAVE: Palabra[] = [
     apoyoVisual: '⭕',
     textoPronunciacion: 'Aro',
     silabas: ['A', 'ro'],
-    descripcionChilena: 'R Suave: círculo para saltar o hacer girar en la cintura.',
+    descripcionChilena: 'Círculo para saltar o hacer girar en la cintura.',
     oracion: 'Giro el aro en mi cintura sin que se caiga.'
   }
 ];
