@@ -283,7 +283,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
   - **Además:** explica en C y G que cambian de sonido ante E e I. En LL e Y indica que en Chile suenan igual. El título "Sílabas con las 5 vocales" no sirve para vocales, Q, X ni W: hazlo variable. Quita de las descripciones visibles los prefijos "R Suave:", "RR Fuerte:" y "R Traba:".
   - **Aceptación:** cada ejemplo del silabario contiene la sílaba que enseña, con las equivalencias de tilde. Una prueba lo verifica. No quedan "Elote", "Zumo", "Urso" ni "canchita".
 
-- [ ] **T33. Dibujos claros** · Depende de: T31, T35 · Corrige D27, D28, D35
+- [x] **T33. Dibujos claros** · Depende de: T31, T35 · Corrige D27, D28, D35
   - **Archivos:** `src/components/ApoyoVisual.tsx`, los módulos con dibujos, `src/data/` y `public/assets/`.
   - **Hacer:** extrae `renderApoyoVisual` a un componente común y úsalo en todas partes, también en miniaturas y fondo. Reemplaza primero Reja, Cuna, Machi, Luche, Carreta, Rábano, Betarraga, Cochayuyo, Huemul, Pudú y Chinchilla. Para Carreta y Machi hay SVG en `public/assets/` sin usar; revisa el segundo con respeto cultural antes de incorporarlo. Usa imágenes propias o con licencia y anótala.
   - **Minijuego:** exige que las tres opciones tengan dibujos distintos.
@@ -495,6 +495,7 @@ npm run android:sync
 | 2026-12-26 | T22 | `PermisoAdulto` con barrera de multiplicación, opciones «Permitir» y «Jugar sin micrófono», cambio posterior y `docs/privacidad.md`. No se guarda audio ni transcripciones. | Ley 21.719: fuentes no oficiales indican vigencia el 15-10-2027 (Ley 21.855). Falta confirmarlo en la BCN. |
 | 2026-12-26 | T34 | `src/data/frases.ts` por situación, sin repetir la anterior; una prueba revisa género, términos a evitar y un modismo por frase. Los botones manuales ya no dicen que la app escuchó. | - |
 | 2026-12-26 | T35 | Las 12 palabras agregadas; total 229. Los totales en pantalla salen del diccionario. Cuentas de T31: 50 suaves, 53 fuertes, 16 con traba, 10 finales y 100 sin R. | - |
+| 2026-12-26 | T33 | `ApoyoVisual` común, 10 SVG propios más la carreta existente, minijuego con dibujos distintos (1000 preguntas simuladas). | Machi usa 🌿 de forma provisoria: el dibujo y `machi-mapuche.svg` requieren revisión cultural. Confirmar la licencia de `carreta-madera.svg` (`docs/imagenes.md`). |
 
 ## 10. Fuentes para confirmar
 

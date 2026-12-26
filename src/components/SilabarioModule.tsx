@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
 import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
@@ -259,7 +260,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
                   <span className="text-2xl sm:text-3xl font-black capitalize">
                     {item.silaba}
                   </span>
-                  <div className="text-2xl filter drop-shadow-sm">{item.emoji}</div>
+                  <ApoyoVisual apoyo={item.emoji} className="text-2xl filter drop-shadow-sm" />
                   <span className="text-xs font-bold text-amber-800/80">
                     {item.ejemploPalabra}
                   </span>

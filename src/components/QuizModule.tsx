@@ -1,19 +1,16 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, Star, Sparkles, RefreshCw, Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE } from '../data/diccionario';
+import { generarPregunta, type Pregunta } from '../data/pregunta';
 import { Palabra } from '../types';
 import { soundEffects, speakText, alTerminarVoz } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface QuizModuleProps {
   onAddStar: () => void;
-}
-
-interface Pregunta {
-  correcta: Palabra;
-  opciones: Palabra[];
 }
 
 export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
@@ -27,23 +24,8 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
     setOpcionSeleccionada(null);
     setAcierto(null);
 
-    // Escoger una palabra correcta al azar
-    const indiceCorrecto = Math.floor(Math.random() * DICCIONARIO_CHILE.length);
-    const correcta = DICCIONARIO_CHILE[indiceCorrecto];
-
-    // Escoger 2 distractores diferentes
-    const distractores: Palabra[] = [];
-    while (distractores.length < 2) {
-      const azar = DICCIONARIO_CHILE[Math.floor(Math.random() * DICCIONARIO_CHILE.length)];
-      if (azar.id !== correcta.id && !distractores.some(d => d.id === azar.id)) {
-        distractores.push(azar);
-      }
-    }
-
-    // Mezclar las 3 opciones
-    const opciones = [correcta, ...distractores].sort(() => Math.random() - 0.5);
-
-    const nuevaPregunta = { correcta, opciones };
+    const nuevaPregunta = generarPregunta(DICCIONARIO_CHILE);
+    const { correcta } = nuevaPregunta;
     setPregunta(nuevaPregunta);
 
     // Esperar a que termine la guía de la sección antes de preguntar
@@ -155,14 +137,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ onAddStar }) => {
                 }`}
               >
                 {/* Visual Icon / Emoji */}
-                {(() => {
-                  const isImage = /^\/?assets\/|^\//.test(opcion.apoyoVisual) || /^data:|^https?:/.test(opcion.apoyoVisual);
-                  return isImage ? (
-                    <img src={opcion.apoyoVisual} alt="" className="w-24 h-24 sm:w-32 sm:h-32 object-cover object-center mb-2" draggable={false} />
-                  ) : (
-                    <span className="text-7xl sm:text-8xl filter drop-shadow-md transition-transform mb-2">{opcion.apoyoVisual}</span>
-                  );
-                })()}
+                <ApoyoVisual apoyo={opcion.apoyoVisual} className="text-7xl sm:text-8xl filter drop-shadow-md transition-transform mb-2" />
 
                 {/* Big Word Label */}
                 <span className="text-2xl sm:text-3xl font-black uppercase tracking-tight">

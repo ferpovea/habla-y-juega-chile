@@ -963,7 +963,7 @@ export const PALABRAS_VOCALES_CONSONANTES: Palabra[] = [
     categoriaNombre: 'Vocales y Consonantes',
     fonemaDestacado: 'C',
     tipoR: 'no',
-    apoyoVisual: '🪅',
+    apoyoVisual: '/assets/cuna.svg',
     textoPronunciacion: 'Cuna',
     silabas: ['Cu', 'na'],
     descripcionChilena: 'Cama pequeña para los hermanitos chiquitos.',

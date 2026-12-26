@@ -171,7 +171,7 @@ export const SILABARIO_DATA: LetraSilabario[] = [
       { silaba: 'da', ejemploPalabra: 'Dado', emoji: '🎲' },
       { silaba: 'de', ejemploPalabra: 'Dedo', emoji: '👆' },
       { silaba: 'di', ejemploPalabra: 'Dinosaurio', emoji: '🦖' },
-      { silaba: 'do', ejemploPalabra: 'Dominó', emoji: '🎲' },
+      { silaba: 'do', ejemploPalabra: 'Dominó', emoji: '/assets/domino.svg' },
       { silaba: 'du', ejemploPalabra: 'Dulce', emoji: '🍬' }
     ]
   },

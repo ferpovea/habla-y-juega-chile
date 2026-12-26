@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, Star, CheckCircle, ArrowRight, Play, Sparkles, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -325,14 +326,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                 }}
                 className="w-36 h-36 sm:w-44 sm:h-44 rounded-[36px] bg-white border-4 border-dashed border-[#F1C40F] flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-all my-2"
               >
-                {(() => {
-                  const isImage = /^\/?assets\/|^\//.test(palabraSuaveActual.apoyoVisual) || /^data:|^https?:/.test(palabraSuaveActual.apoyoVisual);
-                  return isImage ? (
-                    <img src={palabraSuaveActual.apoyoVisual} alt="" className="w-full h-full object-cover object-center" draggable={false} />
-                  ) : (
-                    <span className="text-7xl sm:text-8xl filter drop-shadow-md">{palabraSuaveActual.apoyoVisual}</span>
-                  );
-                })()}
+                <ApoyoVisual apoyo={palabraSuaveActual.apoyoVisual} className="text-7xl sm:text-8xl filter drop-shadow-md" />
               </button>
 
               <h3 className="text-5xl sm:text-6xl font-black text-[#1A535C] mt-2 uppercase tracking-tight">
@@ -519,7 +513,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                 }}
                 className="w-36 h-36 sm:w-44 sm:h-44 rounded-[36px] bg-white border-4 border-dashed border-[#E65B5B] flex items-center justify-center text-7xl sm:text-8xl shadow-sm hover:scale-105 active:scale-95 transition-all my-2"
               >
-                <span className="filter drop-shadow-md">{palabraFuerteActual.apoyoVisual}</span>
+                <ApoyoVisual apoyo={palabraFuerteActual.apoyoVisual} className="filter drop-shadow-md" />
               </button>
 
               <h3 className="text-5xl sm:text-6xl font-black text-white mt-1 uppercase tracking-tight">

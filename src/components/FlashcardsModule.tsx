@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, ChevronLeft, ChevronRight, Sparkles, Star, FastForward, BookOpen, Dices, Shuffle } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -10,16 +11,6 @@ import { useTemporizadores } from '../hooks/useTemporizadores';
 interface FlashcardsModuleProps {
   onAddStar: () => void;
 }
-
-const renderApoyoVisual = (apoyoVisual: string, className: string) => {
-  const isImage = /^\/?assets\/|^\//.test(apoyoVisual) || /^data:|^https?:/.test(apoyoVisual);
-
-  if (isImage) {
-    return <img src={apoyoVisual} alt="" className={`${className} object-cover object-center`} draggable={false} />;
-  }
-
-  return <span className={className}>{apoyoVisual}</span>;
-};
 
 const ETIQUETAS_R: Record<Exclude<TipoR, 'no'>, { texto: string; color: string }> = {
   suave: { texto: 'R Suave (1 golpe)', color: 'bg-[#4ECDC4] text-white border-[#45B7AF]' },
@@ -203,14 +194,14 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
         <div className="bg-[#FFE66D] rounded-[40px] p-6 sm:p-10 shadow-[0_12px_0_0_#F1C40F] border-4 border-[#F1C40F] relative overflow-hidden transition-all">
           {/* Background Watermark */}
           <div className="absolute -right-8 -bottom-8 opacity-20 transform rotate-12 pointer-events-none select-none z-0">
-            <span className="text-[200px] sm:text-[280px] leading-none">{palabraActual.apoyoVisual}</span>
+            <ApoyoVisual apoyo={palabraActual.apoyoVisual} className="text-[200px] sm:text-[280px] leading-none" />
           </div>
 
           <div className="relative z-10">
             {/* Top Bento pill tags */}
             <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
               <span className="bg-white/60 px-4 py-2 rounded-full font-black text-xs sm:text-sm uppercase inline-flex items-center gap-2 text-[#967B00] border border-white/80">
-                <span>{palabraActual.apoyoVisual}</span>
+                <ApoyoVisual apoyo={palabraActual.apoyoVisual} />
                 <span>{palabraActual.categoriaNombre}</span>
               </span>
 
@@ -313,7 +304,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
                 title="¡Toca para escuchar!"
                 aria-label={`Escuchar ${palabraActual.palabra}`}
               >
-                <span className="text-8xl sm:text-9xl filter drop-shadow-md">{palabraActual.apoyoVisual}</span>
+                <ApoyoVisual apoyo={palabraActual.apoyoVisual} className="text-8xl sm:text-9xl filter drop-shadow-md" />
                 <div className="bg-[#1A535C] h-3 w-28 rounded-full opacity-20" />
                 <span className="text-xs font-black uppercase text-[#1A535C]/60 tracking-wider">
                   Toca para oír
@@ -445,7 +436,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
                 }`}
                 title={palabra.palabra}
               >
-                <span className="text-3xl mb-1">{palabra.apoyoVisual}</span>
+                <ApoyoVisual apoyo={palabra.apoyoVisual} className="text-3xl mb-1" />
                 <span className="text-xs font-black text-[#1A535C] truncate max-w-full">
                   {palabra.palabra}
                 </span>

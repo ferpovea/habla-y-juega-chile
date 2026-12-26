@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Mic, MicOff, Volume2, Sparkles, Star, RefreshCw, Check, AlertCircle, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -195,14 +196,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
             className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-[#FFF9E6] border-3 border-[#FFE66D] flex items-center justify-center shadow-inner active:scale-95 transition-all cursor-pointer hover:bg-[#FFE66D]/50"
             title="¡Toca para escuchar de nuevo!"
           >
-            {(() => {
-              const isImage = /^\/?assets\/|^\//.test(palabraActual.apoyoVisual) || /^data:|^https?:/.test(palabraActual.apoyoVisual);
-              return isImage ? (
-                <img src={palabraActual.apoyoVisual} alt="" className="w-full h-full object-cover object-center" draggable={false} />
-              ) : (
-                <span className="text-6xl sm:text-7xl filter drop-shadow-md">{palabraActual.apoyoVisual}</span>
-              );
-            })()}
+            <ApoyoVisual apoyo={palabraActual.apoyoVisual} className="text-6xl sm:text-7xl filter drop-shadow-md" />
           </button>
 
           <h3 className="text-4xl sm:text-5xl font-black text-[#1A535C] mt-3 tracking-tight uppercase">
