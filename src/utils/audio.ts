@@ -1,7 +1,7 @@
 import { Palabra } from '../types';
 import { detener, reproducir, silenciar, type Motivo, type OpcionesSecuencia, type Parte } from './voz/secuencia';
 
-export { alTerminarVoz, hayVoz, type Motivo } from './voz/secuencia';
+export { alTerminarVoz, comprobarVoz, instalarVoz, type Motivo } from './voz/secuencia';
 
 class SoundSynthesizer {
   private ctx: AudioContext | null = null;
@@ -433,29 +433,4 @@ export function speakWordSlow(
     partes.push({ texto: palabra.textoPronunciacion, rate: lenta ? 0.7 : 0.88, pitch: 1.02 });
   }
   speakSequence(partes, { onEnd, onSettled: options?.onSettled });
-}
-
-// ==========================================
-// RECONOCIMIENTO DE VOZ (SPEECH-TO-TEXT)
-// ==========================================
-// Type definitions for Web Speech Recognition
-export interface SpeechRecognitionResultItem {
-  transcript: string;
-  confidence: number;
-}
-
-export interface SpeechRecognitionHelperState {
-  isSupported: boolean;
-  isListening: boolean;
-  transcript: string;
-  error: string | null;
-}
-
-export function isSpeechRecognitionSupported(): boolean {
-  if (typeof window === 'undefined') return false;
-  const win = window as unknown as {
-    SpeechRecognition?: unknown;
-    webkitSpeechRecognition?: unknown;
-  };
-  return !!(win.SpeechRecognition || win.webkitSpeechRecognition);
 }

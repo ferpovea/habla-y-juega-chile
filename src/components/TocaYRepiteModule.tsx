@@ -6,9 +6,10 @@ import { Palabra } from '../types';
 import {
   soundEffects,
   speakText,
-  speakSyllable,
-  isSpeechRecognitionSupported
+  speakSyllable
 } from '../utils/audio';
+import { useReconocimiento, MENSAJES_ERROR } from '../hooks/useReconocimiento';
+import { reconocedor } from '../utils/voz/plataforma';
 import { evaluarPalabra } from '../utils/evaluarPalabra';
 
 interface TocaYRepiteProps {
@@ -17,7 +18,6 @@ interface TocaYRepiteProps {
 
 export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => {
   const [palabraIndex, setPalabraIndex] = useState(0);
-  const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -26,30 +26,40 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
   const [silabaActiva, setSilabaActiva] = useState<string | null>(null);
   const [oracionActiva, setOracionActiva] = useState(false);
 
+  const { escuchando: isListening, escuchar, cancelar } = useReconocimiento();
   const handleTocarSilaba = (silaba: string) => {
     soundEffects.playPop();
+    cancelar();
     speakSyllable(silaba, {
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
   };
 
-  const recognitionRef = useRef<unknown>(null);
+  const intentos = useRef(0);
 
   // Palabras seleccionadas para practicar pronunciación
   const palabraActual: Palabra = DICCIONARIO_CHILE[palabraIndex];
 
   useEffect(() => {
-    setHasMicSupport(isSpeechRecognitionSupported());
+    let vigente = true;
+    reconocedor.disponible().then(hay => {
+      if (vigente) setHasMicSupport(hay);
+    });
+    return () => {
+      vigente = false;
+    };
   }, []);
 
   const handleEscucharPalabra = () => {
     soundEffects.playPop();
+    cancelar();
     speakText(`¡Repite conmigo! ${palabraActual.textoPronunciacion}`);
   };
 
   const handleEscucharOracion = () => {
     soundEffects.playPop();
+    cancelar();
     const oracion = palabraActual.oracion || obtenerOracionPalabra(palabraActual);
     speakText(oracion, {
       rate: 0.86,
@@ -60,11 +70,13 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
   const handleSiguientePalabra = () => {
     soundEffects.playPop();
+    cancelar();
+    intentos.current = 0;
     setTranscript('');
     setFeedback(null);
     setIsCorrect(null);
     setMicErrorMessage(null);
-    // Seleccionar palabra al azar del diccionario completo (+200 palabras)
+    // Seleccionar palabra al azar del diccionario completo
     let siguiente = palabraIndex;
     if (DICCIONARIO_CHILE.length > 1) {
       while (siguiente === palabraIndex) {
@@ -75,107 +87,65 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
     speakText(`Ahora digamos: ${DICCIONARIO_CHILE[siguiente].textoPronunciacion}`);
   };
 
-  const startListening = () => {
+  const celebrar = () => {
+    onAddStar();
+    confetti({
+      particleCount: 50,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+  };
+
+  const responder = (alternativas: string[]) => {
+    const { resultado, reconocida } = evaluarPalabra(alternativas, palabraActual.palabra);
+    setIsCorrect(resultado === 'correcta');
+    // Lo reconocido nunca se lee en voz alta y solo se muestra si es correcto
+    setTranscript(resultado === 'correcta' ? reconocida : '');
+
+    if (resultado === 'correcta') {
+      intentos.current = 0;
+      soundEffects.playSuccess();
+      celebrar();
+      const motivacion = FRASES_CHILENAS_MOTIVACION[Math.floor(Math.random() * FRASES_CHILENAS_MOTIVACION.length)];
+      setFeedback(motivacion);
+      speakText(motivacion);
+      return;
+    }
+
+    soundEffects.playGentleEncouragement();
+    if (resultado !== 'no_escuchada') intentos.current++;
+
+    // Al segundo intento hay una estrella por practicar, distinta a la de acierto
+    if (intentos.current === 2) {
+      celebrar();
+      const mensaje = '¡Qué bueno que practicaste! Ganaste una estrella.';
+      setFeedback(mensaje);
+      speakText(mensaje);
+      return;
+    }
+
+    const mensaje = resultado === 'no_escuchada'
+      ? MENSAJES_ERROR.silencio
+      : '¡Casi, casi! Escucha de nuevo y probemos juntos.';
+    setFeedback(mensaje);
+    speakText(`${mensaje} ${palabraActual.textoPronunciacion}`);
+  };
+
+  const startListening = async () => {
     soundEffects.playPop();
     setTranscript('');
     setFeedback(null);
     setIsCorrect(null);
     setMicErrorMessage(null);
 
-    const win = window as unknown as {
-      SpeechRecognition?: new () => {
-        lang: string;
-        continuous: boolean;
-        interimResults: boolean;
-        start: () => void;
-        stop: () => void;
-        onstart: () => void;
-        onresult: (e: { results: { [key: number]: { [key: number]: { transcript: string } } } }) => void;
-        onerror: (e: { error: string }) => void;
-        onend: () => void;
-      };
-      webkitSpeechRecognition?: new () => {
-        lang: string;
-        continuous: boolean;
-        interimResults: boolean;
-        start: () => void;
-        stop: () => void;
-        onstart: () => void;
-        onresult: (e: { results: { [key: number]: { [key: number]: { transcript: string } } } }) => void;
-        onerror: (e: { error: string }) => void;
-        onend: () => void;
-      };
-    };
-
-    const SpeechRecognitionClass = win.SpeechRecognition || win.webkitSpeechRecognition;
-
-    if (!SpeechRecognitionClass) {
-      setHasMicSupport(false);
-      setFeedback('El micrófono no está activo en este navegador. ¡Puedes presionar el botón amarillo para validar!');
-      return;
-    }
-
-    try {
-      const recognition = new SpeechRecognitionClass();
-      recognition.lang = 'es-419';
-      recognition.continuous = false;
-      recognition.interimResults = false;
-
-      recognition.onstart = () => {
-        setIsListening(true);
-      };
-
-      recognition.onresult = (event) => {
-        const text = event.results[0][0].transcript;
-
-        const { resultado } = evaluarPalabra(text, palabraActual.palabra);
-        setIsCorrect(resultado === 'correcta');
-        // Lo reconocido nunca se lee en voz alta y solo se muestra si es correcto
-        setTranscript(resultado === 'correcta' ? text : '');
-
-        if (resultado === 'correcta') {
-          soundEffects.playSuccess();
-          onAddStar();
-          confetti({
-            particleCount: 50,
-            spread: 70,
-            origin: { y: 0.6 }
-          });
-          const motivacion = FRASES_CHILENAS_MOTIVACION[Math.floor(Math.random() * FRASES_CHILENAS_MOTIVACION.length)];
-          setFeedback(motivacion);
-          speakText(motivacion);
-        } else {
-          soundEffects.playGentleEncouragement();
-          const mensaje = resultado === 'no_escuchada'
-            ? 'No te escuché. Acércate un poquito y probemos otra vez.'
-            : '¡Casi, casi! Escucha de nuevo y probemos juntos.';
-          setFeedback(mensaje);
-          speakText(`${mensaje} ${palabraActual.textoPronunciacion}`);
-        }
-      };
-
-      recognition.onerror = (event) => {
-        setIsListening(false);
-        if (event.error === 'not-allowed') {
-          setMicErrorMessage('Por favor permite el uso del micrófono en la barra del navegador para escucharte.');
-        } else {
-          setMicErrorMessage('No escuché tu vocecita. ¡Intenta apretar el micrófono y hablar más cerquita!');
-        }
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-
-      recognitionRef.current = recognition;
-      recognition.start();
-    } catch {
-      setIsListening(false);
-      setMicErrorMessage('No pudimos iniciar el micrófono en este dispositivo.');
-    }
+    const escucha = await escuchar();
+    if (!escucha) return; // se cambió de palabra o de sección
+    if (escucha.alternativas) responder(escucha.alternativas);
+    else if (escucha.error && escucha.error !== 'cancelado') setMicErrorMessage(MENSAJES_ERROR[escucha.error]);
   };
 
   const handleValidacionManual = () => {
+    cancelar();
     soundEffects.playSuccess();
     setIsCorrect(true);
     setTranscript(palabraActual.palabra);
@@ -290,7 +260,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
 
           <button
             onClick={startListening}
-            disabled={isListening}
+            disabled={isListening || !hasMicSupport}
             aria-label="Botón gigante para hablar al micrófono"
             className={`w-36 h-36 sm:w-44 sm:h-44 rounded-[40px] flex flex-col items-center justify-center transition-all border-4 select-none cursor-pointer ${
               isListening

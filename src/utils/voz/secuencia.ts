@@ -1,7 +1,7 @@
 // Reproducción cancelable. Cada reproducción abre una sesión nueva; los eventos y
 // temporizadores de sesiones anteriores no hacen nada.
 import type { Frase, MotorVoz } from './motor';
-import { motorWeb } from './motorWeb';
+import { motorDeVoz } from './plataforma';
 
 export type Motivo = 'fin' | 'error' | 'cancelado';
 
@@ -27,7 +27,7 @@ interface Sesion {
 // Lo que tarda en "pasar" una frase cuando no hay voz o está silenciada.
 const PAUSA_SIN_VOZ = 700;
 
-let motor: MotorVoz = motorWeb;
+let motor: MotorVoz = motorDeVoz;
 let actual: Sesion | null = null;
 let silenciada = false;
 
@@ -35,8 +35,13 @@ export function usarMotor(nuevo: MotorVoz) {
   motor = nuevo;
 }
 
-export function hayVoz(): boolean {
-  return motor.disponible();
+export async function comprobarVoz(): Promise<boolean> {
+  if (!motor.disponible()) return false;
+  return motor.comprobar ? motor.comprobar() : true;
+}
+
+export function instalarVoz(): (() => Promise<void>) | null {
+  return motor.instalarVoz ? motor.instalarVoz.bind(motor) : null;
 }
 
 const tiempoMaximo = (frase: Frase) => 4000 + (frase.texto.length * 130) / Math.max(frase.rate, 0.1);

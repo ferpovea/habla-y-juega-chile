@@ -8,6 +8,7 @@ import { SilabarioModule } from './components/SilabarioModule';
 import { RetoRModule } from './components/RetoRModule';
 import { TocaYRepiteModule } from './components/TocaYRepiteModule';
 import { QuizModule } from './components/QuizModule';
+import { AvisoVoz } from './components/AvisoVoz';
 import { soundEffects, speakText } from './utils/audio';
 import { Heart, HelpCircle } from 'lucide-react';
 
@@ -46,6 +47,8 @@ export default function App() {
       <Header
         stars={estrellas}
       />
+
+      <AvisoVoz />
 
       {/* Main 4-Section Giant Navigation Bar */}
       <div className="py-2">

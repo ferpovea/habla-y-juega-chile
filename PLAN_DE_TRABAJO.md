@@ -226,7 +226,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
 | Uña | una | distinta |
 | Palta | (vacío) | no_escuchada |
 
-- [ ] **T21. Sesión del micrófono** · Depende de: T11, T20 · Corrige D12, D14, D15, D16, D17
+- [x] **T21. Sesión del micrófono** · Depende de: T11, T20 · Corrige D12, D14, D15, D16, D17
   - **Archivos:** `src/hooks/useReconocimiento.ts`, `TocaYRepiteModule.tsx`.
   - **Hacer:** antes de escuchar, detén la voz. Usa `es-CL` y, solo si el idioma no está disponible, `es-419`. Pide varias alternativas y usa la mejor coincidencia. Cancela al cambiar de palabra, salir u ocultar la app. Ignora resultados de sesiones anteriores. Separa los mensajes por permiso, falta de red, silencio e idioma.
   - **Respuesta:** `correcta` da estrella. `casi` y `distinta` repiten el modelo con calma, sin decir "mal". Al segundo intento, da una estrella "por practicar", con un mensaje distinto al de acierto.
@@ -490,6 +490,8 @@ npm run android:sync
 | 2026-12-26 | T31 | `TipoR` ampliado, categoría `r_traba`, reto filtrado por `tipoR` y ordenado desde Pera. Cuentas 48/53/14/10/93 verificadas. | - |
 | 2026-12-26 | T32 | Textos y silabario corregidos; una prueba verifica los ejemplos. También se cambiaron `ne` (Nieve→Negro) y `ñu` (Ñandú→Ñu), que no contenían la sílaba. | Camarero retirado: quedan 217 palabras hasta T35. |
 | 2026-12-26 | T13 | Capacitor 9.2.1 y valores de su plantilla oficial (minSdk 26, SDK 37, AGP 9.4.1, Gradle 9.8.2, R8 en release). `cap doctor` sin errores, `android:sync` bien y `assembleDebug`/`assembleRelease` compilan con JDK 21. | Falta abrir la app en un teléfono. Aviso: `minSdk 26` deja fuera Android 7.1 y anteriores. La release minificada debe probarse. |
+| 2026-12-26 | T14 | Plugins 9.x de voz y reconocimiento, versiones web y nativa en `src/utils/voz/`, `queries` en el manifiesto y aviso para el adulto si no hay voz. Compila en debug y release. | Falta probar en un teléfono: con y sin internet, permiso negado y motor de voz desactivado. |
+| 2026-12-26 | T21 | `useReconocimiento`: detiene la voz, `es-CL` con respaldo `es-419`, varias alternativas, cancela al cambiar, salir u ocultar, mensajes por tipo de error y estrella por practicar al segundo intento. Cancelación y errores con pruebas. | Falta comprobarlo con un micrófono real. |
 
 ## 10. Fuentes para confirmar
 
