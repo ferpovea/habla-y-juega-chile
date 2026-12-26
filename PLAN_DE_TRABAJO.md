@@ -489,6 +489,7 @@ npm run android:sync
 | 2026-12-26 | T20 | `src/utils/evaluarPalabra.ts` con los 10 casos de la tabla. | Resolución: si la alternativa más probable es `casi`, una menos probable no la convierte en `correcta`. |
 | 2026-12-26 | T31 | `TipoR` ampliado, categoría `r_traba`, reto filtrado por `tipoR` y ordenado desde Pera. Cuentas 48/53/14/10/93 verificadas. | - |
 | 2026-12-26 | T32 | Textos y silabario corregidos; una prueba verifica los ejemplos. También se cambiaron `ne` (Nieve→Negro) y `ñu` (Ñandú→Ñu), que no contenían la sílaba. | Camarero retirado: quedan 217 palabras hasta T35. |
+| 2026-12-26 | T13 | Capacitor 9.2.1 y valores de su plantilla oficial (minSdk 26, SDK 37, AGP 9.4.1, Gradle 9.8.2, R8 en release). `cap doctor` sin errores, `android:sync` bien y `assembleDebug`/`assembleRelease` compilan con JDK 21. | Falta abrir la app en un teléfono. Aviso: `minSdk 26` deja fuera Android 7.1 y anteriores. La release minificada debe probarse. |
 
 ## 10. Fuentes para confirmar
 
