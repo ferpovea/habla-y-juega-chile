@@ -10,7 +10,7 @@ Borrador para revisión del dueño. No es asesoría legal.
 | Decisión sobre el micrófono | Solo en el dispositivo | No volver a preguntar |
 | Voz del niño o niña | La app no la guarda ni la envía | Comparar la palabra dicha |
 
-La app no tiene cuentas, anuncios, analítica ni compras. No guarda audio ni transcripciones.
+La app no tiene cuentas, anuncios, analítica ni compras. No guarda audio ni transcripciones. La copia de seguridad de Android está desactivada (`allowBackup="false"`). Un resumen de esta política está en la app, en «Zona de adultos» → «Privacidad».
 
 ## Micrófono
 
@@ -22,7 +22,7 @@ La app no tiene cuentas, anuncios, analítica ni compras. No guarda audio ni tra
 ## Terceros
 
 - Reconocimiento y voz del sistema (por ejemplo, Google en Android y Chrome).
-- Google Fonts, mientras las fuentes se sigan descargando de internet (se corrige en la tarea T52).
+- La app no descarga letras ni otros recursos de internet: van incluidos.
 
 ## Marco legal en Chile
 

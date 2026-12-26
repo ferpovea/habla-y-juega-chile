@@ -502,6 +502,9 @@ npm run android:sync
 | 2026-12-26 | T43 | Tres etapas como juego, pares pera/perra, caro/carro, coro/corro y pero/perro, «¡Lo intenté!», sin «¡Rrrrrrrrr!» sintetizado (solo el efecto de motor). Se puede avanzar sin producir la RR. | Falta comprobar de oído que los pares se distinguen (mejor con grabaciones, T15) y validar en T61. |
 | 2026-12-26 | T51 | Eliminados `ExportSingleHtmlModal.tsx`, `.env.example`, cinco dependencias y la capacidad de Gemini; nombre `habla-y-juega-chile`. `lint`, `test`, `build` y `generate:html` pasan; el HTML único abre, habla e incrusta los dibujos. | - |
 | 2026-12-26 | T52 | Fredoka incluida (`@fontsource/fredoka`), sin peticiones externas en Edge; README en español sin Gemini y nuevo pie de página. El HTML único incrusta las letras. | Falta probar el modo avión en un teléfono (diseño y voz). |
+| 2026-12-26 | T53 | `docs/publicacion.md` (seguridad de datos, clasificación, familias, pruebas), resumen de privacidad en «Zona de adultos», `allowBackup="false"` (no se restaura el progreso desde la nube, y la política queda cierta), `versionCode 2` / `1.1`. API: se exige 36 desde el 31-08-2026 y se apunta a 37. APK debug y release (sin firmar) compilan con los cambios actuales. | Keystore, `.aab` firmado y prueba interna: dueño. Falta nombre y contacto del responsable y publicar la política en la web. |
+| 2026-12-26 | T61 | No ejecutada: requiere una persona profesional. | Revisar palabras, orden RR, praxias, R suave «ara», TR y edades de la ficha. |
+| 2026-12-26 | T62 | No ejecutada: requiere familias y teléfonos. | Puede combinarse con la prueba cerrada de Play. |
 
 ## 10. Fuentes para confirmar
 
