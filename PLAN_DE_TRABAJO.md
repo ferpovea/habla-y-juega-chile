@@ -499,6 +499,7 @@ npm run android:sync
 | 2026-12-26 | T15 | Registro en `src/data/audios.ts`, respaldo a la voz del dispositivo, guion en `docs/guion-grabacion.md` (`npm run generate:guion`) y R suave aislada apoyada («ara»), nunca «ra» sintetizado. Con pruebas. | Faltan las grabaciones (dependen del dueño) y la escucha por una persona chilena. |
 | 2026-12-26 | T41 | `useProgreso` guarda palabras, vocales, letras y praxias por id, conserva las estrellas, tolera datos dañados, una estrella por logro y por práctica al día, y «Borrar progreso» en «Zona de adultos». Comprobado en Edge (recarga y diez toques). | - |
 | 2026-12-26 | T42 | Tarjetas con dibujo, palabra, sílabas y tres acciones; el resto en «Más opciones»; menú compacto; `xs`, zoom, `es-CL`, botones de 48 px y movimiento reducido. En Edge a 360×740 todo visible y `axe-core` sin fallos de contraste ni de nombres. | Falta probar con un lector de pantalla y teclado en un equipo real. |
+| 2026-12-26 | T43 | Tres etapas como juego, pares pera/perra, caro/carro, coro/corro y pero/perro, «¡Lo intenté!», sin «¡Rrrrrrrrr!» sintetizado (solo el efecto de motor). Se puede avanzar sin producir la RR. | Falta comprobar de oído que los pares se distinguen (mejor con grabaciones, T15) y validar en T61. |
 
 ## 10. Fuentes para confirmar
 

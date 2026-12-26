@@ -4,10 +4,10 @@ import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { Volume2, Star, CheckCircle, ArrowRight, Play, Sparkles, BookOpen, Dices } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { PRAXIAS_FONOAUDIOLOGICAS, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
+import { PRAXIAS_FONOAUDIOLOGICAS, PARES_R, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { ordenarRSuave } from '../data/ordenR';
 import { Praxia, EtapaRetoR, Palabra } from '../types';
-import { soundEffects, speakText, speakWordSlow, speakSyllable, silabaDe } from '../utils/audio';
+import { soundEffects, speakText, speakWordSlow, speakSyllable, silabaDe, speakSequence } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
 export const RetoRModule: React.FC = () => {
@@ -179,7 +179,7 @@ export const RetoRModule: React.FC = () => {
         <div className="bg-[#4ECDC4] rounded-[40px] p-6 sm:p-10 shadow-[0_12px_0_0_#45B7AF] border-4 border-[#45B7AF] flex flex-col items-center text-center relative overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
             <span className="bg-white/90 text-[#1A535C] px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wider shadow-sm">
-              Fonoaudiología • Ejercicio {praxiaIndex + 1} de {PRAXIAS_FONOAUDIOLOGICAS.length}
+              Juego de movimiento {praxiaIndex + 1} de {PRAXIAS_FONOAUDIOLOGICAS.length}
             </span>
           </div>
 
@@ -258,7 +258,7 @@ export const RetoRModule: React.FC = () => {
               className="bg-[#FFE66D] text-[#1A535C] font-black text-base sm:text-lg px-6 py-3.5 rounded-2xl shadow-[0_4px_0_0_#F1C40F] active:translate-y-1 active:shadow-none flex items-center gap-2 transition-all uppercase"
             >
               <Star className="w-6 h-6 fill-[#1A535C]" />
-              <span>{praxiasCompletadas.has(praxiaActual.id) ? '¡Completado! ⭐' : '¡Lo logré!'}</span>
+              <span>{praxiasCompletadas.has(praxiaActual.id) ? '¡Completado! ⭐' : '¡Lo hice!'}</span>
             </button>
           </div>
 
@@ -316,7 +316,7 @@ export const RetoRModule: React.FC = () => {
           </div>
 
           <div className="bg-white/80 border-2 border-white rounded-2xl p-4 max-w-lg mb-4 text-xs sm:text-sm text-[#1A535C] font-bold">
-            💡 <strong>Consejo fonoaudiológico:</strong> La punta de la lengua toca una sola vez el paladar, suave como una cosquilla: <em>"Pe-ra"</em>, <em>"Ca-ra-col"</em>.
+            💡 <strong>Consejo:</strong> La punta de la lengua toca una sola vez el paladar, suave como una cosquilla: <em>"Pe-ra"</em>, <em>"Ca-ra-col"</em>.
           </div>
 
           {palabraSuaveActual && (
@@ -416,7 +416,7 @@ export const RetoRModule: React.FC = () => {
                   title="Marcar completado y avanzar a la siguiente palabra con R Suave"
                 >
                   <Star className="w-5 h-5 fill-[#FFE66D]" />
-                  <span>¡Lo logré! ⭐</span>
+                  <span>¡Lo intenté! ⭐</span>
                 </button>
               </div>
 
@@ -478,32 +478,45 @@ export const RetoRModule: React.FC = () => {
         <div className="bg-[#FF6B6B] rounded-[40px] p-6 sm:p-10 shadow-[0_12px_0_0_#E65B5B] border-4 border-[#E65B5B] flex flex-col items-center text-center relative overflow-hidden text-white">
           <div className="flex items-center gap-2 mb-3">
             <span className="bg-white/90 text-[#C92A2A] px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wider shadow-sm">
-              R Fuerte • Vibración continua: ¡RRRRRR!
+              R Fuerte • Un juego para escuchar y probar
             </span>
           </div>
 
-          {/* Motor Simulation Bento Mini-Game */}
+          {/* Juego del motor: el sonido lo pone la app, sin pedirle nada al niño */}
           <div className="w-full max-w-lg bg-white/20 border-2 border-white/40 rounded-3xl p-4 my-2 flex items-center justify-between gap-3 shadow-inner">
             <div className="text-left">
               <span className="text-xs font-black uppercase tracking-wider text-white/90">Juego del Motor</span>
-              <p className="text-base font-black text-white">¡Acelera el auto con tu voz!</p>
+              <p className="text-base font-black text-white">¡Haz el ruido del motor como te salga!</p>
             </div>
             <button
-              onClick={() => {
-                soundEffects.playMotorRumble();
-                speakText('¡Rrrrrrrrr! ¡Fuerte el motor!');
-              }}
+              onClick={() => soundEffects.playMotorRumble()}
               className="px-5 py-3 bg-[#FFE66D] hover:bg-[#fed049] text-[#1A535C] font-black text-sm rounded-2xl shadow-[0_4px_0_0_#F1C40F] active:translate-y-1 flex items-center gap-1.5 uppercase"
             >
-              <span>🏎️ ¡Rugir RRR!</span>
+              <span>🏎️ Motor</span>
             </button>
           </div>
 
-          {/* Contrast Box (Fonoaudiología: Pera vs Perro) */}
-          <div className="flex items-center gap-3 bg-white/90 px-4 py-2 rounded-2xl border border-white my-2 text-xs sm:text-sm text-[#1A535C] font-black">
-            <span>🍐 Pera (suave)</span>
-            <span className="text-gray-400">↔</span>
-            <span>🐶 Perro (fuerte: ¡RR!)</span>
+          {/* Pares para escuchar: no hay que repetirlos */}
+          <div className="w-full max-w-lg bg-white/90 rounded-3xl p-3 my-2 text-[#1A535C]">
+            <p className="text-sm font-black mb-2">👂 Escucha: ¿suenan igual?</p>
+            <div className="grid grid-cols-2 gap-2">
+              {PARES_R.map(([suave, fuerte]) => (
+                <button
+                  key={suave}
+                  type="button"
+                  onClick={() => {
+                    soundEffects.playPop();
+                    speakSequence([
+                      { texto: suave, rate: 0.8, pausaDespues: 700 },
+                      { texto: fuerte, rate: 0.8 }
+                    ]);
+                  }}
+                  className="rounded-2xl bg-[#FFF9E6] border-2 border-[#F1C40F] px-2 py-2 font-black text-base cursor-pointer active:scale-95"
+                >
+                  {suave} · {fuerte}
+                </button>
+              ))}
+            </div>
           </div>
 
           {palabraFuerteActual && (
@@ -603,7 +616,7 @@ export const RetoRModule: React.FC = () => {
                   title="Marcar completado y avanzar a la siguiente palabra con R Fuerte"
                 >
                   <Star className="w-5 h-5 fill-[#1A535C]" />
-                  <span>¡Lo logré! ⭐</span>
+                  <span>¡Lo intenté! ⭐</span>
                 </button>
               </div>
 

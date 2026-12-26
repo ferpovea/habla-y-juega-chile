@@ -1,6 +1,6 @@
 // Genera docs/guion-grabacion.md desde los datos: npm run generate:guion
 import { writeFileSync } from 'node:fs';
-import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../src/data/diccionario';
+import { DICCIONARIO_CHILE, PARES_R, obtenerOracionPalabra } from '../src/data/diccionario';
 import { FRASES } from '../src/data/frases';
 import { SILABARIO_DATA } from '../src/data/silabarioData';
 import { claveFrase, clavePalabra, claveSilaba, esRSuave, rSuaveApoyada } from '../src/utils/voz/claves';
@@ -28,6 +28,7 @@ const sinRepetir = (filas: Array<[string, string]>) => [...new Map(filas)];
 const secciones: Array<[string, Array<[string, string]>]> = [
   ['1. Sílabas', [...silabas].sort(([a], [b]) => a.localeCompare(b, 'es'))],
   ['2. Palabras', DICCIONARIO_CHILE.map(p => [clavePalabra(p.id), p.textoPronunciacion])],
+  ['2b. Pares de R', PARES_R.flat().filter(p => !DICCIONARIO_CHILE.some(d => d.textoPronunciacion.toLowerCase() === p)).map(p => [claveFrase(p), p])],
   ['3. Frases fijas', sinRepetir(Object.values(FRASES).flat().map(f => [claveFrase(f), f]))],
   ['4. Oraciones (al final)', sinRepetir(DICCIONARIO_CHILE.map(p => {
     const oracion = obtenerOracionPalabra(p);

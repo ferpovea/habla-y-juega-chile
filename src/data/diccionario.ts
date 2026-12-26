@@ -114,6 +114,14 @@ export function obtenerPalabraAlAzar(categoria?: CategoriaId | 'todas'): Palabra
   return lista[indice] || DICCIONARIO_CHILE[0];
 }
 
+// Pares para escuchar la diferencia entre la R de un golpe y la R fuerte
+export const PARES_R: Array<[suave: string, fuerte: string]> = [
+  ['pera', 'perra'],
+  ['caro', 'carro'],
+  ['coro', 'corro'],
+  ['pero', 'perro']
+];
+
 // Ejercicios fonoaudiológicos de Praxias para la articulación lingual y rotacismo
 export const PRAXIAS_FONOAUDIOLOGICAS: Praxia[] = [
   {

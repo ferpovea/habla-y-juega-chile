@@ -506,7 +506,17 @@ Generado con `npm run generate:guion`. No editar a mano.
 | `palabra:queque` | palabra-queque.mp3 | Queque |
 | `palabra:enfermera` | palabra-enfermera.mp3 | Enfermera |
 
-## 3. Frases fijas (9)
+## 2b. Pares de R (5)
+
+| Clave | Archivo | Decir |
+|---|---|---|
+| `frase:perra` | frase-perra.mp3 | perra |
+| `frase:caro` | frase-caro.mp3 | caro |
+| `frase:coro` | frase-coro.mp3 | coro |
+| `frase:corro` | frase-corro.mp3 | corro |
+| `frase:pero` | frase-pero.mp3 | pero |
+
+## 3. Frases fijas (10)
 
 | Clave | Archivo | Decir |
 |---|---|---|
@@ -518,6 +528,7 @@ Generado con `npm run generate:guion`. No editar a mano.
 | `frase:casi-casi-escucha-de-nuevo-y-probemos-juntos` | frase-casi-casi-escucha-de-nuevo-y-probemos-juntos.mp3 | ¡Casi, casi! Escucha de nuevo y probemos juntos. |
 | `frase:no-te-escuche-acercate-un-poquito-y-probemos-otra-vez` | frase-no-te-escuche-acercate-un-poquito-y-probemos-otra-vez.mp3 | No te escuché. Acércate un poquito y probemos otra vez. |
 | `frase:que-bueno-que-practicaste-ganaste-una-estrella` | frase-que-bueno-que-practicaste-ganaste-una-estrella.mp3 | ¡Qué bueno que practicaste! Ganaste una estrella. |
+| `frase:que-bueno-que-practicaste` | frase-que-bueno-que-practicaste.mp3 | ¡Qué bueno que practicaste! |
 | `frase:vamos-con-otra` | frase-vamos-con-otra.mp3 | ¡Vamos con otra! |
 
 ## 4. Oraciones (al final) (229)
