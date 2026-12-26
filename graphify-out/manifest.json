@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/components/SilabarioModule.tsx": {
-    "mtime": 1798308771.447477,
-    "seen": 1798309052.369734,
-    "ast_hash": "8a29d05a41f10bb849afd6af3883d51e",
+    "mtime": 1798310195.5802195,
+    "seen": 1798310251.6119003,
+    "ast_hash": "e5cf0c6b5550eeecdef7bdb4f9333f9d",
     "semantic_hash": ""
   },
   "src/components/TocaYRepiteModule.tsx": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "src/utils/audio.ts": {
-    "mtime": 1798308861.33016,
-    "seen": 1798309052.3698344,
-    "ast_hash": "5518da9a21bdce14f7ccf0e92a6e9ee2",
+    "mtime": 1798310963.078962,
+    "seen": 1798311085.1269693,
+    "ast_hash": "0606f084d9dc16c990c4b6f20dea64d7",
     "semantic_hash": ""
   },
   "src/components/ApoyoVisual.tsx": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "src/utils/audio.test.ts": {
-    "mtime": 1798308861.349103,
-    "seen": 1798309052.3698308,
-    "ast_hash": "ba6bd96a05573d4f28e47996dba3759b",
+    "mtime": 1798310963.1005583,
+    "seen": 1798311085.1269665,
+    "ast_hash": "9bcdda42be247ee2ec432413bab4f47b",
     "semantic_hash": ""
   },
   "src/utils/evaluarPalabra.test.ts": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "src/utils/voz/claves.ts": {
-    "mtime": 1798307227.1477075,
-    "seen": 1798309052.3698566,
-    "ast_hash": "15cf395dc0e4c21e2ec5307c949cfc41",
+    "mtime": 1798310195.5906358,
+    "seen": 1798310251.6119995,
+    "ast_hash": "4b13bd1835f90de6386c1732ebabfd47",
     "semantic_hash": ""
   },
   "src/utils/voz/conGrabaciones.test.ts": {
