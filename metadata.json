@@ -1,10 +1,8 @@
 {
   "name": "Habla y Juega Chile",
-  "description": "Aplicación interactiva de fonoaudiología infantil con módulos de Vocales (A-E-I-O-U), Silabario fonético con ejemplos, más de 200 palabras chilenas, oraciones infantiles, sílabas tocables y reto de la letra R.",
+  "description": "Aplicación interactiva de apoyo infantil para practicar el habla con módulos de Vocales (A-E-I-O-U), Silabario fonético con ejemplos, más de 200 palabras chilenas, oraciones infantiles, sílabas tocables y reto de la letra R.",
   "requestFramePermissions": [
     "microphone"
   ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

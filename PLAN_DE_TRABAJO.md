@@ -326,7 +326,7 @@ Si T13 o T14 se bloquean por falta de Android Studio o de teléfono, sigue con l
 
 ### Fase 5. Limpieza y publicación
 
-- [ ] **T51. Quitar lo que no se usa** · Depende de: T02 · Corrige D39, D40
+- [x] **T51. Quitar lo que no se usa** · Depende de: T02 · Corrige D39, D40
   - **Hacer:** elimina `ExportSingleHtmlModal.tsx`; el HTML único se genera con `npm run generate:html`. Tras confirmar que no se usan, quita `@google/genai`, `express`, `@types/express`, `dotenv` y `autoprefixer`. Quita la capacidad de Gemini de `metadata.json`. Cambia el nombre `react-example` por `habla-y-juega-chile`.
   - **Aceptación:** `lint`, `test`, `build` y `generate:html` pasan. El HTML generado abre y habla.
   - **Riesgo:** comprueba que `scripts/generate-html.ts` incluya las imágenes y audios nuevos, o documenta que esa versión usa la voz del dispositivo.
@@ -500,6 +500,7 @@ npm run android:sync
 | 2026-12-26 | T41 | `useProgreso` guarda palabras, vocales, letras y praxias por id, conserva las estrellas, tolera datos dañados, una estrella por logro y por práctica al día, y «Borrar progreso» en «Zona de adultos». Comprobado en Edge (recarga y diez toques). | - |
 | 2026-12-26 | T42 | Tarjetas con dibujo, palabra, sílabas y tres acciones; el resto en «Más opciones»; menú compacto; `xs`, zoom, `es-CL`, botones de 48 px y movimiento reducido. En Edge a 360×740 todo visible y `axe-core` sin fallos de contraste ni de nombres. | Falta probar con un lector de pantalla y teclado en un equipo real. |
 | 2026-12-26 | T43 | Tres etapas como juego, pares pera/perra, caro/carro, coro/corro y pero/perro, «¡Lo intenté!», sin «¡Rrrrrrrrr!» sintetizado (solo el efecto de motor). Se puede avanzar sin producir la RR. | Falta comprobar de oído que los pares se distinguen (mejor con grabaciones, T15) y validar en T61. |
+| 2026-12-26 | T51 | Eliminados `ExportSingleHtmlModal.tsx`, `.env.example`, cinco dependencias y la capacidad de Gemini; nombre `habla-y-juega-chile`. `lint`, `test`, `build` y `generate:html` pasan; el HTML único abre, habla e incrusta los dibujos. | - |
 
 ## 10. Fuentes para confirmar
 

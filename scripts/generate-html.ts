@@ -1,25 +1,30 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Junta la app web en un solo archivo HTML, con los dibujos y grabaciones incrustados.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { extname } from 'node:path';
 
-mkdirSync('dist', { recursive: true });
+const TIPOS: Record<string, string> = { '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
+
+const incrustarArchivos = (texto: string) =>
+  texto.replace(/\/(?:assets|audio)\/[\w-]+\.(?:svg|mp3)/g, ruta => {
+    const archivo = `public${ruta}`;
+    if (!existsSync(archivo)) return ruta;
+    return `data:${TIPOS[extname(ruta)]};base64,${readFileSync(archivo).toString('base64')}`;
+  });
+
+const leer = (ruta: string) => readFileSync(`dist/${ruta.replace(/^\//, '')}`, 'utf8');
 
 let html = readFileSync('dist/index.html', 'utf8');
-const cssAssets = [...html.matchAll(/<link[^>]+href="([^"]+\.css)"[^>]*>/g)];
-const jsAssets = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"[^>]*><\/script>/g)];
 
-for (const match of cssAssets) {
-	const assetPath = match[1];
-	const assetFile = `dist/${assetPath.replace(/^\//, '')}`;
-	const css = readFileSync(assetFile, 'utf8');
-	html = html.replace(match[0], `<style>${css}</style>`);
+// Se reemplaza con funciones para que los "$" del contenido no se interpreten
+for (const [etiqueta, ruta] of [...html.matchAll(/<link[^>]+href="(\/[^"]+\.css)"[^>]*>/g)]) {
+  const css = incrustarArchivos(leer(ruta));
+  html = html.replace(etiqueta, () => `<style>${css}</style>`);
 }
 
-for (const match of jsAssets) {
-	const assetPath = match[1];
-	const assetFile = `dist/${assetPath.replace(/^\//, '')}`;
-	const javascript = readFileSync(assetFile, 'utf8');
-	const encodedJavascript = Buffer.from(javascript, 'utf8').toString('base64');
-	html = html.replace(match[0], `<script type="module" src="data:text/javascript;base64,${encodedJavascript}"></script>`);
+for (const [etiqueta, ruta] of [...html.matchAll(/<script[^>]+src="(\/[^"]+\.js)"[^>]*><\/script>/g)]) {
+  const codigo = Buffer.from(incrustarArchivos(leer(ruta)), 'utf8').toString('base64');
+  html = html.replace(etiqueta, () => `<script type="module" src="data:text/javascript;base64,${codigo}"></script>`);
 }
 
 writeFileSync('dist/habla-y-juega-chile.html', html, 'utf8');
-console.log('Generated dist/habla-y-juega-chile.html');
+console.log('Generado dist/habla-y-juega-chile.html');
