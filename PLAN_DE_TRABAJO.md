@@ -501,6 +501,7 @@ npm run android:sync
 | 2026-12-26 | T42 | Tarjetas con dibujo, palabra, sílabas y tres acciones; el resto en «Más opciones»; menú compacto; `xs`, zoom, `es-CL`, botones de 48 px y movimiento reducido. En Edge a 360×740 todo visible y `axe-core` sin fallos de contraste ni de nombres. | Falta probar con un lector de pantalla y teclado en un equipo real. |
 | 2026-12-26 | T43 | Tres etapas como juego, pares pera/perra, caro/carro, coro/corro y pero/perro, «¡Lo intenté!», sin «¡Rrrrrrrrr!» sintetizado (solo el efecto de motor). Se puede avanzar sin producir la RR. | Falta comprobar de oído que los pares se distinguen (mejor con grabaciones, T15) y validar en T61. |
 | 2026-12-26 | T51 | Eliminados `ExportSingleHtmlModal.tsx`, `.env.example`, cinco dependencias y la capacidad de Gemini; nombre `habla-y-juega-chile`. `lint`, `test`, `build` y `generate:html` pasan; el HTML único abre, habla e incrusta los dibujos. | - |
+| 2026-12-26 | T52 | Fredoka incluida (`@fontsource/fredoka`), sin peticiones externas en Edge; README en español sin Gemini y nuevo pie de página. El HTML único incrusta las letras. | Falta probar el modo avión en un teléfono (diseño y voz). |
 
 ## 10. Fuentes para confirmar
 

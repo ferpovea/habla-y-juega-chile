@@ -12,7 +12,7 @@ import { ZonaAdultos } from './components/ZonaAdultos';
 import { ProgresoContext, useProgreso } from './hooks/useProgreso';
 import { AvisoVoz } from './components/AvisoVoz';
 import { soundEffects, speakText } from './utils/audio';
-import { Heart, HelpCircle } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 
 export default function App() {
   const [seccionActual, setSeccionActual] = useState<SeccionApp>('aprende');
@@ -77,16 +77,8 @@ export default function App() {
       {/* Chilean Educational Footer */}
       <footer className="mt-8 border-t-2 border-amber-200/80 bg-white/60 py-6 px-4 text-center">
         <div className="max-w-2xl mx-auto space-y-2">
-          <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-amber-900">
-            <span>🇨🇱 Hecho para niños de 4 años en Chile</span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-              Fonoaudiología Infantil
-            </span>
-          </div>
-          <p className="text-xs text-amber-800 font-medium">
-            Vocabulario 100% chileno: choclo, palta, frutilla, chomba, quiltro, añañuca, copihue. Enfoque preventivo y terapéutico para el rotacismo y la conciencia fonológica.
+          <p className="text-sm font-bold text-amber-900">
+            Apoyo para practicar el habla jugando. No reemplaza la evaluación de un fonoaudiólogo.
           </p>
           <div className="pt-2 flex items-center justify-center gap-3">
             <button

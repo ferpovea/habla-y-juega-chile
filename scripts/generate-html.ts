@@ -1,12 +1,17 @@
-// Junta la app web en un solo archivo HTML, con los dibujos y grabaciones incrustados.
+// Junta la app web en un solo archivo HTML, con dibujos, letras y grabaciones incrustados.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname } from 'node:path';
 
-const TIPOS: Record<string, string> = { '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
+const TIPOS: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff'
+};
 
 const incrustarArchivos = (texto: string) =>
-  texto.replace(/\/(?:assets|audio)\/[\w-]+\.(?:svg|mp3)/g, ruta => {
-    const archivo = `public${ruta}`;
+  texto.replace(/\/(?:assets|audio)\/[\w.-]+\.(?:svg|mp3|woff2|woff)/g, ruta => {
+    const archivo = `dist${ruta}`;
     if (!existsSync(archivo)) return ruta;
     return `data:${TIPOS[extname(ruta)]};base64,${readFileSync(archivo).toString('base64')}`;
   });

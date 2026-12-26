@@ -1,41 +1,46 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Habla y Juega Chile
 
-# Run and deploy your AI Studio app
+Apoyo para practicar el habla jugando, para niños de unos 4 años en Chile. Enseña vocabulario, vocales, sílabas y la R, con voz, micrófono y juegos. No reemplaza la evaluación de un fonoaudiólogo.
 
-This contains everything you need to run your app locally.
+## Requisitos
 
-View your app in AI Studio: https://ai.studio/apps/56d57886-854d-4161-84e7-8ecd5c65d6e4
+- Node.js 24 o superior y npm.
+- Para Android: Android Studio con SDK 37 y JDK 21.
 
-## Run Locally
+La app no necesita claves ni servidor.
 
-**Prerequisites:**  Node.js
+## Comandos
 
+| Comando | Qué hace |
+|---|---|
+| `npm ci` | Instala las dependencias |
+| `npm run dev` | Abre la app en `http://localhost:3000` |
+| `npm run lint` | Revisa los tipos |
+| `npm test` | Ejecuta las pruebas |
+| `npm run build` | Compila la web en `dist/` |
+| `npm run preview` | Muestra la versión compilada |
+| `npm run generate:html` | Crea `dist/habla-y-juega-chile.html`, un solo archivo |
+| `npm run generate:guion` | Actualiza `docs/guion-grabacion.md` |
+| `npm run android:sync` | Compila y copia la web a Android |
+| `npm run android:open` | Abre el proyecto en Android Studio |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Arquitectura
+
+React 19, TypeScript, Vite, Tailwind 4 y Capacitor 9.
+
+| Carpeta | Contenido |
+|---|---|
+| `src/components/` | Una sección por módulo y los componentes comunes |
+| `src/data/` | Palabras, vocales, silabario, frases y registro de audios |
+| `src/utils/voz/` | Voz y reconocimiento, con versión web y nativa |
+| `src/utils/` | Evaluación de la palabra, progreso y permiso del micrófono |
+| `public/assets/` | Dibujos propios (ver `docs/imagenes.md`) |
+| `android/` | Plataforma Android (`com.hablajuega.chile`) |
+
+La voz usa las grabaciones registradas en `src/data/audios.ts` y, si faltan, la voz del dispositivo, prefiriendo `es-CL`.
+
+El archivo HTML único usa la voz y el micrófono del navegador, e incrusta dibujos, letras y grabaciones.
 
 ## Publicar en Google Play
 
-La app incluye una plataforma Android generada con Capacitor (`com.hablajuega.chile`).
-
-Requisitos:
-
-- Android Studio con Android SDK instalado.
-- Java 17.
-- Node.js 20 o superior.
-
-Sincronizar los cambios web con Android:
-
-`npm run android:sync`
-
-Abrir el proyecto nativo:
-
-`npm run android:open`
-
-En Android Studio, configura el SDK y genera el paquete desde `Build > Generate Signed Bundle / APK > Android App Bundle`. Selecciona `release`, crea o elige un keystore propio y genera el archivo `.aab` para subirlo a Google Play Console. No compartas el keystore ni sus contraseñas.
-# habla-y-juega-chile
+Ver `docs/publicacion.md` y `docs/privacidad.md`. No compartas el keystore ni sus contraseñas, y no los guardes en el proyecto.

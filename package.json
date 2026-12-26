@@ -20,6 +20,7 @@
     "@capacitor-community/text-to-speech": "^9.0.1",
     "@capacitor/android": "^9.2.1",
     "@capacitor/core": "^9.2.1",
+    "@fontsource/fredoka": "^6.0.0",
     "@tailwindcss/vite": "^4.1.14",
     "@types/canvas-confetti": "^1.9.0",
     "@vitejs/plugin-react": "^5.0.4",
