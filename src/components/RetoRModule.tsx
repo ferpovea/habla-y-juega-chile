@@ -6,7 +6,7 @@ import confetti from 'canvas-confetti';
 import { PRAXIAS_FONOAUDIOLOGICAS, DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { ordenarRSuave } from '../data/ordenR';
 import { Praxia, EtapaRetoR, Palabra } from '../types';
-import { soundEffects, speakText, speakWordSlow, speakSyllable } from '../utils/audio';
+import { soundEffects, speakText, speakWordSlow, speakSyllable, silabaDe } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface RetoRModuleProps {
@@ -21,9 +21,12 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
   const [oracionActiva, setOracionActiva] = useState(false);
   const despues = useTemporizadores();
 
-  const handleTocarSilaba = (silaba: string, silabaVoz = silaba) => {
+  const handleTocarSilaba = (palabra: Palabra, indice: number) => {
+    const silaba = palabra.silabas[indice];
+    const voz = silabaDe(palabra, indice);
     soundEffects.playPop();
-    speakSyllable(silabaVoz, {
+    speakSyllable(voz.texto, {
+      rSuave: voz.rSuave,
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
@@ -344,7 +347,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                       <button
                         key={idx}
                         type="button"
-                        onClick={() => handleTocarSilaba(s)}
+                        onClick={() => handleTocarSilaba(palabraSuaveActual, idx)}
                         className={`px-5 py-2 rounded-2xl font-black text-2xl sm:text-3xl border-3 transition-all cursor-pointer select-none active:scale-95 ${
                           isActive
                             ? 'bg-[#1A535C] text-white border-[#1A535C] shadow-none translate-y-1 scale-110 ring-4 ring-[#FFE66D]'
@@ -531,10 +534,7 @@ export const RetoRModule: React.FC<RetoRModuleProps> = ({ onAddStar }) => {
                       <button
                         key={idx}
                         type="button"
-                        onClick={() => handleTocarSilaba(
-                          s,
-                          palabraFuerteActual.silabasVoz?.[idx] || s
-                        )}
+                        onClick={() => handleTocarSilaba(palabraFuerteActual, idx)}
                         className={`px-5 py-2 rounded-2xl font-black text-2xl sm:text-3xl border-3 transition-all cursor-pointer select-none active:scale-95 ${
                           isActive
                             ? 'bg-[#1A535C] text-white border-white shadow-none translate-y-1 scale-110 ring-4 ring-[#FFE66D]'

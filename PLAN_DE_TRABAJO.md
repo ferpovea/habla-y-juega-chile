@@ -496,6 +496,7 @@ npm run android:sync
 | 2026-12-26 | T34 | `src/data/frases.ts` por situación, sin repetir la anterior; una prueba revisa género, términos a evitar y un modismo por frase. Los botones manuales ya no dicen que la app escuchó. | - |
 | 2026-12-26 | T35 | Las 12 palabras agregadas; total 229. Los totales en pantalla salen del diccionario. Cuentas de T31: 50 suaves, 53 fuertes, 16 con traba, 10 finales y 100 sin R. | - |
 | 2026-12-26 | T33 | `ApoyoVisual` común, 10 SVG propios más la carreta existente, minijuego con dibujos distintos (1000 preguntas simuladas). | Machi usa 🌿 de forma provisoria: el dibujo y `machi-mapuche.svg` requieren revisión cultural. Confirmar la licencia de `carreta-madera.svg` (`docs/imagenes.md`). |
+| 2026-12-26 | T15 | Registro en `src/data/audios.ts`, respaldo a la voz del dispositivo, guion en `docs/guion-grabacion.md` (`npm run generate:guion`) y R suave aislada apoyada («ara»), nunca «ra» sintetizado. Con pruebas. | Faltan las grabaciones (dependen del dueño) y la escucha por una persona chilena. |
 
 ## 10. Fuentes para confirmar
 

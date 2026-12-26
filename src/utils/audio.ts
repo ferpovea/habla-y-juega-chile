@@ -1,4 +1,7 @@
 import { Palabra } from '../types';
+import { AUDIOS } from '../data/audios';
+import { DICCIONARIO_CHILE } from '../data/diccionario';
+import { clavePalabra, claveFrase, claveSilaba, esRSuave, rSuaveApoyada } from './voz/claves';
 import { detener, reproducir, silenciar, type Motivo, type OpcionesSecuencia, type Parte } from './voz/secuencia';
 
 export { alTerminarVoz, comprobarVoz, instalarVoz, type Motivo } from './voz/secuencia';
@@ -237,24 +240,38 @@ function normalizeSpeechTextForTTS(text: string): string {
 export interface OpcionesVoz extends OpcionesSecuencia {
   rate?: number;
   pitch?: number;
+  rSuave?: boolean;
+}
+
+// Palabras sueltas se buscan por su id; lo demás, por el texto.
+const PALABRA_POR_CLAVE = new Map(DICCIONARIO_CHILE.map(p => [claveFrase(p.textoPronunciacion), p.id]));
+
+function audioDeTexto(texto: string): string | undefined {
+  const clave = claveFrase(texto);
+  const id = PALABRA_POR_CLAVE.get(clave);
+  return (id && AUDIOS[clavePalabra(id)]) || AUDIOS[clave];
 }
 
 const parteTexto = (texto: string, rate = 0.9, pitch = 1.04): Parte => ({
   texto: normalizeSpeechTextForTTS(texto),
   rate,
-  pitch
+  pitch,
+  audio: audioDeTexto(texto)
 });
 
 // Fonetización segura que impide la lectura de elementos químicos como Sodio, Calcio, etc.
-const parteSilaba = (silaba: string, rate = 0.84): Parte => ({
-  texto: silaba.includes(' ') ? silaba : fonetizarSilabaParaVoz(silaba),
+const parteSilaba = (silaba: string, rate = 0.84, rSuave = false): Parte => ({
+  texto: rSuave ? rSuaveApoyada(silaba) : silaba.includes(' ') ? silaba : fonetizarSilabaParaVoz(silaba),
   rate,
-  pitch: 1.04
+  pitch: 1.04,
+  audio: AUDIOS[claveSilaba(silaba, rSuave)]
 });
 
 export interface FraseSecuencia {
   texto: string;
   esSilaba?: boolean;
+  // Sílaba con R de un solo golpe
+  rSuave?: boolean;
   rate?: number;
   pitch?: number;
   pausaDespues?: number;
@@ -264,7 +281,7 @@ export interface FraseSecuencia {
 export function speakSequence(partes: FraseSecuencia[], opciones?: OpcionesSecuencia) {
   reproducir(
     partes.map(p => ({
-      ...(p.esSilaba ? parteSilaba(p.texto, p.rate) : parteTexto(p.texto, p.rate, p.pitch)),
+      ...(p.esSilaba ? parteSilaba(p.texto, p.rate, p.rSuave) : parteTexto(p.texto, p.rate, p.pitch)),
       pausaDespues: p.pausaDespues
     })),
     opciones
@@ -408,7 +425,21 @@ export function fonetizarSilabaParaVoz(s: string): string {
 
 // Reproduce una sílaba individual
 export function speakSyllable(syllable: string, options?: OpcionesVoz) {
-  reproducir([parteSilaba(syllable, options?.rate)], options);
+  reproducir([parteSilaba(syllable, options?.rate, options?.rSuave)], options);
+}
+
+type ConSilabas = { silabas: string[]; silabasVoz?: string[] };
+
+// La sílaba `indice` de una palabra, con su texto para la voz y su tipo de R.
+export function silabaDe(palabra: ConSilabas, indice: number) {
+  return {
+    texto: palabra.silabasVoz?.[indice] || palabra.silabas[indice],
+    rSuave: esRSuave(palabra.silabas, indice)
+  };
+}
+
+export function partesDeSilabas(palabra: ConSilabas, rate?: number): FraseSecuencia[] {
+  return palabra.silabas.map((_, i) => ({ ...silabaDe(palabra, i), esSilaba: true, rate, pausaDespues: 180 }));
 }
 
 export function stopSpeaking() {
@@ -422,12 +453,7 @@ export function speakWordSlow(
 ) {
   const lenta = palabra.id === 'copihue';
   // Cada sílaba por separado para mantener el idioma español.
-  const partes: FraseSecuencia[] = palabra.silabas.map((silaba, i) => ({
-    texto: palabra.silabasVoz?.[i] || silaba,
-    esSilaba: true,
-    rate: lenta ? 0.7 : 0.84,
-    pausaDespues: 180
-  }));
+  const partes = partesDeSilabas(palabra, lenta ? 0.7 : 0.84);
   if (options?.includeFullWordAfter ?? true) {
     partes[partes.length - 1].pausaDespues = 350;
     partes.push({ texto: palabra.textoPronunciacion, rate: lenta ? 0.7 : 0.88, pitch: 1.02 });

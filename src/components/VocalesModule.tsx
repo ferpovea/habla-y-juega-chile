@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { frase } from '../data/frases';
 import { VOCALES_DATA, VocalInfo } from '../data/vocalesData';
-import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
+import { soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -41,9 +41,11 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
     speakText(palabra, { rate: 0.88 });
   };
 
-  const handleTocarSilaba = (silaba: string) => {
+  const handleTocarSilaba = (silaba: string, indice: number) => {
     soundEffects.playPop();
-    speakSyllable(silaba, {
+    const voz = silabaDe(vocalActual.palabraPrincipal, indice);
+    speakSyllable(voz.texto, {
+      rSuave: voz.rSuave,
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
@@ -57,8 +59,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
   const handlePalabraDespacio = () => {
     soundEffects.playPop();
     const p = vocalActual.palabraPrincipal;
-    const textoSilabas = p.silabas.join(' ... ');
-    speakText(textoSilabas, { rate: 0.72 });
+    speakSequence(partesDeSilabas(p, 0.72));
   };
 
   const handleCantarTodas = () => {
@@ -229,7 +230,7 @@ export const VocalesModule: React.FC<VocalesModuleProps> = ({ onAddStar }) => {
               {vocalActual.palabraPrincipal.silabas.map((silaba, idx) => (
                 <button
                   key={idx}
-                  onClick={() => handleTocarSilaba(silaba)}
+                  onClick={() => handleTocarSilaba(silaba, idx)}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xl sm:text-2xl font-black border-3 transition-all duration-150 ${
                     silabaActiva === silaba
                       ? 'bg-amber-400 border-amber-600 text-amber-950 scale-110 shadow-lg'

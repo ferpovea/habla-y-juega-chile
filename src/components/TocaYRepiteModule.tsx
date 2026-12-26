@@ -8,7 +8,7 @@ import { Palabra } from '../types';
 import {
   soundEffects,
   speakText,
-  speakSyllable
+  speakSyllable, silabaDe
 } from '../utils/audio';
 import { useReconocimiento, MENSAJES_ERROR } from '../hooks/useReconocimiento';
 import { reconocedor } from '../utils/voz/plataforma';
@@ -31,10 +31,12 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
   const [oracionActiva, setOracionActiva] = useState(false);
 
   const { escuchando: isListening, escuchar, cancelar } = useReconocimiento();
-  const handleTocarSilaba = (silaba: string) => {
+  const handleTocarSilaba = (silaba: string, indice: number) => {
     soundEffects.playPop();
     cancelar();
-    speakSyllable(silaba, {
+    const voz = silabaDe(palabraActual, indice);
+    speakSyllable(voz.texto, {
+      rSuave: voz.rSuave,
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
@@ -214,7 +216,7 @@ export const TocaYRepiteModule: React.FC<TocaYRepiteProps> = ({ onAddStar }) => 
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => handleTocarSilaba(s)}
+                    onClick={() => handleTocarSilaba(s, idx)}
                     className={`px-4 py-1.5 font-black text-xl rounded-2xl border-2 transition-all cursor-pointer select-none active:scale-95 ${
                       isActive
                         ? 'bg-[#1A535C] text-white border-[#1A535C] scale-110 shadow-none ring-4 ring-[#FFE66D]'

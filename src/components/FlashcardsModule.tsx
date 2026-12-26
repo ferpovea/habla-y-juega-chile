@@ -5,7 +5,7 @@ import { Volume2, ChevronLeft, ChevronRight, Sparkles, Star, FastForward, BookOp
 import confetti from 'canvas-confetti';
 import { DICCIONARIO_CHILE, obtenerOracionPalabra } from '../data/diccionario';
 import { Palabra, CategoriaId, TipoR } from '../types';
-import { soundEffects, speakText, speakWordSlow, speakSyllable, stopSpeaking, type Motivo } from '../utils/audio';
+import { soundEffects, speakText, speakWordSlow, speakSyllable, silabaDe, stopSpeaking, type Motivo } from '../utils/audio';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 
 interface FlashcardsModuleProps {
@@ -47,9 +47,11 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
 
   const palabraActual: Palabra = palabrasFiltradas[indiceActual] || palabrasFiltradas[0];
 
-  const handleTocarSilaba = (silaba: string) => {
+  const handleTocarSilaba = (silaba: string, indice: number) => {
     soundEffects.playPop();
-    speakSyllable(silaba, {
+    const voz = silabaDe(palabraActual, indice);
+    speakSyllable(voz.texto, {
+      rSuave: voz.rSuave,
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
@@ -239,7 +241,7 @@ export const FlashcardsModule: React.FC<FlashcardsModuleProps> = ({ onAddStar })
                         <button
                           key={idx}
                           type="button"
-                          onClick={() => handleTocarSilaba(silaba)}
+                          onClick={() => handleTocarSilaba(silaba, idx)}
                           className={`px-5 py-2 rounded-2xl font-black text-2xl sm:text-3xl border-3 transition-all cursor-pointer select-none active:scale-95 ${
                             isActive
                               ? 'bg-[#1A535C] text-white border-[#1A535C] shadow-none translate-y-1 scale-110 ring-4 ring-[#FFE66D]'

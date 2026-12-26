@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { ApoyoVisual } from './ApoyoVisual';
 import { frase } from '../data/frases';
 import { SILABARIO_DATA, LetraSilabario, SilabaItem } from '../data/silabarioData';
-import { soundEffects, speakText, speakSyllable, speakSequence } from '../utils/audio';
+import { soundEffects, speakText, speakSyllable, silabaDe, speakSequence, partesDeSilabas } from '../utils/audio';
+import { rSuaveApoyada } from '../utils/voz/claves';
 import { useTemporizadores } from '../hooks/useTemporizadores';
 import { Volume2, Sparkles, CheckCircle2, ChevronLeft, ChevronRight, ArrowRight, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -42,9 +43,11 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
     speakText(textoVozLetra(letraActual), { rate: 0.86 });
   };
 
-  const handleTocarSilaba = (silaba: string) => {
+  const handleTocarSilaba = (silaba: string, indice: number) => {
     soundEffects.playPop();
-    speakSyllable(silaba, {
+    const voz = silabaDe(letraActual.palabraEjemplo, indice);
+    speakSyllable(voz.texto, {
+      rSuave: voz.rSuave,
       onSettled: () => setSilabaActiva(prev => (prev === silaba ? null : prev))
     });
     setSilabaActiva(silaba);
@@ -52,10 +55,12 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
 
   const handleTocarSilabaConEjemplo = (item: SilabaItem) => {
     soundEffects.playPop();
+    // La R suave no se puede decir sola: ver rSuaveApoyada
+    const rSuave = letraActual.id === 'r_suave';
     speakSequence(
       [
-        { texto: item.silaba, esSilaba: true, pausaDespues: 150 },
-        { texto: `${item.silaba} de ${item.ejemploPalabra}`, rate: 0.88 }
+        { texto: item.silaba, esSilaba: true, rSuave, pausaDespues: 150 },
+        { texto: `${rSuave ? rSuaveApoyada(item.silaba) : item.silaba} de ${item.ejemploPalabra}`, rate: 0.88 }
       ],
       { onSettled: () => setSilabaActiva(prev => (prev === item.silaba ? null : prev)) }
     );
@@ -64,8 +69,16 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
 
   const handleLeerTodasSilabas = () => {
     soundEffects.playPop();
-    const texto = letraActual.silabas.map((s) => s.silaba).join(' ... ');
-    speakText(`Sílabas con la letra ${letraActual.letra}: ${texto}`, { rate: 0.76 });
+    speakSequence([
+      { texto: `Sílabas con la letra ${letraActual.letra}`, rate: 0.82, pausaDespues: 250 },
+      ...letraActual.silabas.map((s) => ({
+        texto: s.silaba,
+        esSilaba: true,
+        rSuave: letraActual.id === 'r_suave',
+        rate: 0.76,
+        pausaDespues: 250
+      }))
+    ]);
   };
 
   const handleReproducirPalabra = (palabra: string) => {
@@ -81,7 +94,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
   const handlePalabraDespacio = () => {
     soundEffects.playPop();
     const p = letraActual.palabraEjemplo;
-    speakSequence(p.silabas.map((silaba) => ({ texto: silaba, esSilaba: true, pausaDespues: 180 })));
+    speakSequence(partesDeSilabas(p));
   };
 
   const handleCompletarLetra = () => {
@@ -302,7 +315,7 @@ export const SilabarioModule: React.FC<SilabarioModuleProps> = ({ onAddStar }) =
               {letraActual.palabraEjemplo.silabas.map((silaba, idx) => (
                 <button
                   key={idx}
-                  onClick={() => handleTocarSilaba(silaba)}
+                  onClick={() => handleTocarSilaba(silaba, idx)}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xl sm:text-2xl font-black border-3 transition-all duration-150 ${
                     silabaActiva === silaba
                       ? 'bg-amber-400 border-amber-600 text-amber-950 scale-110 shadow-lg'

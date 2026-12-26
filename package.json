@@ -12,7 +12,8 @@
     "generate:html": "npm run build && tsx scripts/generate-html.ts",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate:guion": "tsx scripts/generar-guion.ts"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^9.0.0",

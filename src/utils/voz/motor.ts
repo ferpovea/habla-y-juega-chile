@@ -2,6 +2,8 @@ export interface Frase {
   texto: string;
   rate: number;
   pitch: number;
+  // Grabación que reemplaza a la voz, si existe
+  audio?: string;
 }
 
 export interface MotorVoz {

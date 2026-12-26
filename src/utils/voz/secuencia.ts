@@ -109,7 +109,7 @@ export function reproducir(partes: Parte[], opciones: OpcionesSecuencia = {}) {
       else decir(indice + 1);
     };
 
-    if (silenciada || !motor.disponible()) {
+    if (silenciada || (!motor.disponible() && !parte.audio)) {
       if (indice === 0) opciones.onStart?.();
       sesion.saltarFrase = null;
       despues(seguir, PAUSA_SIN_VOZ);
